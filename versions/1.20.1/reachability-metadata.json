@@ -310,7 +310,8 @@
       ]
     },
     {
-      "type": "com.mojang.authlib.yggdrasil.response.UserAttributesResponse$BanStatus$BannedScope"
+      "type": "com.mojang.authlib.yggdrasil.response.UserAttributesResponse$BanStatus$BannedScope",
+      "unsafeAllocated": true
     },
     {
       "type": "com.mojang.authlib.yggdrasil.response.UserAttributesResponse$Privileges",
@@ -340,6 +341,7 @@
     },
     {
       "type": "com.mojang.authlib.yggdrasil.response.UserAttributesResponse$Privileges$Privilege",
+      "unsafeAllocated": true,
       "fields": [
         {
           "name": "enabled"

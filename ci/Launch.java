@@ -56,6 +56,8 @@ public class Launch {
         String[] jvmArgs = {
                 "-agentlib:native-image-agent=config-output-dir=" + Path.of(args[6]).toAbsolutePath(),
                 "-Xmx3G",
+                // The game skips software Vulkan drivers without this, and CI has no other.
+                "-Drenderpearl.vulkan.allowcpudevice=true",
         };
         // Nothing is in here, which makes LWJGL fall back to the natives on the classpath.
         Path natives = Files.createDirectories(instanceDir.resolve("natives"));

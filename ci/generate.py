@@ -1,0 +1,715 @@
+#!/usr/bin/env python3
+"""
+Records GraalVM reachability metadata for Minecraft clients and popular Fabric mods.
+
+For every Minecraft release it launches, through JudgeLib and with the native-image tracing agent attached:
+
+  1. the vanilla client                -> entries without a condition
+  2. the client with only Fabric       -> what 1 lacks, if Fabric Loader is reached
+  3. the client with one mod + its     -> what 1, 2 and the dependencies lack, if that mod's
+     required dependencies, per mod       entrypoint class is reached
+
+and merges the result into versions/<version>/reachability-metadata.json. versions/<version>/sources.json
+records what has been covered, so a later run only launches what is new. Python standard library only.
+"""
+
+import argparse
+import gzip
+import hashlib
+import io
+import json
+import os
+import re
+import shutil
+import signal
+import socket
+import subprocess
+import sys
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import metadata
+
+CI = Path(__file__).resolve().parent
+VERSIONS = CI.parent / "versions"
+MANIFEST_URL = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
+FABRIC_META = "https://meta.fabricmc.net/v2"
+MODRINTH = "https://api.modrinth.com/v2"
+USER_AGENT = os.environ.get("HTTP_USER_AGENT", "reachability-metadata-ci/1.0")
+FABRIC_CONDITION = "net.fabricmc.loader.impl.FabricLoaderImpl"
+
+WORLD = "ci"
+SCREEN = "1280x720"
+START_TIMEOUT = 420
+STOP_TIMEOUT = 90
+SETTLE = 25  # from joining until the terrain is there; software rendering is slow
+PLAYER = "MetadataCI"  # as in Launch.java
+CHAT = "metadata walkthrough"
+END = "/execute in minecraft:the_end run tp 0 128 0"
+
+# Without its data version the game treats this as an old file and resets the graphics backend.
+OPTIONS = """\
+version:{data_version}
+preferredGraphicsBackend:"{backend}"
+onboardAccessibility:false
+skipMultiplayerWarning:true
+joinedFirstServer:true
+tutorialStep:none
+pauseOnLostFocus:false
+narrator:0
+renderDistance:4
+simulationDistance:5
+maxFps:30
+soundCategory_master:0.0
+"""
+
+
+def say(text: str, pause: float) -> list:
+    return [(["key", "t"], 1), (["type", "--delay", "25", text], 0.5), (["key", "Return"], pause)]
+
+
+# (xdotool arguments, seconds to wait). Opens the screens and does the actions that work on every version.
+WALKTHROUGH = [
+    (["key", "F3"], 2), (["key", "F3"], 1),
+    (["key", "F5"], 1), (["key", "F5"], 1), (["key", "F5"], 1),
+    (["key", "F2"], 2),
+    (["key", "e"], 3), (["mousemove", "640", "360", "click", "1"], 1), (["key", "Escape"], 1),
+    (["keydown", "w"], 2), (["key", "space"], 1), (["keyup", "w"], 1),
+    (["mousemove_relative", "--", "60", "200"], 1), (["click", "1"], 1), (["click", "3"], 1),
+    (["key", "l"], 2), (["key", "Escape"], 1),
+    *say(CHAT, 2),
+    # The dragon fight creates every phase of the dragon through reflection. Waiting for all of them to happen would
+    # take a whole fight, so step through them. 9 is dying, so it comes last.
+    *say(END, 25),
+    *(step for phase in (0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 9)
+      for step in say(f"/data merge entity @e[type=ender_dragon,limit=1] {{DragonPhase:{phase}}}", 1.5)),
+    (["key", "Escape"], 3),
+]
+
+
+def log(message) -> None:
+    print(f"[{time.strftime('%H:%M:%S')}] {message}", flush=True)
+
+
+# --------------------------------------------------------------------------- #
+# Downloads
+# --------------------------------------------------------------------------- #
+def http_get(url: str) -> bytes:
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as e:
+            if e.code != 429 and e.code < 500 or attempt == 3:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == 3:
+                raise
+        time.sleep(5 * 2 ** attempt)
+
+
+def get_json(url: str, **query):
+    if query:
+        url += "?" + urllib.parse.urlencode(query)
+    return json.loads(http_get(url))
+
+
+def download(url: str, dest: Path, algorithm: str, digest: str) -> Path:
+    if dest.is_file() and hashlib.new(algorithm, dest.read_bytes()).hexdigest() == digest:
+        return dest
+    data = http_get(url)
+    if hashlib.new(algorithm, data).hexdigest() != digest:
+        raise RuntimeError(f"Checksum mismatch for {url}")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_name(f"{dest.name}.{threading.get_ident()}.part")
+    tmp.write_bytes(data)
+    tmp.replace(dest)
+    return dest
+
+
+# --------------------------------------------------------------------------- #
+# What to cover
+# --------------------------------------------------------------------------- #
+def select_versions(manifest, wanted, minimum):
+    """Explicit versions, or every release from the newest down to minimum plus those already in versions/."""
+    releases = [v["id"] for v in manifest["versions"] if v["type"] == "release"]
+    known = {v["id"] for v in manifest["versions"]}
+    for v in [*wanted, minimum]:
+        if v not in known:
+            raise SystemExit(f"Unknown Minecraft version: {v}")
+    if wanted:
+        return wanted
+    if minimum not in releases:
+        raise SystemExit(f"--min-version must be a release: {minimum}")
+    tracked = {p.name for p in VERSIONS.iterdir() if p.is_dir()} if VERSIONS.is_dir() else set()
+    cut = releases.index(minimum)
+    return [v for i, v in enumerate(releases) if i <= cut or v in tracked]
+
+
+class Mods:
+    """The mods to cover for one Minecraft version, including their required dependencies."""
+
+    def __init__(self, mc: str, cache: Path):
+        self.mc = mc
+        self.cache = cache
+        self.by_id = {}
+
+    def select(self, amount: int, include, exclude):
+        slugs = list(include)
+        facets = json.dumps([["project_type:mod"], ["categories:fabric"], [f"versions:{self.mc}"],
+                             ["client_side:required", "client_side:optional"]])
+        offset = 0
+        while amount > 0 and offset < 1000:
+            hits = get_json(f"{MODRINTH}/search", facets=facets, index="downloads", limit=100, offset=offset)["hits"]
+            for hit in hits:
+                if hit["slug"] not in exclude and hit["slug"] not in slugs and amount > 0:
+                    slugs.append(hit["slug"])
+                    amount -= 1
+            if len(hits) < 100:
+                break
+            offset += 100
+        for slug in slugs:
+            try:
+                self.resolve(slug)
+            except (LookupError, urllib.error.HTTPError) as e:
+                log(f"  {slug}: skipped, {e}")
+        return self
+
+    def resolve(self, project: str, trail=()):
+        info = get_json(f"{MODRINTH}/project/{urllib.parse.quote(project)}")
+        pid = info["id"]
+        if pid in self.by_id or pid in trail:
+            return pid
+        versions = get_json(f"{MODRINTH}/project/{pid}/version", loaders='["fabric"]',
+                            game_versions=json.dumps([self.mc]))
+        if not versions:
+            raise LookupError(f"{info['slug']} has no Fabric build for {self.mc}")
+        version = next((v for v in versions if v["version_type"] == "release"), versions[0])
+        requires = []
+        for dep in version["dependencies"]:
+            if dep["dependency_type"] != "required":
+                continue
+            dep_id = dep["project_id"] or get_json(f"{MODRINTH}/version/{dep['version_id']}")["project_id"]
+            requires.append(self.resolve(dep_id, (*trail, pid)))
+        self.by_id[pid] = {"slug": info["slug"], "version": version, "requires": requires}
+        return pid
+
+    def closure(self, pid):
+        """Every transitive dependency of pid, without pid."""
+        found, queue = [], list(self.by_id[pid]["requires"])
+        while queue:
+            dep = queue.pop()
+            if dep != pid and dep not in found and dep in self.by_id:
+                found.append(dep)
+                queue.extend(self.by_id[dep]["requires"])
+        return found
+
+    def jar(self, pid) -> Path:
+        files = self.by_id[pid]["version"]["files"]
+        file = next((f for f in files if f["primary"]), files[0])
+        sha = file["hashes"]["sha512"]
+        return download(file["url"], self.cache / f"{sha[:24]}.jar", "sha512", sha)
+
+
+def condition_class(jar) -> str:
+    """The class whose initialization means "this mod is present". It has to live in the mod's own jar, because a
+    bundled library can also be there without the mod.
+
+    An entry is only usable once its condition is reached, so the earliest class wins: Fabric creates language
+    adapters first and then runs preLaunch, main and client. Mods without those still have a mixin plugin or an entrypoint for another mod. Wrapper jars
+    such as Fabric API have no classes at all; the first bundled mod that has a condition class stands in for them.
+    """
+    with zipfile.ZipFile(jar) as zf:
+        names = set(zf.namelist())
+        if "fabric.mod.json" not in names:
+            return None
+
+        def read(name):
+            # Some mods ship raw line breaks inside strings, which Fabric Loader tolerates.
+            return json.loads(zf.read(name).decode("utf-8-sig"), strict=False)
+
+        mod = read("fabric.mod.json")
+        entrypoints = mod.get("entrypoints", {})
+
+        def of_stage(stage):
+            values = entrypoints.get(stage, [])
+            for value in values if isinstance(values, list) else [values]:
+                yield (value["value"] if isinstance(value, dict) else value).split("::")[0]
+
+        stages = ("preLaunch", "main", "client")
+        candidates = list(mod.get("languageAdapters", {}).values())
+        candidates += [name for stage in stages for name in of_stage(stage)]
+        for config in mod.get("mixins", []):
+            config = config["config"] if isinstance(config, dict) else config
+            if config in names:
+                candidates.append(read(config).get("plugin"))
+        candidates += [name for stage in entrypoints if stage not in stages for name in of_stage(stage)]
+        for name in candidates:
+            if name and name.replace(".", "/") + ".class" in names:
+                return name
+
+        if not any(name.endswith(".class") for name in names):
+            for nested in mod.get("jars", []):
+                found = nested["file"] in names and condition_class(io.BytesIO(zf.read(nested["file"])))
+                if found:
+                    return found
+    return None
+
+
+# --------------------------------------------------------------------------- #
+# Running the game
+# --------------------------------------------------------------------------- #
+class RunFailed(Exception):
+    pass
+
+
+class Harness:
+    def __init__(self, args, mc: str):
+        self.args = args
+        self.mc = mc
+        self.java = str(args.graalvm / "bin" / "java")
+        self.dir = args.work / "runs" / mc
+        self.world = self.dir / "world"
+        shutil.rmtree(self.dir, ignore_errors=True)
+        self.dir.mkdir(parents=True)
+
+    def judgelib(self, *command) -> list:
+        return [self.java, "-cp", str(self.args.judgelib), str(CI / "Launch.java"), *map(str, command)]
+
+    def install(self, loader: str) -> None:
+        out = self.dir / f"install-{loader.lower()}.log"
+        with open(out, "wb") as f:
+            code = subprocess.run(self.judgelib("install", loader, self.mc, self.args.work / "cache",
+                                                self.dir / "instances" / loader, self.args.graalvm),
+                                  stdout=f, stderr=subprocess.STDOUT, timeout=1800).returncode
+        if code != 0:
+            raise RunFailed(f"installing {loader} failed, see {out}")
+
+    def classpath(self, loader: str) -> list:
+        config = json.loads((self.dir / "instances" / loader / "instancecfg.json").read_text())
+        return [Path(p) for p in config["classpath"].split(os.pathsep) if p.endswith(".jar")]
+
+    def data_version(self) -> int:
+        with zipfile.ZipFile(self.args.work / "cache" / "libraries" / "versions" / self.mc / f"{self.mc}.jar") as jar:
+            return json.loads(jar.read("version.json"))["world_version"]
+
+    def start_server(self, server):
+        """Starts the vanilla server in offline mode. Its world is also what the singleplayer runs load."""
+        home = self.dir / "server"
+        home.mkdir()
+        jar = download(server["url"], self.args.work / "cache" / "servers" / f"{server['sha1']}.jar",
+                       "sha1", server["sha1"])
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            port = s.getsockname()[1]
+        (home / "eula.txt").write_text("eula=true\n")
+        (home / "server.properties").write_text(
+            f"online-mode=false\nenforce-secure-profile=false\nwhite-list=false\nenforce-whitelist=false\nserver-ip=127.0.0.1\nserver-port={port}\n"
+            f"level-name={WORLD}\nlevel-seed=metadata\ngamemode=creative\nview-distance=5\nmax-tick-time=-1\n")
+        # Without an account the server derives the UUID from the name. The op command would do so from the lower-case
+        # name, which is a different player.
+        player = uuid.UUID(bytes=hashlib.md5(f"OfflinePlayer:{PLAYER}".encode()).digest(), version=3)
+        (home / "ops.json").write_text(json.dumps([{"uuid": str(player), "name": PLAYER, "level": 4,
+                                                    "bypassesPlayerLimit": False}]))
+        out = home / "server.log"
+        process = subprocess.Popen([self.java, "-Xmx1500M", "-jar", str(jar), "nogui"], cwd=home,
+                                   stdin=subprocess.PIPE, stdout=open(out, "wb"), stderr=subprocess.STDOUT)
+        try:
+            self.wait_for(out, "Done (", process, START_TIMEOUT)
+            process.stdin.write(b"save-all flush\n")
+            process.stdin.flush()
+            self.wait_for(out, "Saved the game", process, 120)
+            shutil.copytree(home / WORLD, self.world, ignore=shutil.ignore_patterns("session.lock"))
+            self.allow_commands(self.world / "level.dat")
+        except BaseException:
+            process.kill()
+            process.wait()
+            raise
+        return process, port
+
+    @staticmethod
+    def allow_commands(level: Path) -> None:
+        """Turns on cheats for singleplayer. Server worlds have the tag, but set to 0."""
+        data = gzip.decompress(level.read_bytes())
+        tag = b"\x01\x00\x0dallowCommands"  # TAG_Byte, name length, name
+        if data.count(tag) != 1:
+            raise RunFailed(f"no allowCommands in {level}")
+        at = data.index(tag) + len(tag)
+        level.write_bytes(gzip.compress(data[:at] + b"\x01" + data[at + 1:]))
+
+    @staticmethod
+    def stop_server(process) -> None:
+        try:
+            process.communicate(b"stop\n", timeout=60)
+        except (subprocess.TimeoutExpired, BrokenPipeError):
+            process.kill()
+            process.wait()
+
+    @staticmethod
+    def wait_for(path: Path, text: str, process, timeout: int) -> None:
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            if text.encode() in path.read_bytes():
+                return
+            if process.poll() is not None:
+                raise RunFailed(f"exited with {process.returncode} before {text!r}, see {path}")
+            time.sleep(1)
+        raise RunFailed(f"no {text!r} within {timeout}s, see {path}")
+
+    def record(self, name: str, loader: str, mods=(), port=None, backend="default") -> dict:
+        """Launches the client, joins a world, plays a little and returns what the agent recorded."""
+        run = self.dir / name
+        shutil.rmtree(run, ignore_errors=True)
+        instance = run / "instance"
+        game = instance / "minecraft"
+        (game / "mods").mkdir(parents=True)
+        config = json.loads((self.dir / "instances" / loader / "instancecfg.json").read_text())
+        config.update(instanceDir=str(instance), gameDir=str(game))
+        (instance / "instancecfg.json").write_text(json.dumps(config))
+        (game / "options.txt").write_text(OPTIONS.format(data_version=self.data_version(), backend=backend))
+        for jar in mods:
+            shutil.copy(jar, game / "mods")
+
+        if port is None:
+            shutil.copytree(self.world, game / "saves" / WORLD)
+            join = ["--quickPlaySingleplayer", WORLD]
+        else:
+            join = ["--quickPlayMultiplayer", f"127.0.0.1:{port}"]
+
+        agent, out = run / "agent", run / "game.log"
+        display_read, display_write = os.pipe()
+        xvfb = subprocess.Popen(["Xvfb", "-displayfd", str(display_write), "-screen", "0", f"{SCREEN}x24",
+                                 "-nolisten", "tcp"], pass_fds=[display_write],
+                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        os.close(display_write)
+        launcher = None
+        try:
+            with os.fdopen(display_read) as f:
+                number = f.readline().strip()
+            if not number:
+                raise RunFailed("Xvfb did not start")
+            env = {k: v for k, v in os.environ.items() if k not in ("WAYLAND_DISPLAY", "XAUTHORITY")}
+            env.update(DISPLAY=f":{number}", LIBGL_ALWAYS_SOFTWARE="1", __GLX_VENDOR_LIBRARY_NAME="mesa",
+                       SDL_VIDEODRIVER="x11", SDL_VIDEO_DRIVER="x11", XDG_SESSION_TYPE="x11", ALSOFT_DRIVERS="null")
+            launcher = subprocess.Popen(
+                self.judgelib("launch", loader, self.mc, self.args.work / "cache", instance, self.args.graalvm,
+                              agent, *join),
+                env=env, stdin=subprocess.DEVNULL, stdout=open(out, "wb"), stderr=subprocess.STDOUT,
+                start_new_session=True)
+            joined = out if port is None else self.dir / "server" / "server.log"
+            self.wait_for(joined, f"{PLAYER} joined the game", launcher, START_TIMEOUT)
+            time.sleep(SETTLE)
+            self.play(env)
+            subprocess.run(["import", "-window", "root", str(run / "screen.png")], env=env, timeout=30,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if launcher.poll() is not None:
+                raise RunFailed(f"the game exited during the walkthrough, see {out}")
+            text = out.read_text(errors="replace")
+            used = re.search(r"Using graphics backend (\w+)", text)
+            if used and backend not in ("default", used[1].lower()):
+                log(f"  {name}: this machine has no {backend}, the game used {used[1]}; its metadata will be missing")
+            if CHAT not in text or f"Teleported {PLAYER}" not in text or "Modified entity data" not in text:
+                # Mods may well rebind or cover the chat, but plain Minecraft has to react to the input.
+                if not mods:
+                    raise RunFailed(f"the walkthrough had no effect, see {run / 'screen.png'}")
+                log(f"  {name}: the chat or the trip to the End did not get through")
+            self.stop_game(launcher)
+        finally:
+            if launcher and launcher.poll() is None:
+                os.killpg(launcher.pid, signal.SIGKILL)
+                launcher.wait()
+            xvfb.terminate()
+            xvfb.wait()
+        doc = metadata.clean(metadata.load(agent / "reachability-metadata.json"))
+        if not doc.get("reflection"):
+            raise RunFailed(f"the agent wrote no metadata to {agent}")
+        if not self.args.keep:
+            shutil.rmtree(instance, ignore_errors=True)
+        return doc
+
+    @staticmethod
+    def play(env) -> None:
+        def xdotool(*command):
+            return subprocess.run(["xdotool", *command], env=env, timeout=30, capture_output=True, text=True)
+
+        # There is no window manager, so nothing else gives the window keyboard focus.
+        xdotool("mousemove", "640", "360")
+        window = xdotool("getmouselocation", "--shell").stdout.partition("WINDOW=")[2].strip()
+        if not window or f"Geometry: {SCREEN}\n" in xdotool("getwindowgeometry", window).stdout:
+            raise RunFailed("no Minecraft window")
+        xdotool("windowfocus", window)
+        for command, pause in WALKTHROUGH:
+            xdotool(*command)
+            time.sleep(pause)
+
+    @staticmethod
+    def stop_game(launcher) -> None:
+        """SIGTERM lets the JVM shut down in order, which is when the agent writes its output."""
+        children = Path(f"/proc/{launcher.pid}/task").glob("*/children")
+        for pid in " ".join(c.read_text() for c in children).split():
+            os.kill(int(pid), signal.SIGTERM)
+        try:
+            launcher.wait(STOP_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            raise RunFailed(f"the game did not stop within {STOP_TIMEOUT}s")
+
+
+# --------------------------------------------------------------------------- #
+# What the walkthrough cannot reach
+# --------------------------------------------------------------------------- #
+def class_names(jars) -> set:
+    names = set()
+    for jar in jars:
+        with zipfile.ZipFile(jar) as zf:
+            names.update(n[:-6].replace("/", ".") for n in zf.namelist() if n.endswith(".class"))
+    return names
+
+
+def authlib_metadata(jars) -> dict:
+    """Authlib's JSON classes. CI plays without an account, so the game never gets to parse most of the responses."""
+    authlib = [jar for jar in jars if jar.name.startswith("authlib-")]
+    found = [n for n in class_names(authlib) if re.search(r"\.(request|response)\.", n)]
+    if not found:
+        raise RunFailed("authlib has no request and response classes, authlib_metadata needs an update")
+    return {"reflection": [{"type": name, "allDeclaredFields": True, "allDeclaredConstructors": True,
+                            "allDeclaredMethods": True, "unsafeAllocated": True} for name in sorted(found)]}
+
+
+def nearest_covered(manifest, mc: str):
+    """The covered version released closest to mc."""
+    order = [v["id"] for v in manifest["versions"]]
+    covered = [v for v in order if v != mc and (VERSIONS / v / "reachability-metadata.json").is_file()]
+    return min(covered, key=lambda v: abs(order.index(v) - order.index(mc)), default=None)
+
+
+def carry_forward(doc, jars) -> dict:
+    """The vanilla entries of another version that still make sense for the version with these jars. This keeps what
+    was recorded by hand, for example with a real account or in the End."""
+    classes = class_names(jars)
+
+    def applies(name) -> bool:
+        base = name.removesuffix("[]")
+        if "." not in base:  # primitives, or obfuscated names, which mean another class in every version
+            return base in ("boolean", "byte", "char", "short", "int", "long", "float", "double")
+        return base in classes or not base.startswith(("net.minecraft.", "com.mojang."))
+
+    out = {}
+    for path, entries in metadata.sections(metadata.unconditional(metadata.clean(doc))):
+        for entry in entries:
+            if not isinstance(entry.get("type"), str) or applies(entry["type"]):
+                metadata.append(out, path, entry)
+    return out
+
+
+def fabric_supports(mc: str) -> bool:
+    try:
+        return bool(get_json(f"{FABRIC_META}/versions/loader/{urllib.parse.quote(mc)}"))
+    except urllib.error.HTTPError as e:
+        if e.code in (400, 404):
+            return False
+        raise
+
+
+# --------------------------------------------------------------------------- #
+# One Minecraft version
+# --------------------------------------------------------------------------- #
+def cover(args, manifest, mc: str, deadline: float) -> list:
+    """Brings versions/<mc> up to date. Returns a line for the report, or an empty list if nothing was new."""
+    target = VERSIONS / mc / "reachability-metadata.json"
+    sources_path = VERSIONS / mc / "sources.json"
+    sources = metadata.load(sources_path) or {"minecraft": mc, "mods": {}}
+    config = json.loads((CI / "mods.json").read_text())
+    mods = Mods(mc, args.work / "cache" / "mods")
+    # A new release often has to do without Fabric for some days. A later run adds it.
+    loaders = ["VANILLA"]
+    if fabric_supports(mc):
+        loaders.append("FABRIC")
+        mods.select(args.mods, config["include"], config["exclude"])
+    else:
+        log(f"{mc}: no Fabric Loader yet")
+
+    def is_new(pid):
+        mod = mods.by_id[pid]
+        done = sources["mods"].get(mod["slug"])
+        if done is None or done["version_id"] != mod["version"]["id"]:
+            return True
+        return args.force or args.retry_failed and done["status"] == "failed"
+
+    todo = [pid for pid in mods.by_id if is_new(pid)]
+    need_baseline = args.force or any(loader.lower() not in sources for loader in loaders)
+    if not todo and not need_baseline:
+        log(f"{mc}: up to date")
+        return []
+    log(f"{mc}: {'baseline and ' if need_baseline else ''}{len(todo)} of {len(mods.by_id)} mods to record")
+    if args.plan:
+        for pid in todo:
+            print(f"  {mods.by_id[pid]['slug']} {mods.by_id[pid]['version']['version_number']}")
+        return []
+
+    entry = next(v for v in manifest["versions"] if v["id"] == mc)
+    version = get_json(entry["url"])
+    harness = Harness(args, mc)
+    for loader in loaders:
+        harness.install(loader)
+
+    def attempt(name, *run_args, **run_kwargs):
+        try:
+            return harness.record(name, *run_args, **run_kwargs)
+        except RunFailed as e:
+            log(f"  {name}: {e}; trying once more")
+            return harness.record(name, *run_args, **run_kwargs)
+
+    # The baselines are always recorded, because the mods are diffed against them.
+    server, port = harness.start_server(version["downloads"]["server"])
+    try:
+        with ThreadPoolExecutor(args.jobs) as pool:
+            baseline = {
+                (loader, kind): pool.submit(attempt, f"{loader.lower()}-{kind}", loader,
+                                            port=port if kind == "multiplayer" else None,
+                                            backend="vulkan" if kind == "multiplayer" else "opengl")
+                for loader in loaders for kind in ("singleplayer", "multiplayer")
+                # Two clients with the same name cannot be on the server at once, so Fabric only does singleplayer.
+                if (loader, kind) != ("FABRIC", "multiplayer")
+            }
+            baseline = {k: f.result() for k, f in baseline.items()}
+    finally:
+        harness.stop_server(server)
+    vanilla, fabric = {}, {}
+    for (loader, _), doc in baseline.items():
+        metadata.merge_into(vanilla if loader == "VANILLA" else fabric, doc)
+    log(f"  baseline: {metadata.count(vanilla)} vanilla entries, {metadata.count(fabric)} with Fabric")
+
+    doc = metadata.load(target)
+    metadata.merge_into(doc, vanilla)
+    jars = harness.classpath("VANILLA")
+    metadata.merge_into(doc, authlib_metadata(jars))
+    if not target.is_file():
+        source = nearest_covered(manifest, mc)
+        if source:
+            carried = carry_forward(metadata.load(VERSIONS / source / target.name), jars)
+            log(f"  {metadata.merge_into(doc, carried)} entries carried over from {source}")
+            sources["carried_from"] = source
+    unconditional = metadata.unconditional(doc)
+    metadata.merge_into(doc, metadata.with_condition(metadata.subtract(fabric, unconditional), FABRIC_CONDITION))
+    for loader in loaders:
+        sources[loader.lower()] = {"graalvm": args.graalvm_version}
+
+    def record_mod(pid):
+        """Launches one mod with its dependencies. Raises RunFailed if it does not get into a world."""
+        if time.monotonic() > deadline:
+            return None
+        slug = mods.by_id[pid]["slug"]
+        jars = [mods.jar(p) for p in [pid, *mods.closure(pid)]]
+        condition = config["conditions"].get(slug) or condition_class(jars[0])
+        if condition is None:
+            raise RunFailed("found no class to use as the condition, set one under conditions in ci/mods.json")
+        started = time.monotonic()
+        recorded = attempt(f"mod-{slug}", "FABRIC", mods=jars)
+        log(f"  {slug}: recorded in {time.monotonic() - started:.0f}s")
+        return condition, recorded
+
+    # A mod's metadata must not repeat its dependencies', so those are recorded even if they are not new.
+    wanted = list(dict.fromkeys(p for pid in todo for p in [pid, *mods.closure(pid)]))
+    with ThreadPoolExecutor(args.jobs) as pool:
+        futures = {pid: pool.submit(record_mod, pid) for pid in wanted}
+    results = {}
+    failed, postponed = [], 0
+    for pid, future in futures.items():
+        mod = mods.by_id[pid]
+        state = {"version": mod["version"]["version_number"], "version_id": mod["version"]["id"]}
+        try:
+            results[pid] = future.result()
+        except Exception as e:  # one broken mod must not lose the others
+            log(f"  {mod['slug']}: failed, {e}")
+            failed.append(mod["slug"])
+            sources["mods"][mod["slug"]] = {**state, "status": "failed"}
+            continue
+        if results[pid] is None:
+            postponed += 1
+        else:
+            sources["mods"][mod["slug"]] = {**state, "status": "ok", "condition": results[pid][0]}
+
+    recorded = 0
+    for pid in wanted:
+        if not results.get(pid):
+            continue
+        condition, own = results[pid]
+        deps = [results[p][1] for p in mods.closure(pid) if results.get(p)]
+        extra = metadata.subtract(own, unconditional, fabric, *deps)
+        metadata.merge_into(doc, metadata.with_condition(extra, condition))
+        log(f"  {mods.by_id[pid]['slug']}: {metadata.count(extra)} entries if {condition} is reached")
+        recorded += 1
+
+    sources["mods"] = dict(sorted(sources["mods"].items()))
+    metadata.save(target, doc)
+    metadata.save(sources_path, sources)
+    report = f"{mc}: {' and '.join(loader.capitalize() for loader in loaders)} and {recorded} mods recorded"
+    if failed:
+        report += f", failed: {', '.join(sorted(failed))}"
+    if postponed:
+        report += f", {postponed} left for the next run"
+    if args.commit:
+        subprocess.run(["git", "add", "--", str(target), str(sources_path)], cwd=CI.parent, check=True)
+        if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=CI.parent).returncode:
+            subprocess.run(["git", "commit", "-q", "-m", f"{mc}: update reachability metadata", "-m", report],
+                           cwd=CI.parent, check=True)
+    return [report]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("versions", nargs="*", help="Minecraft versions (default: walk releases down to --min-version)")
+    ap.add_argument("--min-version", default="26.4", help="oldest release to walk to (default: %(default)s)")
+    ap.add_argument("--mods", type=int, default=25, help="most-downloaded Fabric mods per version (default: %(default)s)")
+    ap.add_argument("--jobs", type=int, default=2, help="clients to run at once, about 4 GB each (default: %(default)s)")
+    ap.add_argument("--budget-minutes", type=int, default=360, help="start no further mods or versions after this long")
+    ap.add_argument("--graalvm", type=Path, required=True, help="GraalVM home with the native-image agent")
+    ap.add_argument("--judgelib", type=Path, required=True, help="JudgeLib jar with its dependencies")
+    ap.add_argument("--work", type=Path, default=CI.parent / "work", help="downloads and run directories")
+    ap.add_argument("--report", type=Path, help="write a Markdown summary here")
+    ap.add_argument("--commit", action="store_true", help="commit each version when it is done")
+    ap.add_argument("--retry-failed", action="store_true", help="launch mods again that failed before")
+    ap.add_argument("--force", action="store_true", help="record everything again")
+    ap.add_argument("--plan", action="store_true", help="only print what would be recorded")
+    ap.add_argument("--keep", action="store_true", help="keep the game directories of successful runs")
+    args = ap.parse_args()
+    args.graalvm, args.judgelib, args.work = (p.resolve() for p in (args.graalvm, args.judgelib, args.work))
+
+    missing = [t for t in ("Xvfb", "xdotool", "import") if not shutil.which(t)]
+    if missing and not args.plan:
+        raise SystemExit(f"Missing on this machine: {', '.join(missing)} (packages: xvfb, xdotool, imagemagick)")
+    if not (args.graalvm / "lib" / "libnative-image-agent.so").is_file():
+        raise SystemExit(f"{args.graalvm} has no native-image agent")
+    release = dict(line.split("=", 1) for line in (args.graalvm / "release").read_text().splitlines() if "=" in line)
+    args.graalvm_version = release.get("GRAALVM_VERSION", release.get("JAVA_VERSION", "")).strip('"')
+
+    deadline = time.monotonic() + args.budget_minutes * 60
+    manifest = get_json(MANIFEST_URL)
+    report, broken = [], []
+    for mc in select_versions(manifest, args.versions, args.min_version):
+        if time.monotonic() > deadline:
+            report.append(f"{mc}: left for the next run")
+            continue
+        try:
+            report += cover(args, manifest, mc, deadline)
+        except (RunFailed, OSError, subprocess.SubprocessError) as e:
+            log(f"{mc}: failed, {e}")
+            broken.append(mc)
+            report.append(f"{mc}: failed, {e}")
+    for line in report:
+        log(line)
+    if args.report:
+        args.report.write_text("".join(f"- {line}\n" for line in report), encoding="utf-8")
+    sys.exit(1 if broken else 0)
+
+
+if __name__ == "__main__":
+    main()

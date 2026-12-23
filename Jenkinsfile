@@ -1,0 +1,142 @@
+pipeline {
+	agent {
+		label 'judgecore'
+	}
+	options {
+		disableConcurrentBuilds()
+		buildDiscarder(logRotator(numToKeepStr: '30', artifactNumToKeepStr: '5'))
+		timeout(time: 12, unit: 'HOURS')
+	}
+	triggers {
+		cron('H 3 * * *')
+	}
+	parameters {
+		string(
+			name: 'VERSIONS',
+			defaultValue: '',
+			description: 'Minecraft versions to cover, space separated. Empty walks every release from the newest down to MIN_VERSION, plus everything already in versions/'
+		)
+		string(
+			name: 'MIN_VERSION',
+			defaultValue: '26.4',
+			description: 'Oldest release to walk to. Needs 1.20 or newer'
+		)
+		string(
+			name: 'MODS',
+			defaultValue: '25',
+			description: 'How many of the most downloaded Fabric mods to cover per version'
+		)
+		string(
+			name: 'JOBS',
+			defaultValue: '2',
+			description: 'Minecraft clients to run at once, about 4 GB of memory each'
+		)
+		string(
+			name: 'BUDGET_MINUTES',
+			defaultValue: '360',
+			description: 'Start nothing new after this long. The next build continues where this one stopped'
+		)
+		booleanParam(
+			name: 'RETRY_FAILED',
+			defaultValue: false,
+			description: 'Launch mods again that failed in an earlier build. A new mod version is always tried'
+		)
+		booleanParam(
+			name: 'PUBLISH',
+			defaultValue: true,
+			description: 'Push to the metadata/auto branch and open a pull request'
+		)
+	}
+	environment {
+		GRAALVM_RELEASE = '25i7-25.0.5.1-ea.02'
+		GRAALVM_HOME = "${env.WORKSPACE}/graalvm-metaspace/${GRAALVM_RELEASE}"
+		JUDGELIB_URL = 'https://raw.githubusercontent.com/MCNative-Team/MCNativeBuilder/e31bcc5ca5bf92bcd3d28da875373708189b42b6/libs/judgelib-0.1.0.jar'
+		JUDGELIB_SHA256 = 'f29bb4dd6d99f729102b5c6e1d3802fe466fae21140095dbbb95687486acf92a'
+		REPO = 'MCNative-Team/mcnative-metadata'
+		BASE = 'main'
+		BRANCH = 'metadata/auto'
+	}
+
+	stages {
+		stage('Checkout') {
+			steps {
+				checkout scm
+				// Continue on an unmerged pull request, otherwise every build would record the same things again.
+				sh '''
+					set -eu
+					git config user.name "metadata-ci"
+					git config user.email "metadata-ci@localhost"
+					url="https://github.com/$REPO.git"
+					git fetch --no-tags "$url" "+refs/heads/$BASE:refs/remotes/publish/base"
+					git checkout -B "$BRANCH" refs/remotes/publish/base
+					if git fetch --no-tags "$url" "+refs/heads/$BRANCH:refs/remotes/publish/auto"; then
+						git checkout -B "$BRANCH" refs/remotes/publish/auto
+						if ! git merge --no-edit refs/remotes/publish/base; then
+							echo "$BRANCH conflicts with $BASE, starting over from $BASE"
+							git merge --abort
+							git reset --hard refs/remotes/publish/base
+						fi
+					fi
+				'''
+			}
+		}
+		stage('Setup Environment') {
+			steps {
+				sh '''
+					set -eu
+					for tool in Xvfb xdotool import python3 curl; do
+						command -v "$tool" >/dev/null || { echo "Missing $tool. Needed: xvfb xdotool imagemagick python3 curl and Mesa's software OpenGL" >&2; exit 1; }
+					done
+
+					if [ ! -x "$GRAALVM_HOME/bin/java" ]; then
+						rm -rf graalvm-metaspace graalvm-metaspace.tar.gz
+						mkdir graalvm-metaspace
+						curl -fL --retry 3 -o graalvm-metaspace.tar.gz "https://github.com/graalvm/oracle-graalvm-ea-builds/releases/download/jdk-$GRAALVM_RELEASE/graalvm-jdk-${GRAALVM_RELEASE}_linux-x64_bin.tar.gz"
+						tar -xf graalvm-metaspace.tar.gz -C graalvm-metaspace
+						rm graalvm-metaspace.tar.gz
+						ln -s "$(echo "$WORKSPACE"/graalvm-metaspace/graalvm-*)" "$GRAALVM_HOME"
+					fi
+					test -f "$GRAALVM_HOME/lib/libnative-image-agent.so"
+
+					mkdir -p work
+					if ! echo "$JUDGELIB_SHA256  work/judgelib.jar" | sha256sum -c --status 2>/dev/null; then
+						curl -fL --retry 3 -o work/judgelib.jar "$JUDGELIB_URL"
+						echo "$JUDGELIB_SHA256  work/judgelib.jar" | sha256sum -c
+					fi
+				'''
+			}
+		}
+		stage('Generate') {
+			steps {
+				// A version that fails turns the build unstable, and the finished ones are still published.
+				catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+					sh '''
+						set -eu
+						rm -f work/report.md
+						retry=
+						if [ "$RETRY_FAILED" = "true" ]; then retry=--retry-failed; fi
+						# VERSIONS is a list, so it is split on purpose.
+						python3 ci/generate.py --graalvm "$GRAALVM_HOME" --judgelib work/judgelib.jar --work work \
+							--min-version "$MIN_VERSION" --mods "$MODS" --jobs "$JOBS" --budget-minutes "$BUDGET_MINUTES" \
+							--report work/report.md --commit $retry -- $VERSIONS
+					'''
+				}
+			}
+		}
+		stage('Publish') {
+			when {
+				expression { params.PUBLISH }
+			}
+			steps {
+				withCredentials([usernamePassword(credentialsId: 'mcnative-metadata-github', usernameVariable: 'GH_USER', passwordVariable: 'GH_TOKEN')]) {
+					sh 'ci/publish.sh'
+				}
+			}
+		}
+	}
+	post {
+		always {
+			archiveArtifacts artifacts: 'work/report.md, work/runs/**/*.log, work/runs/**/screen.png, versions/**/*.json', allowEmptyArchive: true
+		}
+	}
+}

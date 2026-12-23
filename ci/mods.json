@@ -1,5 +1,5 @@
 {
-  "include": [],
+  "include": ["controlify"],
   "exclude": [],
   "conditions": {}
 }

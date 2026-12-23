@@ -397,6 +397,8 @@ class Harness:
             if not number:
                 raise RunFailed("Xvfb did not start")
             env = {k: v for k, v in os.environ.items() if k not in ("WAYLAND_DISPLAY", "XAUTHORITY")}
+            # Xvfb may have no GLX visual with sRGB, which the game asks for. EGL does not need one.
+            env["SDL_VIDEO_FORCE_EGL"] = "1"
             env.update(DISPLAY=f":{number}", LIBGL_ALWAYS_SOFTWARE="1", __GLX_VENDOR_LIBRARY_NAME="mesa",
                        SDL_VIDEODRIVER="x11", SDL_VIDEO_DRIVER="x11", XDG_SESSION_TYPE="x11", ALSOFT_DRIVERS="null")
             launcher = subprocess.Popen(

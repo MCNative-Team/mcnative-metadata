@@ -90,9 +90,14 @@ pipeline {
 			steps {
 				sh '''
 					set -eu
-					for tool in Xvfb xdotool import python3 curl; do
-						command -v "$tool" >/dev/null || { echo "Missing $tool. Needed: xvfb xdotool imagemagick python3 curl and Mesa's software OpenGL" >&2; exit 1; }
+					for tool in Xvfb xvfb-run xauth glxinfo xdotool import python3 curl; do
+						command -v "$tool" >/dev/null || { echo "Missing $tool. Needed: xvfb xauth mesa-utils xdotool imagemagick python3 curl and Mesa's software OpenGL" >&2; exit 1; }
 					done
+					# Without GLX the game hangs until the timeout instead of exiting. Same settings as in generate.py.
+					if ! xvfb-run -a -s "-screen 0 1280x720x24 -nolisten tcp" env LIBGL_ALWAYS_SOFTWARE=1 __GLX_VENDOR_LIBRARY_NAME=mesa glxinfo -B; then
+						echo "No software OpenGL in Xvfb. On Debian and Ubuntu: apt install libgl1 libglx-mesa0 libgl1-mesa-dri" >&2
+						exit 1
+					fi
 
 					if [ ! -x "$GRAALVM_HOME/bin/java" ]; then
 						rm -rf graalvm-metaspace graalvm-metaspace.tar.gz

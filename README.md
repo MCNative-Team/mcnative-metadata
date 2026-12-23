@@ -35,7 +35,7 @@ metadata files, so entries recorded by hand stay.
 ### Setup
 
 - An agent labelled `judgecore`, Linux x86-64, with `Xvfb`, `xdotool`, ImageMagick, Python 3.9+, curl and Mesa's
-  software renderers (on Debian: `xvfb xdotool imagemagick python3 curl libgl1-mesa-dri mesa-vulkan-drivers`), and about
+  software renderers (on Debian: `xvfb xauth mesa-utils xdotool imagemagick python3 curl libgl1 libglx-mesa0 libgl1-mesa-dri mesa-vulkan-drivers`), and about
   4 GB of memory per job. Without a Vulkan driver the game falls back to OpenGL and the log says what is missing.
 - A username/password credential `mcnative-metadata-github` whose password is a GitHub token with write access to
   contents and pull requests of this repository.

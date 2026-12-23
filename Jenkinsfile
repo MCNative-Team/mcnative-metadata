@@ -55,6 +55,12 @@ pipeline {
 		REPO = 'MCNative-Team/mcnative-metadata'
 		BASE = 'main'
 		BRANCH = 'metadata/auto'
+		// The first build after a parameter is added does not get it as a shell variable, but params has its default.
+		MIN_VERSION = "${params.MIN_VERSION}"
+		MODS = "${params.MODS}"
+		JOBS = "${params.JOBS}"
+		BUDGET_MINUTES = "${params.BUDGET_MINUTES}"
+		RETRY_FAILED = "${params.RETRY_FAILED}"
 	}
 
 	stages {
@@ -115,10 +121,10 @@ pipeline {
 						rm -f work/report.md
 						retry=
 						if [ "$RETRY_FAILED" = "true" ]; then retry=--retry-failed; fi
-						# VERSIONS is a list, so it is split on purpose.
+						# VERSIONS is a list, so it is split on purpose. It can be unset when empty.
 						python3 ci/generate.py --graalvm "$GRAALVM_HOME" --judgelib work/judgelib.jar --work work \
 							--min-version "$MIN_VERSION" --mods "$MODS" --jobs "$JOBS" --budget-minutes "$BUDGET_MINUTES" \
-							--report work/report.md --commit $retry -- $VERSIONS
+							--report work/report.md --commit $retry -- ${VERSIONS:-}
 					'''
 				}
 			}

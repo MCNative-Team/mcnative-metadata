@@ -1,0 +1,82 @@
+{
+  "minecraft": "26.4",
+  "mods": {
+    "cloth-config": {
+      "version": "26.4.173+fabric",
+      "version_id": "FFM7lJli",
+      "status": "ok",
+      "condition": "me.shedaniel.autoconfig.example.ExampleInits"
+    },
+    "controlify": {
+      "version": "4.1.0+mc26.4",
+      "version_id": "1u3hz6Zk",
+      "status": "ok",
+      "condition": "dev.isxander.controlify.fabric.impl.ControlifyBootstrap"
+    },
+    "entityculling": {
+      "version": "1.12.3",
+      "version_id": "kPeEL9g4",
+      "status": "ok",
+      "condition": "dev.tr7zw.entityculling.EntityCullingMod"
+    },
+    "fabric-api": {
+      "version": "0.170.1+26.4.1",
+      "version_id": "PBs6hru1",
+      "status": "ok",
+      "condition": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl"
+    },
+    "ferrite-core": {
+      "version": "9.0.0-fabric",
+      "version_id": "d5ddUdiB",
+      "status": "ok",
+      "condition": "malte0811.ferritecore.mixin.blockstatecache.Config"
+    },
+    "immediatelyfast": {
+      "version": "1.18.1+26.4.1-fabric",
+      "version_id": "kzVmBemv",
+      "status": "ok",
+      "condition": "net.raphimc.immediatelyfast.injection.ImmediatelyFastMixinPlugin"
+    },
+    "iris": {
+      "version": "1.12.5+26.4.1-fabric",
+      "version_id": "nBF8yX1c",
+      "status": "ok",
+      "condition": "net.irisshaders.iris.compat.dh.DHMixinConfigPlugin"
+    },
+    "lithium": {
+      "version": "mc26.4-0.27.1-fabric",
+      "version_id": "8yeb3Imo",
+      "status": "ok",
+      "condition": "net.caffeinemc.mods.lithium.fabric.LithiumFabricMod"
+    },
+    "modmenu": {
+      "version": "22.0.0-rc.3",
+      "version_id": "YGfRZrvk",
+      "status": "ok",
+      "condition": "com.terraformersmc.modmenu.ModMenu"
+    },
+    "placeholder-api": {
+      "version": "3.3.0+26.4",
+      "version_id": "JQNA7QrS",
+      "status": "failed"
+    },
+    "sodium": {
+      "version": "mc26.4-0.9.4-fabric",
+      "version_id": "Q5eO2uNw",
+      "status": "ok",
+      "condition": "net.caffeinemc.mods.sodium.fabric.SodiumPreLaunch"
+    },
+    "yacl": {
+      "version": "3.9.12+26.4-fabric",
+      "version_id": "f3Fh91cl",
+      "status": "ok",
+      "condition": "dev.isxander.yacl3.platform.PlatformEntrypoint"
+    }
+  },
+  "vanilla": {
+    "graalvm": "25.7.0-dev"
+  },
+  "fabric": {
+    "graalvm": "25.7.0-dev"
+  }
+}

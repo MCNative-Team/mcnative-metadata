@@ -1,11 +1,35 @@
 {
   "minecraft": "1.20.1",
   "mods": {
+    "3dskinlayers": {
+      "version": "1.12.0",
+      "version_id": "wg8JlEK4",
+      "status": "ok",
+      "condition": "dev.tr7zw.skinlayers.SkinLayersMod"
+    },
+    "appleskin": {
+      "version": "2.5.2+mc1.20.1",
+      "version_id": "N5XeV21r",
+      "status": "ok",
+      "condition": "squeek.appleskin.AppleSkin"
+    },
+    "architectury-api": {
+      "version": "9.2.14+fabric",
+      "version_id": "WbL7MStR",
+      "status": "ok",
+      "condition": "dev.architectury.utils.fabric.GameInstanceImpl"
+    },
     "cloth-config": {
       "version": "11.1.165+fabric",
       "version_id": "skiAGc3N",
       "status": "ok",
       "condition": "me.shedaniel.autoconfig.example.ExampleInits"
+    },
+    "continuity": {
+      "version": "3.0.0+1.20.1",
+      "version_id": "qGTDcjHM",
+      "status": "ok",
+      "condition": "me.pepperbell.continuity.client.ContinuityClient"
     },
     "controlify": {
       "version": "2.1.2",
@@ -13,11 +37,23 @@
       "status": "ok",
       "condition": "dev.isxander.controlify.ControlifyBootstrap"
     },
+    "entity-model-features": {
+      "version": "3.3.17-fabric-1.20.1",
+      "version_id": "WpwVKrAj",
+      "status": "ok",
+      "condition": "traben.entity_model_features.EMFInit"
+    },
     "entityculling": {
       "version": "1.12.3",
       "version_id": "UwqQdksx",
       "status": "ok",
       "condition": "dev.tr7zw.entityculling.EntityCullingMod"
+    },
+    "entitytexturefeatures": {
+      "version": "7.2.11-fabric-1.20.1",
+      "version_id": "gMgPmOYX",
+      "status": "ok",
+      "condition": "traben.entity_texture_features.ETFInit"
     },
     "fabric-api": {
       "version": "0.92.13+1.20.1",
@@ -25,11 +61,23 @@
       "status": "ok",
       "condition": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl"
     },
+    "fabric-language-kotlin": {
+      "version": "1.14.4+kotlin.2.5.0",
+      "version_id": "5gm6MHc3",
+      "status": "ok",
+      "condition": "net.fabricmc.language.kotlin.KotlinAdapter"
+    },
     "ferrite-core": {
       "version": "6.0.1",
       "version_id": "unerR5MN",
       "status": "ok",
       "condition": "malte0811.ferritecore.mixin.blockstatecache.Config"
+    },
+    "geckolib": {
+      "version": "4.8.6",
+      "version_id": "rt5We1KU",
+      "status": "ok",
+      "condition": "software.bernie.example.GeckoLibMod"
     },
     "immediatelyfast": {
       "version": "1.5.6+1.20.4-fabric",
@@ -43,11 +91,29 @@
       "status": "ok",
       "condition": "net.irisshaders.iris.compat.indigo.mixin.IrisIndigoCompatMixinPlugin"
     },
+    "jei": {
+      "version": "15.75.0.244",
+      "version_id": "XgC44Ayp",
+      "status": "ok",
+      "condition": "mezz.jei.fabric.JustEnoughItems"
+    },
     "lithium": {
       "version": "mc1.20.1-0.11.4-fabric",
       "version_id": "iEcXOkz4",
       "status": "ok",
       "condition": "me.jellysquid.mods.lithium.common.LithiumMod"
+    },
+    "mezzconfig": {
+      "version": "0.7.6",
+      "version_id": "u7YbT4Xy",
+      "status": "ok",
+      "condition": "net.mezzdev.config.fabric.ConfigFabric"
+    },
+    "modernfix": {
+      "version": "5.25.2+mc1.20.1",
+      "version_id": "rPmgLeZC",
+      "status": "ok",
+      "condition": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
     },
     "modmenu": {
       "version": "7.2.2",
@@ -55,11 +121,40 @@
       "status": "ok",
       "condition": "com.terraformersmc.modmenu.ModMenu"
     },
+    "not-enough-animations": {
+      "version": "1.12.8",
+      "version_id": "r6VLcYEG",
+      "status": "ok",
+      "condition": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+    },
+    "reeses-sodium-options": {
+      "version": "mc1.20.1-1.7.2",
+      "version_id": "Rc9pkPug",
+      "status": "failed"
+    },
     "sodium": {
       "version": "mc1.20.1-0.5.13-fabric",
       "version_id": "OihdIimA",
       "status": "ok",
       "condition": "me.jellysquid.mods.sodium.client.SodiumPreLaunch"
+    },
+    "sodium-extra": {
+      "version": "mc1.20.1-0.5.9",
+      "version_id": "mDbF0LZT",
+      "status": "ok",
+      "condition": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod"
+    },
+    "xaeros-minimap": {
+      "version": "fabric-1.20.1-26.6.0",
+      "version_id": "PTqhBV8t",
+      "status": "ok",
+      "condition": "xaero.minimap.XaeroMinimapFabric"
+    },
+    "xaeros-world-map": {
+      "version": "fabric-1.20.1-1.47.0",
+      "version_id": "rjV8OOdS",
+      "status": "ok",
+      "condition": "xaero.map.WorldMapFabric"
     },
     "yacl": {
       "version": "3.6.6+1.20.1-fabric",

@@ -1,0 +1,77 @@
+{
+  "minecraft": "1.20.1",
+  "mods": {
+    "cloth-config": {
+      "version": "11.1.165+fabric",
+      "version_id": "skiAGc3N",
+      "status": "ok",
+      "condition": "me.shedaniel.autoconfig.example.ExampleInits"
+    },
+    "controlify": {
+      "version": "2.1.2",
+      "version_id": "gYWWawgz",
+      "status": "ok",
+      "condition": "dev.isxander.controlify.ControlifyBootstrap"
+    },
+    "entityculling": {
+      "version": "1.12.3",
+      "version_id": "UwqQdksx",
+      "status": "ok",
+      "condition": "dev.tr7zw.entityculling.EntityCullingMod"
+    },
+    "fabric-api": {
+      "version": "0.92.13+1.20.1",
+      "version_id": "yrEIcolH",
+      "status": "ok",
+      "condition": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl"
+    },
+    "ferrite-core": {
+      "version": "6.0.1",
+      "version_id": "unerR5MN",
+      "status": "ok",
+      "condition": "malte0811.ferritecore.mixin.blockstatecache.Config"
+    },
+    "immediatelyfast": {
+      "version": "1.5.6+1.20.4-fabric",
+      "version_id": "Idc4tXPI",
+      "status": "ok",
+      "condition": "net.raphimc.immediatelyfast.injection.ImmediatelyFastMixinPlugin"
+    },
+    "iris": {
+      "version": "1.7.6+1.20.1",
+      "version_id": "s5eFLITc",
+      "status": "ok",
+      "condition": "net.irisshaders.iris.compat.indigo.mixin.IrisIndigoCompatMixinPlugin"
+    },
+    "lithium": {
+      "version": "mc1.20.1-0.11.4-fabric",
+      "version_id": "iEcXOkz4",
+      "status": "ok",
+      "condition": "me.jellysquid.mods.lithium.common.LithiumMod"
+    },
+    "modmenu": {
+      "version": "7.2.2",
+      "version_id": "lEkperf6",
+      "status": "ok",
+      "condition": "com.terraformersmc.modmenu.ModMenu"
+    },
+    "sodium": {
+      "version": "mc1.20.1-0.5.13-fabric",
+      "version_id": "OihdIimA",
+      "status": "ok",
+      "condition": "me.jellysquid.mods.sodium.client.SodiumPreLaunch"
+    },
+    "yacl": {
+      "version": "3.6.6+1.20.1-fabric",
+      "version_id": "dvS5DjUA",
+      "status": "ok",
+      "condition": "dev.isxander.yacl3.platform.PlatformEntrypoint"
+    }
+  },
+  "vanilla": {
+    "graalvm": "25.7.0-dev"
+  },
+  "fabric": {
+    "graalvm": "25.7.0-dev"
+  }
+}

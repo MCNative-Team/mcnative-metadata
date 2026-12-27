@@ -1,0 +1,183 @@
+{
+  "minecraft": "1.21.11",
+  "mods": {
+    "cloth-config": {
+      "version": "21.11.169+fabric",
+      "version_id": "H5PKdRcX",
+      "status": "ok",
+      "condition": "me.shedaniel.autoconfig.example.ExampleInits",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "controlify": {
+      "version": "3.0.1+lts",
+      "version_id": "qZW7FPjm",
+      "status": "ok",
+      "condition": "dev.isxander.controlify.ControlifyBootstrap",
+      "runtime_classes": {
+        "generated": [
+          "net.minecraft.class_481$Anonymous$*"
+        ],
+        "callers": {}
+      }
+    },
+    "entityculling": {
+      "version": "1.12.3",
+      "version_id": "TEVSrwME",
+      "status": "ok",
+      "condition": "dev.tr7zw.entityculling.EntityCullingMod",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "fabric-api": {
+      "version": "0.141.7+1.21.11",
+      "version_id": "aBAd8A8F",
+      "status": "ok",
+      "condition": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl",
+      "runtime_classes": {
+        "generated": [
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalBooleanRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl",
+          "net.minecraft.class_7706$1ItemGroupPosition$*",
+          "net.minecraft.class_7716$Anonymous$*"
+        ],
+        "callers": {}
+      }
+    },
+    "ferrite-core": {
+      "version": "8.2.0-fabric",
+      "version_id": "Ii0gP3D8",
+      "status": "ok",
+      "condition": "malte0811.ferritecore.mixin.blockstatecache.Config",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "immediatelyfast": {
+      "version": "1.14.4+1.21.11-fabric",
+      "version_id": "H6kGSQ5g",
+      "status": "ok",
+      "condition": "net.raphimc.immediatelyfast.injection.ImmediatelyFastMixinPlugin",
+      "runtime_classes": {
+        "generated": [
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl"
+        ],
+        "callers": {
+          "net.lenni0451.reflect.Agents": [
+            "defineClass"
+          ],
+          "net.lenni0451.reflect.ClassLoaders": [
+            "defineClass"
+          ],
+          "net.lenni0451.reflect.bytecode.wrapper.BuiltClass": [
+            "defineAnonymousClass"
+          ],
+          "net.lenni0451.reflect.proxy.ProxyClassDefiner": [
+            "defineClass"
+          ],
+          "net.lenni0451.reflect.wrapper.ASMWrapper": [
+            "defineAnonymousClass"
+          ]
+        }
+      }
+    },
+    "iris": {
+      "version": "1.10.8+1.21.11-fabric",
+      "version_id": "ka9PDlsN",
+      "status": "ok",
+      "condition": "net.irisshaders.iris.mixin.IrisMixinPlugin",
+      "runtime_classes": {
+        "generated": [
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl",
+          "net.minecraft.class_315$Anonymous$*",
+          "org.spongepowered.asm.synthetic.args.Args$*"
+        ],
+        "callers": {}
+      }
+    },
+    "lithium": {
+      "version": "mc1.21.11-0.21.4-fabric",
+      "version_id": "Ow7wA0kG",
+      "status": "ok",
+      "condition": "net.caffeinemc.mods.lithium.fabric.LithiumFabricMod",
+      "runtime_classes": {
+        "generated": [
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalBooleanRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalLongRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl",
+          "net.minecraft.class_1922$Anonymous$*",
+          "net.minecraft.class_4095$Anonymous$*",
+          "net.minecraft.class_4157$Anonymous$*",
+          "net.minecraft.class_5573$Anonymous$*"
+        ],
+        "callers": {}
+      }
+    },
+    "modmenu": {
+      "version": "17.0.1",
+      "version_id": "cLkYaVuL",
+      "status": "ok",
+      "condition": "com.terraformersmc.modmenu.ModMenu",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "placeholder-api": {
+      "version": "2.8.2+1.21.10",
+      "version_id": "qxjzQ9xY",
+      "status": "failed",
+      "runtime_classes": {
+        "callers": {}
+      }
+    },
+    "sodium": {
+      "version": "mc1.21.11-0.8.15-fabric",
+      "version_id": "YDluZZCl",
+      "status": "ok",
+      "condition": "net.caffeinemc.mods.sodium.fabric.SodiumPreLaunch",
+      "runtime_classes": {
+        "generated": [
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalBooleanRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl"
+        ],
+        "callers": {
+          "net.caffeinemc.mods.sodium.client.render.vertex.serializers.generated.VertexSerializerFactory": [
+            "defineClass"
+          ]
+        }
+      }
+    },
+    "yacl": {
+      "version": "3.8.2+1.21.11-fabric",
+      "version_id": "pHWDw3Vc",
+      "status": "ok",
+      "condition": "dev.isxander.yacl3.platform.PlatformEntrypoint",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    }
+  },
+  "carried_from": "26.1",
+  "vanilla": {
+    "graalvm": "25.7.0-dev"
+  },
+  "fabric": {
+    "graalvm": "25.7.0-dev",
+    "runtime_classes": {
+      "generated": []
+    }
+  },
+  "runtime_classes": {
+    "generated": [],
+    "callers": {}
+  }
+}

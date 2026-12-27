@@ -5,19 +5,28 @@
       "version": "1.12.0",
       "version_id": "FkP6Rsat",
       "status": "ok",
-      "condition": "dev.tr7zw.skinlayers.SkinLayersMod"
+      "condition": "dev.tr7zw.skinlayers.SkinLayersMod",
+      "runtime_classes": {
+        "callers": {}
+      }
     },
     "appleskin": {
       "version": "3.0.10+mc26.4",
       "version_id": "isur8gjV",
       "status": "ok",
-      "condition": "squeek.appleskin.AppleSkinCommon"
+      "condition": "squeek.appleskin.AppleSkinCommon",
+      "runtime_classes": {
+        "callers": {}
+      }
     },
     "architectury-api": {
       "version": "23.2.3+fabric",
       "version_id": "EmS8mkF6",
       "status": "ok",
-      "condition": "dev.architectury.utils.fabric.GameInstanceImpl"
+      "condition": "dev.architectury.utils.fabric.GameInstanceImpl",
+      "runtime_classes": {
+        "callers": {}
+      }
     },
     "cloth-config": {
       "version": "26.4.173+fabric",
@@ -32,7 +41,10 @@
       "version": "3.0.1+26.3",
       "version_id": "Jt2sCWTQ",
       "status": "ok",
-      "condition": "me.pepperbell.continuity.client.ContinuityClient"
+      "condition": "me.pepperbell.continuity.client.ContinuityClient",
+      "runtime_classes": {
+        "callers": {}
+      }
     },
     "controlify": {
       "version": "4.1.0+mc26.4",
@@ -47,7 +59,14 @@
       "version": "3.3.17-fabric-26.4",
       "version_id": "wSFU6tGo",
       "status": "ok",
-      "condition": "traben.entity_model_features.EMFInit"
+      "condition": "traben.entity_model_features.EMFInit",
+      "runtime_classes": {
+        "callers": {
+          "traben.entity_model_features.models.animation.math.asm.ASMParser$1": [
+            "defineClass"
+          ]
+        }
+      }
     },
     "entityculling": {
       "version": "1.12.3",
@@ -62,7 +81,10 @@
       "version": "7.2.11-fabric-26.4",
       "version_id": "swntgaHk",
       "status": "ok",
-      "condition": "traben.entity_texture_features.ETFInit"
+      "condition": "traben.entity_texture_features.ETFInit",
+      "runtime_classes": {
+        "callers": {}
+      }
     },
     "fabric-api": {
       "version": "0.170.1+26.4.1",
@@ -86,7 +108,10 @@
       "version": "1.14.4+kotlin.2.5.0",
       "version_id": "5gm6MHc3",
       "status": "ok",
-      "condition": "net.fabricmc.language.kotlin.KotlinAdapter"
+      "condition": "net.fabricmc.language.kotlin.KotlinAdapter",
+      "runtime_classes": {
+        "callers": {}
+      }
     },
     "ferrite-core": {
       "version": "9.0.0-fabric",
@@ -100,7 +125,10 @@
     "geckolib": {
       "version": "5.6",
       "version_id": "NsCYcB6H",
-      "status": "failed"
+      "status": "failed",
+      "runtime_classes": {
+        "callers": {}
+      }
     },
     "immediatelyfast": {
       "version": "1.18.1+26.4.1-fabric",
@@ -133,7 +161,10 @@
       "version": "32.5.0.18",
       "version_id": "91ezNmj9",
       "status": "ok",
-      "condition": "mezz.jei.fabric.JustEnoughItems"
+      "condition": "mezz.jei.fabric.JustEnoughItems",
+      "runtime_classes": {
+        "callers": {}
+      }
     },
     "lithium": {
       "version": "mc26.4-0.27.1-fabric",
@@ -148,7 +179,10 @@
       "version": "0.7.6",
       "version_id": "KqcEYBc0",
       "status": "ok",
-      "condition": "net.mezzdev.config.fabric.ConfigFabric"
+      "condition": "net.mezzdev.config.fabric.ConfigFabric",
+      "runtime_classes": {
+        "callers": {}
+      }
     },
     "modmenu": {
       "version": "22.0.0-rc.3",
@@ -172,7 +206,10 @@
       "version": "1.12.8",
       "version_id": "I7yBq24r",
       "status": "ok",
-      "condition": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      "condition": "dev.tr7zw.notenoughanimations.NEAnimationsMod",
+      "runtime_classes": {
+        "callers": {}
+      }
     },
     "placeholder-api": {
       "version": "3.3.0+26.4",
@@ -186,7 +223,10 @@
       "version": "mc26.4-2.2.9+fabric",
       "version_id": "Yswi3f0r",
       "status": "ok",
-      "condition": "me.flashyreese.mods.reeses_sodium_options.client.config.ReeseSodiumOptionsConfigEntryPoint"
+      "condition": "me.flashyreese.mods.reeses_sodium_options.client.config.ReeseSodiumOptionsConfigEntryPoint",
+      "runtime_classes": {
+        "callers": {}
+      }
     },
     "sodium": {
       "version": "mc26.4-0.9.4-fabric",
@@ -213,31 +253,46 @@
       "version": "mc26.4-0.9.9+fabric",
       "version_id": "ay38rG5p",
       "status": "ok",
-      "condition": "me.flashyreese.mods.sodiumextra.SodiumExtraFabricClientModInitializer"
+      "condition": "me.flashyreese.mods.sodiumextra.SodiumExtraFabricClientModInitializer",
+      "runtime_classes": {
+        "callers": {}
+      }
     },
     "veinminer": {
       "version": "2.14.1",
       "version_id": "8NK9x1R9",
       "status": "ok",
-      "condition": "de.miraculixx.veinminer.Veinminer"
+      "condition": "de.miraculixx.veinminer.Veinminer",
+      "runtime_classes": {
+        "callers": {}
+      }
     },
     "veinminer-client": {
       "version": "2.14.1",
       "version_id": "p2BbfNB8",
       "status": "ok",
-      "condition": "de.miraculixx.veinminerClient.VeinminerClient"
+      "condition": "de.miraculixx.veinminerClient.VeinminerClient",
+      "runtime_classes": {
+        "callers": {}
+      }
     },
     "xaeros-minimap": {
       "version": "fabric-26.4-26.6.4",
       "version_id": "RtnsXSIr",
       "status": "ok",
-      "condition": "xaero.minimap.XaeroMinimapFabric"
+      "condition": "xaero.minimap.XaeroMinimapFabric",
+      "runtime_classes": {
+        "callers": {}
+      }
     },
     "xaeros-world-map": {
       "version": "fabric-26.4-1.47.5",
       "version_id": "b2k8JmOb",
       "status": "ok",
-      "condition": "xaero.map.WorldMapFabric"
+      "condition": "xaero.map.WorldMapFabric",
+      "runtime_classes": {
+        "callers": {}
+      }
     },
     "yacl": {
       "version": "3.9.12+26.4-fabric",

@@ -3,7 +3,7 @@
 GraalVM reachability metadata for Minecraft clients, one file per version:
 
     versions/<version>/reachability-metadata.json   what native-image and MCNativeLauncher read
-    versions/<version>/sources.json                 which mods and versions CI has covered (not read by the launcher)
+    versions/<version>/sources.json                 which mods and versions CI has covered, and which define classes at run time (not read by the launcher)
 
 Entries without a `condition` are vanilla. Entries that only Fabric or a mod needs carry
 `"condition": {"typeReached": "<class>"}`, where the class is `net.fabricmc.loader.impl.FabricLoaderImpl` or an
@@ -31,6 +31,22 @@ the game creates through reflection.
 
 A run only counts if the client gets into a world, survives the walkthrough and shuts down cleanly. CI only adds to the
 metadata files, so entries recorded by hand stay.
+
+### Classes defined at run time
+
+A closed-world image cannot run code that a mod generates while the game runs, and metadata cannot change that. CI
+records which mods do it under `runtime_classes` in `sources.json`:
+
+- `callers`: classes in the jar, or in a jar inside it, that call `defineClass` or a relative of it. This also covers mods
+  that failed to launch.
+- `generated`: classes the JVM reported as defined at run time during the walkthrough, minus those of Minecraft, Fabric
+  and the mod's dependencies. A `*` stands for a number or hash that can differ between runs. Only names are kept,
+  never the bytecode.
+
+`ci/runtime-classes.json` lists what the toolchain already handles, and by what. `callers` are class names, `generated`
+are regular expressions. Everything else is a `WARNING` in the log, and appears in the pull request when it is new.
+After adding support for a generator to MCNativeTools, add it there. A caller may be a library function that the game
+never uses, so a warning is a reason to look, not proof of a crash.
 
 ### Setup
 

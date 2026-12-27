@@ -55,6 +55,7 @@ public class Launch {
         JudgeLibAccount account = new JudgeLibAccount("MetadataCI", "00000000-0000-3000-8000-000000000001", "0", "0", "");
         String[] jvmArgs = {
                 "-agentlib:native-image-agent=config-output-dir=" + Path.of(args[6]).toAbsolutePath(),
+                "-Xlog:class+load=info:file=" + Path.of(args[6]).toAbsolutePath().resolveSibling("classes.txt") + "::filesize=0",
                 "-Xmx3G",
                 // The game skips software Vulkan drivers without this, and CI has no other.
                 "-Drenderpearl.vulkan.allowcpudevice=true",

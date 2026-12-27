@@ -10,7 +10,8 @@ For every Minecraft release it launches, through JudgeLib and with the native-im
      required dependencies, per mod       entrypoint class is reached
 
 and merges the result into versions/<version>/reachability-metadata.json. versions/<version>/sources.json
-records what has been covered, so a later run only launches what is new. Python standard library only.
+records what has been covered, so a later run only launches what is new, and which mods define classes at run time,
+which a closed-world native image cannot do. Python standard library only.
 """
 
 import argparse
@@ -36,6 +37,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import metadata
+import runtime_classes
 
 CI = Path(__file__).resolve().parent
 VERSIONS = CI.parent / "versions"
@@ -278,6 +280,7 @@ class Harness:
         self.java = str(args.graalvm / "bin" / "java")
         self.dir = args.work / "runs" / mc
         self.world = self.dir / "world"
+        self.generated = {}
         shutil.rmtree(self.dir, ignore_errors=True)
         self.dir.mkdir(parents=True)
 
@@ -433,7 +436,12 @@ class Harness:
         doc = metadata.clean(metadata.load(agent / "reachability-metadata.json"))
         if not doc.get("reflection"):
             raise RunFailed(f"the agent wrote no metadata to {agent}")
+        classes = run / "classes.txt"
+        if not classes.is_file():
+            raise RunFailed(f"the JVM wrote no class loading log to {classes}")
+        self.generated[name] = runtime_classes.observed(classes)
         if not self.args.keep:
+            classes.unlink()
             shutil.rmtree(instance, ignore_errors=True)
         return doc
 
@@ -521,6 +529,59 @@ def fabric_supports(mc: str) -> bool:
 
 
 # --------------------------------------------------------------------------- #
+# Classes defined at run time
+# --------------------------------------------------------------------------- #
+def scan_jars(args, sources, mods: Mods, version) -> list:
+    """Looks for defineClass calls in every jar that sources.json has no scan of. Returns what was scanned."""
+    client = version["downloads"]["client"]
+    jars = {"minecraft": (sources, lambda: download(
+        client["url"], args.work / "cache" / "clients" / f"{client['sha1']}.jar", "sha1", client["sha1"]))}
+    for pid, mod in mods.by_id.items():
+        state = sources["mods"].get(mod["slug"])
+        if state and state["version_id"] == mod["version"]["id"]:
+            jars[mod["slug"]] = (state, lambda pid=pid: mods.jar(pid))
+    scanned = []
+    for name, (state, jar) in jars.items():
+        if "callers" in state.get("runtime_classes", {}):
+            continue
+        try:
+            note_runtime_classes(state, callers=runtime_classes.scan(jar()))
+            scanned.append(name)
+        except Exception as e:
+            log(f"  {name}: could not look for defineClass calls, {e}")
+    return scanned
+
+
+def note_runtime_classes(state, **found) -> None:
+    state["runtime_classes"] = {**state.get("runtime_classes", {}), **found}
+
+
+def unhandled_classes(sources) -> dict:
+    states = {"minecraft": sources, "fabric": sources.get("fabric", {}), **sources["mods"]}
+    found = {name: runtime_classes.unhandled(state.get("runtime_classes", {})) for name, state in states.items()}
+    return {name: classes for name, classes in found.items() if classes}
+
+
+def describe_unhandled(mc: str, sources, names) -> list:
+    lines = []
+    for name, classes in unhandled_classes(sources).items():
+        line = f"{mc}: {name} defines classes at run time that MCNativeTools does not handle: {', '.join(classes)}"
+        log(f"  WARNING {line}")
+        if name in names:
+            lines.append(line)
+    return lines
+
+
+def commit(args, mc: str, message: str, *paths) -> None:
+    if not args.commit:
+        return
+    subprocess.run(["git", "add", "--", *map(str, paths)], cwd=CI.parent, check=True)
+    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=CI.parent).returncode:
+        subprocess.run(["git", "commit", "-q", "-m", f"{mc}: update reachability metadata", "-m", message],
+                       cwd=CI.parent, check=True)
+
+
+# --------------------------------------------------------------------------- #
 # One Minecraft version
 # --------------------------------------------------------------------------- #
 def cover(args, manifest, mc: str, deadline: float) -> list:
@@ -547,17 +608,27 @@ def cover(args, manifest, mc: str, deadline: float) -> list:
 
     todo = [pid for pid in mods.by_id if is_new(pid)]
     need_baseline = args.force or any(loader.lower() not in sources for loader in loaders)
+    entry = next(v for v in manifest["versions"] if v["id"] == mc)
+    version = get_json(entry["url"])
     if not todo and not need_baseline:
-        log(f"{mc}: up to date")
-        return []
+        if args.plan:
+            log(f"{mc}: up to date")
+            return []
+        scanned = scan_jars(args, sources, mods, version)
+        unhandled = describe_unhandled(mc, sources, scanned)
+        if not scanned:
+            log(f"{mc}: up to date")
+            return []
+        metadata.save(sources_path, sources)
+        report = f"{mc}: checked {len(scanned)} jars for classes defined at run time"
+        commit(args, mc, "\n".join([report, *unhandled]), sources_path)
+        return [report, *unhandled]
     log(f"{mc}: {'baseline and ' if need_baseline else ''}{len(todo)} of {len(mods.by_id)} mods to record")
     if args.plan:
         for pid in todo:
             print(f"  {mods.by_id[pid]['slug']} {mods.by_id[pid]['version']['version_number']}")
         return []
 
-    entry = next(v for v in manifest["versions"] if v["id"] == mc)
-    version = get_json(entry["url"])
     harness = Harness(args, mc)
     for loader in loaders:
         harness.install(loader)
@@ -603,6 +674,11 @@ def cover(args, manifest, mc: str, deadline: float) -> list:
     metadata.merge_into(doc, metadata.with_condition(metadata.subtract(fabric, unconditional), FABRIC_CONDITION))
     for loader in loaders:
         sources[loader.lower()] = {"graalvm": args.graalvm_version}
+    generated = {loader: set().union(*(harness.generated[f"{l.lower()}-{kind}"] for l, kind in baseline if l == loader))
+                 for loader in loaders}
+    note_runtime_classes(sources, generated=sorted(generated["VANILLA"]))
+    if "FABRIC" in loaders:
+        note_runtime_classes(sources["fabric"], generated=sorted(generated["FABRIC"] - generated["VANILLA"]))
 
     def record_mod(pid):
         """Launches one mod with its dependencies. Raises RunFailed if it does not get into a world."""
@@ -616,7 +692,7 @@ def cover(args, manifest, mc: str, deadline: float) -> list:
         started = time.monotonic()
         recorded = attempt(f"mod-{slug}", "FABRIC", mods=jars)
         log(f"  {slug}: recorded in {time.monotonic() - started:.0f}s")
-        return condition, recorded
+        return condition, recorded, harness.generated[f"mod-{slug}"]
 
     # A mod's metadata must not repeat its dependencies', so those are recorded even if they are not new.
     wanted = list(dict.fromkeys(p for pid in todo for p in [pid, *mods.closure(pid)]))
@@ -643,13 +719,17 @@ def cover(args, manifest, mc: str, deadline: float) -> list:
     for pid in wanted:
         if not results.get(pid):
             continue
-        condition, own = results[pid]
+        condition, own, defined = results[pid]
         deps = [results[p][1] for p in mods.closure(pid) if results.get(p)]
         extra = metadata.subtract(own, unconditional, fabric, *deps)
+        known = set().union(*generated.values(), *(results[p][2] for p in mods.closure(pid) if results.get(p)))
+        note_runtime_classes(sources["mods"][mods.by_id[pid]["slug"]], generated=sorted(defined - known))
         metadata.merge_into(doc, metadata.with_condition(extra, condition))
         log(f"  {mods.by_id[pid]['slug']}: {metadata.count(extra)} entries if {condition} is reached")
         recorded += 1
 
+    scanned = scan_jars(args, sources, mods, version)
+    unhandled = describe_unhandled(mc, sources, {"minecraft", "fabric", *scanned, *(mods.by_id[p]["slug"] for p in wanted)})
     sources["mods"] = dict(sorted(sources["mods"].items()))
     metadata.save(target, doc)
     metadata.save(sources_path, sources)
@@ -658,12 +738,8 @@ def cover(args, manifest, mc: str, deadline: float) -> list:
         report += f", failed: {', '.join(sorted(failed))}"
     if postponed:
         report += f", {postponed} left for the next run"
-    if args.commit:
-        subprocess.run(["git", "add", "--", str(target), str(sources_path)], cwd=CI.parent, check=True)
-        if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=CI.parent).returncode:
-            subprocess.run(["git", "commit", "-q", "-m", f"{mc}: update reachability metadata", "-m", report],
-                           cwd=CI.parent, check=True)
-    return [report]
+    commit(args, mc, "\n".join([report, *unhandled]), target, sources_path)
+    return [report, *unhandled]
 
 
 def main():

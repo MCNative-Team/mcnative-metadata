@@ -1,0 +1,19 @@
+{
+  "callers": {
+    "net.caffeinemc.mods.sodium.client.render.vertex.serializers.generated.VertexSerializerFactory": "SodiumVertexSerializers",
+    "net.fabricmc.fabric.impl.base.event.CombinedInvokerFactory": "FabricEventInvokers",
+    "net.fabricmc.fabric.impl.base.event.StableInvoker": "FabricEventInvokers",
+    "net.minecraft.util.monomorphizer.MonomorphicDelegateTemplate": "MinecraftClassPatches"
+  },
+  "generated": {
+    "net\\.caffeinemc\\.mods\\.sodium\\.client\\.render\\.vertex\\.serializers\\.generated\\.VertexSerializer\\$Impl\\$\\*\\$\\*": "SodiumVertexSerializers",
+    ".*\\.FabricEvent\\$(Invoker|Unrolled\\d+)": "FabricEventInvokers",
+    "net\\.fabricmc\\.fabric\\.impl\\.base\\.event\\.StableArrayBackedEvent": "FabricEventInvokers",
+    "net\\.minecraft\\..*\\.\\$MonomorphicDelegate\\$.*": "MinecraftClassPatches",
+    "org\\.lwjgl\\..*\\$invoke": "LWJGL34Feature",
+    "org\\.lwjgl\\.system\\.JNIBindingsImpl": "LWJGL34Feature",
+    "com\\.llamalad7\\.mixinextras\\..*\\.generated\\..*": "Mixin, applied while the image is built",
+    "org\\.spongepowered\\.asm\\.synthetic\\..*": "Mixin, applied while the image is built",
+    ".*\\$Anonymous\\$\\*": "Mixin, applied while the image is built"
+  }
+}

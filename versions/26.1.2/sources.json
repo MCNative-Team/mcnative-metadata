@@ -1,0 +1,199 @@
+{
+  "minecraft": "26.1.2",
+  "mods": {
+    "cloth-config": {
+      "version": "26.1.170+fabric",
+      "version_id": "otcy0WYn",
+      "status": "ok",
+      "condition": "me.shedaniel.autoconfig.example.ExampleInits",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "controlify": {
+      "version": "4.1.0+mc26.1.2",
+      "version_id": "SCWZM65N",
+      "status": "ok",
+      "condition": "dev.isxander.controlify.fabric.impl.ControlifyBootstrap",
+      "runtime_classes": {
+        "generated": [
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalBooleanRefImpl"
+        ],
+        "callers": {}
+      }
+    },
+    "entityculling": {
+      "version": "1.12.3",
+      "version_id": "kqX6zOWX",
+      "status": "ok",
+      "condition": "dev.tr7zw.entityculling.EntityCullingMod",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "fabric-api": {
+      "version": "0.155.5+26.1.2",
+      "version_id": "eWibLX0f",
+      "status": "ok",
+      "condition": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl",
+      "runtime_classes": {
+        "generated": [
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalDoubleRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl",
+          "net.minecraft.world.item.CreativeModeTabs$1CreativeModeTabPosition$*",
+          "net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity$Anonymous$*"
+        ],
+        "callers": {}
+      }
+    },
+    "ferrite-core": {
+      "version": "9.0.0-fabric",
+      "version_id": "d5ddUdiB",
+      "status": "ok",
+      "condition": "malte0811.ferritecore.mixin.blockstatecache.Config",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "immediatelyfast": {
+      "version": "1.15.4+26.1-fabric",
+      "version_id": "5zROBArX",
+      "status": "ok",
+      "condition": "net.raphimc.immediatelyfast.injection.ImmediatelyFastMixinPlugin",
+      "runtime_classes": {
+        "generated": [
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl"
+        ],
+        "callers": {
+          "net.lenni0451.reflect.Agents": [
+            "defineClass"
+          ],
+          "net.lenni0451.reflect.ClassLoaders": [
+            "defineClass"
+          ],
+          "net.lenni0451.reflect.bytecode.wrapper.BuiltClass": [
+            "defineAnonymousClass"
+          ],
+          "net.lenni0451.reflect.proxy.ProxyClassDefiner": [
+            "defineClass"
+          ],
+          "net.lenni0451.reflect.wrapper.ASMWrapper": [
+            "defineAnonymousClass"
+          ]
+        }
+      }
+    },
+    "iris": {
+      "version": "1.11.4+26.1-fabric",
+      "version_id": "sZbVsl2Q",
+      "status": "failed",
+      "runtime_classes": {
+        "callers": {}
+      }
+    },
+    "lithium": {
+      "version": "mc26.1.2-0.24.7-fabric",
+      "version_id": "Oqq8TOAV",
+      "status": "ok",
+      "condition": "net.caffeinemc.mods.lithium.fabric.LithiumFabricMod",
+      "runtime_classes": {
+        "generated": [
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalBooleanRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalLongRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl",
+          "net.minecraft.world.entity.ai.Brain$Anonymous$*",
+          "net.minecraft.world.entity.ai.village.poi.PoiSection$Anonymous$*",
+          "net.minecraft.world.level.BlockGetter$Anonymous$*",
+          "net.minecraft.world.level.chunk.PalettedContainer$Anonymous$*",
+          "net.minecraft.world.level.entity.EntitySectionStorage$Anonymous$*"
+        ],
+        "callers": {}
+      }
+    },
+    "modmenu": {
+      "version": "18.0.2",
+      "version_id": "ZJ6YTrMY",
+      "status": "ok",
+      "condition": "com.terraformersmc.modmenu.ModMenu",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "placeholder-api": {
+      "version": "3.0.0+26.1",
+      "version_id": "b3IPAHgB",
+      "status": "failed",
+      "runtime_classes": {
+        "callers": {}
+      }
+    },
+    "sodium": {
+      "version": "mc26.1.2-0.9.4-fabric",
+      "version_id": "PpYtWuMk",
+      "status": "ok",
+      "condition": "net.caffeinemc.mods.sodium.fabric.SodiumPreLaunch",
+      "runtime_classes": {
+        "generated": [
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl"
+        ],
+        "callers": {
+          "net.caffeinemc.mods.sodium.client.render.vertex.serializers.generated.VertexSerializerFactory": [
+            "defineClass"
+          ]
+        }
+      }
+    },
+    "yacl": {
+      "version": "3.9.12+26.1-fabric",
+      "version_id": "FiJU8T5w",
+      "status": "ok",
+      "condition": "dev.isxander.yacl3.platform.PlatformEntrypoint",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    }
+  },
+  "carried_from": "26.2",
+  "vanilla": {
+    "graalvm": "25.7.0-dev"
+  },
+  "fabric": {
+    "graalvm": "25.7.0-dev",
+    "runtime_classes": {
+      "generated": []
+    }
+  },
+  "runtime_classes": {
+    "generated": [
+      "org.lwjgl.glfw.GLFWCharCallbackI$invoke",
+      "org.lwjgl.glfw.GLFWCursorEnterCallbackI$invoke",
+      "org.lwjgl.glfw.GLFWCursorPosCallbackI$invoke",
+      "org.lwjgl.glfw.GLFWDropCallbackI$invoke",
+      "org.lwjgl.glfw.GLFWErrorCallbackI$invoke",
+      "org.lwjgl.glfw.GLFWFramebufferSizeCallbackI$invoke",
+      "org.lwjgl.glfw.GLFWIMEStatusCallbackI$invoke",
+      "org.lwjgl.glfw.GLFWKeyCallbackI$invoke",
+      "org.lwjgl.glfw.GLFWMonitorCallbackI$invoke",
+      "org.lwjgl.glfw.GLFWMouseButtonCallbackI$invoke",
+      "org.lwjgl.glfw.GLFWPreeditCallbackI$invoke",
+      "org.lwjgl.glfw.GLFWScrollCallbackI$invoke",
+      "org.lwjgl.glfw.GLFWWindowCloseCallbackI$invoke",
+      "org.lwjgl.glfw.GLFWWindowFocusCallbackI$invoke",
+      "org.lwjgl.glfw.GLFWWindowIconifyCallbackI$invoke",
+      "org.lwjgl.glfw.GLFWWindowPosCallbackI$invoke",
+      "org.lwjgl.glfw.GLFWWindowSizeCallbackI$invoke",
+      "org.lwjgl.opengl.GLDebugMessageCallbackI$invoke",
+      "org.lwjgl.stb.STBIWriteCallbackI$invoke",
+      "org.lwjgl.system.JNIBindingsImpl"
+    ],
+    "callers": {}
+  }
+}

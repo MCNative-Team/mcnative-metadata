@@ -1,0 +1,164 @@
+{
+  "minecraft": "1.20.2",
+  "mods": {
+    "cloth-config": {
+      "version": "12.0.137+fabric",
+      "version_id": "9YwAqtuZ",
+      "status": "ok",
+      "condition": "me.shedaniel.autoconfig.example.ExampleInits",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "controlify": {
+      "version": "1.7.0+1.20.2",
+      "version_id": "E0IjfW25",
+      "status": "ok",
+      "condition": "dev.isxander.controlify.server.ControlifyServer",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "entityculling": {
+      "version": "1.12.3",
+      "version_id": "96jB3pQN",
+      "status": "ok",
+      "condition": "dev.tr7zw.entityculling.EntityCullingMod",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "fabric-api": {
+      "version": "0.91.6+1.20.2",
+      "version_id": "8GVp7wDk",
+      "status": "ok",
+      "condition": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl",
+      "runtime_classes": {
+        "generated": [
+          "net.minecraft.class_1065$Anonymous$*",
+          "net.minecraft.class_7706$1ItemGroupPosition$*",
+          "net.minecraft.class_7716$Anonymous$*"
+        ],
+        "callers": {}
+      }
+    },
+    "ferrite-core": {
+      "version": "6.0.1",
+      "version_id": "unerR5MN",
+      "status": "ok",
+      "condition": "malte0811.ferritecore.mixin.blockstatecache.Config",
+      "runtime_classes": {
+        "generated": [
+          "com.google.common.collect.FerriteCoreEntrySetAccess",
+          "com.google.common.collect.FerriteCoreImmutableCollectionAccess",
+          "com.google.common.collect.FerriteCoreImmutableMapAccess"
+        ],
+        "callers": {
+          "malte0811.ferritecore.classloading.FastImmutableMapDefiner": [
+            "defineClass"
+          ]
+        }
+      }
+    },
+    "immediatelyfast": {
+      "version": "1.5.6+1.20.4-fabric",
+      "version_id": "Idc4tXPI",
+      "status": "ok",
+      "condition": "net.raphimc.immediatelyfast.injection.ImmediatelyFastMixinPlugin",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {
+          "net.lenni0451.reflect.Agents": [
+            "defineClass"
+          ],
+          "net.lenni0451.reflect.ClassLoaders": [
+            "defineClass"
+          ],
+          "net.lenni0451.reflect.bytecode.wrapper.BuiltClass": [
+            "defineAnonymousClass"
+          ],
+          "net.lenni0451.reflect.proxy.ProxyClassDefiner": [
+            "defineClass"
+          ],
+          "net.lenni0451.reflect.wrapper.ASMWrapper": [
+            "defineAnonymousClass"
+          ]
+        }
+      }
+    },
+    "iris": {
+      "version": "1.6.14+1.20.2",
+      "version_id": "Cjwm9s3i",
+      "status": "failed",
+      "runtime_classes": {
+        "callers": {}
+      }
+    },
+    "lithium": {
+      "version": "mc1.20.2-0.12.0",
+      "version_id": "qdzL5Hkg",
+      "status": "ok",
+      "condition": "me.jellysquid.mods.lithium.common.LithiumMod",
+      "runtime_classes": {
+        "generated": [
+          "net.minecraft.class_2841$class_6563$Anonymous$*"
+        ],
+        "callers": {}
+      }
+    },
+    "modmenu": {
+      "version": "8.0.1",
+      "version_id": "fCQyI9Zj",
+      "status": "ok",
+      "condition": "com.terraformersmc.modmenu.ModMenu",
+      "runtime_classes": {
+        "generated": [
+          "net.minecraft.class_1065$Anonymous$*"
+        ],
+        "callers": {}
+      }
+    },
+    "sodium": {
+      "version": "mc1.20.2-0.5.5",
+      "version_id": "pmgeU5yX",
+      "status": "ok",
+      "condition": "me.jellysquid.mods.sodium.client.SodiumPreLaunch",
+      "runtime_classes": {
+        "generated": [
+          "net.minecraft.class_1065$Anonymous$*",
+          "net.minecraft.class_287$Anonymous$*"
+        ],
+        "callers": {
+          "me.jellysquid.mods.sodium.client.render.vertex.serializers.generated.VertexSerializerFactory": [
+            "defineClass"
+          ]
+        }
+      }
+    },
+    "yacl": {
+      "version": "3.2.1+1.20.2-fabric",
+      "version_id": "u6jV7Q7R",
+      "status": "failed",
+      "runtime_classes": {
+        "callers": {}
+      }
+    }
+  },
+  "carried_from": "1.20.1",
+  "vanilla": {
+    "graalvm": "25.7.0-dev"
+  },
+  "fabric": {
+    "graalvm": "25.7.0-dev",
+    "runtime_classes": {
+      "generated": []
+    }
+  },
+  "runtime_classes": {
+    "generated": [],
+    "callers": {}
+  }
+}

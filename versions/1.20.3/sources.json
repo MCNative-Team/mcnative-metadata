@@ -1,0 +1,157 @@
+{
+  "minecraft": "1.20.3",
+  "mods": {
+    "cloth-config": {
+      "version": "13.0.138+fabric",
+      "version_id": "2deYQULk",
+      "status": "ok",
+      "condition": "me.shedaniel.autoconfig.example.ExampleInits",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "controlify": {
+      "version": "2.1.2",
+      "version_id": "DitRRm5z",
+      "status": "failed",
+      "runtime_classes": {
+        "callers": {}
+      }
+    },
+    "fabric-api": {
+      "version": "0.91.1+1.20.3",
+      "version_id": "Yolngp3s",
+      "status": "ok",
+      "condition": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl",
+      "runtime_classes": {
+        "generated": [
+          "net.minecraft.class_1065$Anonymous$*",
+          "net.minecraft.class_7706$1ItemGroupPosition$*",
+          "net.minecraft.class_7716$Anonymous$*"
+        ],
+        "callers": {}
+      }
+    },
+    "fabric-language-kotlin": {
+      "version": "1.14.4+kotlin.2.5.0",
+      "version_id": "5gm6MHc3",
+      "status": "ok",
+      "condition": "net.fabricmc.language.kotlin.KotlinAdapter",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "immediatelyfast": {
+      "version": "1.5.6+1.20.4-fabric",
+      "version_id": "Idc4tXPI",
+      "status": "ok",
+      "condition": "net.raphimc.immediatelyfast.injection.ImmediatelyFastMixinPlugin",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {
+          "net.lenni0451.reflect.Agents": [
+            "defineClass"
+          ],
+          "net.lenni0451.reflect.ClassLoaders": [
+            "defineClass"
+          ],
+          "net.lenni0451.reflect.bytecode.wrapper.BuiltClass": [
+            "defineAnonymousClass"
+          ],
+          "net.lenni0451.reflect.proxy.ProxyClassDefiner": [
+            "defineClass"
+          ],
+          "net.lenni0451.reflect.wrapper.ASMWrapper": [
+            "defineAnonymousClass"
+          ]
+        }
+      }
+    },
+    "iris": {
+      "version": "1.7.2+1.20.4",
+      "version_id": "hq98tuSS",
+      "status": "ok",
+      "condition": "net.irisshaders.iris.compat.indigo.mixin.IrisIndigoCompatMixinPlugin",
+      "runtime_classes": {
+        "generated": [
+          "net.minecraft.class_315$Anonymous$*",
+          "net.minecraft.class_757$Anonymous$*",
+          "org.spongepowered.asm.synthetic.args.Args$*"
+        ],
+        "callers": {}
+      }
+    },
+    "lithium": {
+      "version": "mc1.20.3-0.12.1",
+      "version_id": "WzQmxYRa",
+      "status": "ok",
+      "condition": "me.jellysquid.mods.lithium.common.LithiumMod",
+      "runtime_classes": {
+        "generated": [
+          "net.minecraft.class_2841$class_6563$Anonymous$*"
+        ],
+        "callers": {}
+      }
+    },
+    "modmenu": {
+      "version": "9.0.0",
+      "version_id": "sjtVVlsA",
+      "status": "ok",
+      "condition": "com.terraformersmc.modmenu.ModMenu",
+      "runtime_classes": {
+        "generated": [
+          "net.minecraft.class_1065$Anonymous$*"
+        ],
+        "callers": {}
+      }
+    },
+    "sodium": {
+      "version": "mc1.20.4-0.5.8",
+      "version_id": "4GyXKCLd",
+      "status": "ok",
+      "condition": "me.jellysquid.mods.sodium.client.SodiumPreLaunch",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {
+          "me.jellysquid.mods.sodium.client.render.vertex.serializers.generated.VertexSerializerFactory": [
+            "defineClass"
+          ]
+        }
+      }
+    },
+    "xaeros-minimap": {
+      "version": "24.1.1_Fabric_1.20.4",
+      "version_id": "a1aPoO3W",
+      "status": "ok",
+      "condition": "xaero.minimap.XaeroMinimapFabric",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "yacl": {
+      "version": "3.3.2+1.20.4-fabric",
+      "version_id": "StXMrAsz",
+      "status": "failed",
+      "runtime_classes": {
+        "callers": {}
+      }
+    }
+  },
+  "carried_from": "1.20.4",
+  "vanilla": {
+    "graalvm": "25.7.0-dev"
+  },
+  "fabric": {
+    "graalvm": "25.7.0-dev",
+    "runtime_classes": {
+      "generated": []
+    }
+  },
+  "runtime_classes": {
+    "generated": [],
+    "callers": {}
+  }
+}

@@ -19799,6 +19799,18 @@
         "typeReached": "me.pepperbell.continuity.client.ContinuityClient"
       },
       "type": "net.fabricmc.fabric.api.event.player.UseBlockCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl"
+      },
+      "type": "net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents$After[]"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseBlockCallback[]"
     }
   ],
   "resources": [
@@ -21413,6 +21425,12 @@
         "typeReached": "me.pepperbell.continuity.client.ContinuityClient"
       },
       "glob": "continuity.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "me.jellysquid.mods.sodium.client.SodiumPreLaunch"
+      },
+      "glob": "libc.so.6"
     }
   ]
 }

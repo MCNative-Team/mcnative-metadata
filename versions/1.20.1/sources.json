@@ -99,11 +99,12 @@
       "condition": "software.bernie.example.GeckoLibMod"
     },
     "immediatelyfast": {
-      "version": "1.5.6+1.20.4-fabric",
-      "version_id": "Idc4tXPI",
+      "version": "1.5.7+1.20.4-fabric",
+      "version_id": "m9DLVqQ4",
       "status": "ok",
       "condition": "net.raphimc.immediatelyfast.injection.ImmediatelyFastMixinPlugin",
       "runtime_classes": {
+        "generated": [],
         "callers": {
           "net.lenni0451.reflect.Agents": [
             "defineClass"
@@ -224,9 +225,13 @@
     "graalvm": "25.7.0-dev"
   },
   "fabric": {
-    "graalvm": "25.7.0-dev"
+    "graalvm": "25.7.0-dev",
+    "runtime_classes": {
+      "generated": []
+    }
   },
   "runtime_classes": {
-    "callers": {}
+    "callers": {},
+    "generated": []
   }
 }

@@ -133,8 +133,8 @@
       }
     },
     "immediatelyfast": {
-      "version": "1.6.15+1.21.1-fabric",
-      "version_id": "aLnBqxFW",
+      "version": "1.6.16+1.21.1-fabric",
+      "version_id": "ttpvWBTI",
       "status": "ok",
       "condition": "net.raphimc.immediatelyfast.injection.ImmediatelyFastMixinPlugin",
       "runtime_classes": {

@@ -20384,6 +20384,12 @@
         "typeReached": "me.pepperbell.continuity.client.ContinuityClient"
       },
       "type": "java.util.concurrent.locks.StampedLock"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseItemCallback[]"
     }
   ],
   "resources": [

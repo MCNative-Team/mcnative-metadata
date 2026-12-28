@@ -308,13 +308,26 @@
     "graalvm": "25.7.0-dev"
   },
   "fabric": {
-    "graalvm": "25.7.0-dev"
+    "graalvm": "25.7.0-dev",
+    "runtime_classes": {
+      "generated": []
+    }
   },
   "runtime_classes": {
     "callers": {
       "net.minecraft.util.monomorphizer.MonomorphicDelegateTemplate": [
         "defineHiddenClassWithClassData"
       ]
-    }
+    },
+    "generated": [
+      "net.minecraft.world.level.levelgen.densityfunction.op.upscale.$MonomorphicDelegate$PolymorphicUpscaler",
+      "org.lwjgl.opengl.GLDebugMessageCallbackI$invoke",
+      "org.lwjgl.sdl.SDL_LogOutputFunctionI$invoke",
+      "org.lwjgl.stb.STBIWriteCallbackI$invoke",
+      "org.lwjgl.system.JNIBindingsImpl",
+      "org.lwjgl.util.shaderc.ShadercIncludeResolveI$invoke",
+      "org.lwjgl.util.shaderc.ShadercIncludeResultReleaseI$invoke",
+      "org.lwjgl.vulkan.VkDebugUtilsMessengerCallbackEXTI$invoke"
+    ]
   }
 }

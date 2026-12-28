@@ -28680,6 +28680,12 @@
         "typeReached": "me.pepperbell.continuity.client.ContinuityClient"
       },
       "type": "net.fabricmc.fabric.api.event.player.UseItemCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "java.util.function.IntToLongFunction"
     }
   ],
   "resources": [

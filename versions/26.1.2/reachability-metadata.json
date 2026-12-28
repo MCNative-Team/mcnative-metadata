@@ -22642,6 +22642,12 @@
           "parameterTypes": []
         }
       ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.raphimc.immediatelyfast.injection.ImmediatelyFastMixinPlugin"
+      },
+      "type": "java.util.function.IntToLongFunction"
     }
   ],
   "resources": [

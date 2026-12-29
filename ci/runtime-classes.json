@@ -1,12 +1,22 @@
 {
   "callers": {
+    "com.llamalad7.mixinextras.utils.ClassGenUtils": "Mixin, applied while the image is built",
+    "malte0811.ferritecore.classloading.FastImmutableMapDefiner": "ModClassPatches",
+    "me.jellysquid.mods.sodium.client.render.vertex.serializers.generated.VertexSerializerFactory": "SodiumVertexSerializers",
     "net.caffeinemc.mods.sodium.client.render.vertex.serializers.generated.VertexSerializerFactory": "SodiumVertexSerializers",
     "net.fabricmc.fabric.impl.base.event.CombinedInvokerFactory": "FabricEventInvokers",
     "net.fabricmc.fabric.impl.base.event.StableInvoker": "FabricEventInvokers",
-    "net.minecraft.util.monomorphizer.MonomorphicDelegateTemplate": "MinecraftClassPatches"
+    "net.lenni0451.reflect.Agents": "ModClassPatches, for the Iris support of ImmediatelyFast",
+    "net.lenni0451.reflect.ClassLoaders": "ModClassPatches, for the Iris support of ImmediatelyFast",
+    "net.lenni0451.reflect.bytecode.wrapper.BuiltClass": "ModClassPatches, for the Iris support of ImmediatelyFast",
+    "net.lenni0451.reflect.proxy.ProxyClassDefiner": "ModClassPatches, for the Iris support of ImmediatelyFast",
+    "net.lenni0451.reflect.wrapper.ASMWrapper": "ModClassPatches, for the Iris support of ImmediatelyFast",
+    "net.minecraft.util.monomorphizer.MonomorphicDelegateTemplate": "MinecraftClassPatches",
+    "traben.entity_model_features.models.animation.math.asm.ASMParser$1": "ModClassPatches"
   },
   "generated": {
     "net\\.caffeinemc\\.mods\\.sodium\\.client\\.render\\.vertex\\.serializers\\.generated\\.VertexSerializer\\$Impl\\$\\*\\$\\*": "SodiumVertexSerializers",
+    "me\\.jellysquid\\.mods\\.sodium\\.client\\.render\\.vertex\\.serializers\\.generated\\.VertexSerializer\\$Impl\\$\\*\\$\\*": "SodiumVertexSerializers",
     ".*\\.FabricEvent\\$(Invoker|Unrolled\\d+)": "FabricEventInvokers",
     "net\\.fabricmc\\.fabric\\.impl\\.base\\.event\\.StableArrayBackedEvent": "FabricEventInvokers",
     "net\\.minecraft\\..*\\.\\$MonomorphicDelegate\\$.*": "MinecraftClassPatches",
@@ -14,6 +24,8 @@
     "org\\.lwjgl\\.system\\.JNIBindingsImpl": "LWJGL34Feature",
     "com\\.llamalad7\\.mixinextras\\..*\\.generated\\..*": "Mixin, applied while the image is built",
     "org\\.spongepowered\\.asm\\.synthetic\\..*": "Mixin, applied while the image is built",
-    ".*\\$Anonymous\\$\\*": "Mixin, applied while the image is built"
+    ".*\\$Anonymous\\$\\*": "Mixin, applied while the image is built",
+    "net\\.minecraft\\..*\\$\\d+[A-Za-z]\\w*\\$\\*": "Mixin, applied while the image is built",
+    "com\\.google\\.common\\.collect\\.FerriteCore\\w+Access": "ModClassPatches"
   }
 }

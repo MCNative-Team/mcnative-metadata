@@ -1,5 +1,6 @@
 {
   "include": ["controlify"],
   "exclude": [],
+  "compatible": {"26.4.1": ["26.4"]},
   "conditions": {}
 }

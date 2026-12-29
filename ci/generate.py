@@ -159,14 +159,15 @@ def select_versions(manifest, wanted, minimum):
 class Mods:
     """The mods to cover for one Minecraft version, including their required dependencies."""
 
-    def __init__(self, mc: str, cache: Path):
+    def __init__(self, mc: str, cache: Path, compatible=()):
         self.mc = mc
         self.cache = cache
+        self.compatible = list(compatible)
         self.by_id = {}
 
     def select(self, amount: int, include, exclude):
         slugs = list(include)
-        facets = json.dumps([["project_type:mod"], ["categories:fabric"], [f"versions:{self.mc}"],
+        facets = json.dumps([["project_type:mod"], ["categories:fabric"], [f"versions:{v}" for v in (self.mc, *self.compatible)],
                              ["client_side:required", "client_side:optional"]])
         offset = 0
         while amount > 0 and offset < 1000:
@@ -190,10 +191,13 @@ class Mods:
         pid = info["id"]
         if pid in self.by_id or pid in trail:
             return pid
-        versions = get_json(f"{MODRINTH}/project/{pid}/version", loaders='["fabric"]',
-                            game_versions=json.dumps([self.mc]))
-        if not versions:
-            raise LookupError(f"{info['slug']} has no Fabric build for {self.mc}")
+        for built_for in (self.mc, *self.compatible):
+            versions = get_json(f"{MODRINTH}/project/{pid}/version", loaders='["fabric"]',
+                                game_versions=json.dumps([built_for]))
+            if versions:
+                break
+        else:
+            raise LookupError(f"{info['slug']} has no Fabric build for {' or '.join((self.mc, *self.compatible))}")
         version = next((v for v in versions if v["version_type"] == "release"), versions[0])
         requires = []
         for dep in version["dependencies"]:
@@ -201,7 +205,8 @@ class Mods:
                 continue
             dep_id = dep["project_id"] or get_json(f"{MODRINTH}/version/{dep['version_id']}")["project_id"]
             requires.append(self.resolve(dep_id, (*trail, pid)))
-        self.by_id[pid] = {"slug": info["slug"], "version": version, "requires": requires}
+        self.by_id[pid] = {"slug": info["slug"], "version": version, "requires": requires,
+                            "built_for": built_for}
         return pid
 
     def closure(self, pid):
@@ -219,6 +224,23 @@ class Mods:
         file = next((f for f in files if f["primary"]), files[0])
         sha = file["hashes"]["sha512"]
         return download(file["url"], self.cache / f"{sha[:24]}.jar", "sha512", sha)
+
+
+def mod_ids(jar) -> list:
+    with zipfile.ZipFile(jar) as zf:
+        names = set(zf.namelist())
+        if "fabric.mod.json" not in names:
+            return []
+        mod = json.loads(zf.read("fabric.mod.json").decode("utf-8-sig"), strict=False)
+        ids = [mod["id"]]
+        for nested in mod.get("jars", []):
+            if nested["file"] in names:
+                ids += mod_ids(io.BytesIO(zf.read(nested["file"])))
+        return ids
+
+
+def ignore_minecraft_version(ids) -> dict:
+    return {"version": 1, "overrides": {i: {"-depends": {"minecraft": ""}} for i in sorted(set(ids))}}
 
 
 def condition_class(jar) -> str:
@@ -367,7 +389,7 @@ class Harness:
             time.sleep(1)
         raise RunFailed(f"no {text!r} within {timeout}s, see {path}")
 
-    def record(self, name: str, loader: str, mods=(), port=None, backend="default") -> dict:
+    def record(self, name: str, loader: str, mods=(), port=None, backend="default", unlisted=()) -> dict:
         """Launches the client, joins a world, plays a little and returns what the agent recorded."""
         run = self.dir / name
         shutil.rmtree(run, ignore_errors=True)
@@ -380,6 +402,10 @@ class Harness:
         (game / "options.txt").write_text(OPTIONS.format(data_version=self.data_version(), backend=backend))
         for jar in mods:
             shutil.copy(jar, game / "mods")
+        if unlisted:
+            (game / "config").mkdir()
+            (game / "config" / "fabric_loader_dependencies.json").write_text(
+                json.dumps(ignore_minecraft_version(unlisted)))
 
         if port is None:
             shutil.copytree(self.world, game / "saves" / WORLD)
@@ -590,7 +616,7 @@ def cover(args, manifest, mc: str, deadline: float) -> list:
     sources_path = VERSIONS / mc / "sources.json"
     sources = metadata.load(sources_path) or {"minecraft": mc, "mods": {}}
     config = json.loads((CI / "mods.json").read_text())
-    mods = Mods(mc, args.work / "cache" / "mods")
+    mods = Mods(mc, args.work / "cache" / "mods", config["compatible"].get(mc, ()))
     # A new release often has to do without Fabric for some days. A later run adds it.
     loaders = ["VANILLA"]
     if fabric_supports(mc):
@@ -626,7 +652,9 @@ def cover(args, manifest, mc: str, deadline: float) -> list:
     log(f"{mc}: {'baseline and ' if need_baseline else ''}{len(todo)} of {len(mods.by_id)} mods to record")
     if args.plan:
         for pid in todo:
-            print(f"  {mods.by_id[pid]['slug']} {mods.by_id[pid]['version']['version_number']}")
+            mod = mods.by_id[pid]
+            print(f"  {mod['slug']} {mod['version']['version_number']}"
+                  + (f" (built for {mod['built_for']})" if mod["built_for"] != mc else ""))
         return []
 
     harness = Harness(args, mc)
@@ -685,12 +713,14 @@ def cover(args, manifest, mc: str, deadline: float) -> list:
         if time.monotonic() > deadline:
             return None
         slug = mods.by_id[pid]["slug"]
-        jars = [mods.jar(p) for p in [pid, *mods.closure(pid)]]
+        used = [pid, *mods.closure(pid)]
+        jars = [mods.jar(p) for p in used]
+        unlisted = [i for p, jar in zip(used, jars) if mods.by_id[p]["built_for"] != mc for i in mod_ids(jar)]
         condition = config["conditions"].get(slug) or condition_class(jars[0])
         if condition is None:
             raise RunFailed("found no class to use as the condition, set one under conditions in ci/mods.json")
         started = time.monotonic()
-        recorded = attempt(f"mod-{slug}", "FABRIC", mods=jars)
+        recorded = attempt(f"mod-{slug}", "FABRIC", mods=jars, unlisted=unlisted)
         log(f"  {slug}: recorded in {time.monotonic() - started:.0f}s")
         return condition, recorded, harness.generated[f"mod-{slug}"]
 
@@ -703,6 +733,8 @@ def cover(args, manifest, mc: str, deadline: float) -> list:
     for pid, future in futures.items():
         mod = mods.by_id[pid]
         state = {"version": mod["version"]["version_number"], "version_id": mod["version"]["id"]}
+        if mod["built_for"] != mc:
+            state["built_for"] = mod["built_for"]
         try:
             results[pid] = future.result()
         except Exception as e:  # one broken mod must not lose the others

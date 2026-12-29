@@ -1,0 +1,426 @@
+{
+  "minecraft": "26.3",
+  "mods": {
+    "3dskinlayers": {
+      "version": "1.12.0",
+      "version_id": "Dt9uLOmM",
+      "status": "ok",
+      "condition": "dev.tr7zw.skinlayers.SkinLayersMod",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "appleskin": {
+      "version": "3.0.10+mc26.3",
+      "version_id": "PHjDtQay",
+      "status": "ok",
+      "condition": "squeek.appleskin.AppleSkinCommon",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "architectury-api": {
+      "version": "22.1.9+fabric",
+      "version_id": "YfNEFRMS",
+      "status": "ok",
+      "condition": "dev.architectury.utils.fabric.GameInstanceImpl",
+      "runtime_classes": {
+        "generated": [
+          "net.fabricmc.fabric.api.client.event.lifecycle.v1.FabricEvent$Unrolled3",
+          "net.fabricmc.fabric.api.entity.event.v1.FabricEvent$Unrolled2",
+          "net.fabricmc.fabric.api.entity.event.v1.effect.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.entity.event.v1.effect.FabricEvent$Unrolled2",
+          "net.fabricmc.fabric.api.event.lifecycle.v1.FabricEvent$Unrolled3",
+          "net.fabricmc.fabric.api.event.player.FabricEvent$Unrolled2",
+          "net.minecraft.world.entity.LivingEntity$Anonymous$*"
+        ],
+        "callers": {}
+      }
+    },
+    "cloth-config": {
+      "version": "26.3.172+fabric",
+      "version_id": "vlfDgGDj",
+      "status": "ok",
+      "condition": "me.shedaniel.autoconfig.example.ExampleInits",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "continuity": {
+      "version": "3.0.1+26.3",
+      "version_id": "Jt2sCWTQ",
+      "status": "ok",
+      "condition": "me.pepperbell.continuity.client.ContinuityClient",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "controlify": {
+      "version": "4.1.0+mc26.3",
+      "version_id": "akeyAzcM",
+      "status": "ok",
+      "condition": "dev.isxander.controlify.fabric.impl.ControlifyBootstrap",
+      "runtime_classes": {
+        "generated": [
+          "net.fabricmc.fabric.api.client.networking.v1.FabricEvent$Unrolled2",
+          "net.fabricmc.fabric.api.client.screen.v1.FabricEvent$Unrolled2"
+        ],
+        "callers": {}
+      }
+    },
+    "entity-model-features": {
+      "version": "3.3.17-fabric-26.3",
+      "version_id": "UUP6jAsn",
+      "status": "ok",
+      "condition": "traben.entity_model_features.EMFInit",
+      "runtime_classes": {
+        "generated": [
+          "net.minecraft.client.renderer.entity.DragonFireballRenderer$Anonymous$*"
+        ],
+        "callers": {
+          "traben.entity_model_features.models.animation.math.asm.ASMParser$1": [
+            "defineClass"
+          ]
+        }
+      }
+    },
+    "entityculling": {
+      "version": "1.12.3",
+      "version_id": "GhNW7PQ9",
+      "status": "ok",
+      "condition": "dev.tr7zw.entityculling.EntityCullingMod",
+      "runtime_classes": {
+        "generated": [
+          "net.fabricmc.fabric.api.entity.event.v1.effect.FabricEvent$Invoker"
+        ],
+        "callers": {}
+      }
+    },
+    "entitytexturefeatures": {
+      "version": "7.2.11-fabric-26.3",
+      "version_id": "Zr5HBjAL",
+      "status": "ok",
+      "condition": "traben.entity_texture_features.ETFInit",
+      "runtime_classes": {
+        "generated": [
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalBooleanRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl"
+        ],
+        "callers": {}
+      }
+    },
+    "fabric-api": {
+      "version": "0.170.0+26.3",
+      "version_id": "uim1dISX",
+      "status": "ok",
+      "condition": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl",
+      "runtime_classes": {
+        "generated": [
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalBooleanRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalDoubleRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalFloatRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl",
+          "net.fabricmc.fabric.api.advancement.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.block.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.command.v2.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.event.lifecycle.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.event.lifecycle.v1.FabricEvent$Unrolled2",
+          "net.fabricmc.fabric.api.client.item.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.message.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.networking.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.particle.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.rendering.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.rendering.v1.level.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.screen.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.command.v2.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.creativetab.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.dimension.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.entity.event.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.event.client.player.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.event.lifecycle.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.event.lifecycle.v1.FabricEvent$Unrolled2",
+          "net.fabricmc.fabric.api.event.player.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.event.registry.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.item.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.loot.v3.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.message.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.networking.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.networking.v1.FabricEvent$Unrolled2",
+          "net.fabricmc.fabric.api.networking.v1.FabricEvent$Unrolled3",
+          "net.fabricmc.fabric.api.networking.v1.FabricEvent$Unrolled4",
+          "net.fabricmc.fabric.api.object.builder.v1.entity.FabricEvent$Invoker",
+          "net.fabricmc.fabric.impl.base.event.StableArrayBackedEvent",
+          "net.minecraft.client.renderer.feature.MovingBlockFeatureRenderer$Anonymous$*",
+          "net.minecraft.network.protocol.status.ServerStatus$Anonymous$*",
+          "net.minecraft.world.item.CreativeModeTabs$1CreativeModeTabPosition$*",
+          "net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity$Anonymous$*"
+        ],
+        "callers": {
+          "net.fabricmc.fabric.impl.base.event.CombinedInvokerFactory": [
+            "defineHiddenClass",
+            "defineHiddenClassWithClassData"
+          ],
+          "net.fabricmc.fabric.impl.base.event.StableInvoker": [
+            "defineHiddenClass",
+            "defineHiddenClassWithClassData"
+          ]
+        }
+      }
+    },
+    "fabric-language-kotlin": {
+      "version": "1.14.4+kotlin.2.5.0",
+      "version_id": "5gm6MHc3",
+      "status": "ok",
+      "condition": "net.fabricmc.language.kotlin.KotlinAdapter",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "ferrite-core": {
+      "version": "9.0.0-fabric",
+      "version_id": "d5ddUdiB",
+      "status": "ok",
+      "condition": "malte0811.ferritecore.mixin.blockstatecache.Config",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "geckolib": {
+      "version": "5.5.7",
+      "version_id": "kSxHvs99",
+      "status": "failed",
+      "runtime_classes": {
+        "callers": {}
+      }
+    },
+    "immediatelyfast": {
+      "version": "1.17.2+26.3-fabric",
+      "version_id": "T5V2fmpY",
+      "status": "ok",
+      "condition": "net.raphimc.immediatelyfast.injection.ImmediatelyFastMixinPlugin",
+      "runtime_classes": {
+        "generated": [
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl"
+        ],
+        "callers": {}
+      }
+    },
+    "iris": {
+      "version": "1.12.3+26.3-fabric",
+      "version_id": "fvZhQOqk",
+      "status": "ok",
+      "condition": "net.irisshaders.iris.compat.dh.DHMixinConfigPlugin",
+      "runtime_classes": {
+        "generated": [
+          "net.minecraft.client.Options$Anonymous$*",
+          "org.spongepowered.asm.synthetic.args.Args$*"
+        ],
+        "callers": {}
+      }
+    },
+    "jei": {
+      "version": "31.24.0.132",
+      "version_id": "s5IfQyC6",
+      "status": "ok",
+      "condition": "mezz.jei.fabric.JustEnoughItems",
+      "runtime_classes": {
+        "generated": [
+          "net.fabricmc.fabric.api.client.recipe.v1.sync.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.screen.v1.FabricEvent$Unrolled2",
+          "net.fabricmc.fabric.api.event.lifecycle.v1.FabricEvent$Unrolled3"
+        ],
+        "callers": {}
+      }
+    },
+    "lithium": {
+      "version": "mc26.3-0.26.6-fabric",
+      "version_id": "W9og9eYF",
+      "status": "ok",
+      "condition": "net.caffeinemc.mods.lithium.fabric.LithiumFabricMod",
+      "runtime_classes": {
+        "generated": [
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalBooleanRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalLongRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl",
+          "net.minecraft.world.entity.ai.Brain$Anonymous$*",
+          "net.minecraft.world.entity.ai.village.poi.PoiSection$Anonymous$*",
+          "net.minecraft.world.level.chunk.PalettedContainer$Anonymous$*",
+          "net.minecraft.world.level.entity.EntitySectionStorage$Anonymous$*"
+        ],
+        "callers": {}
+      }
+    },
+    "mezzconfig": {
+      "version": "0.7.6",
+      "version_id": "MzGKWwYI",
+      "status": "ok",
+      "condition": "net.mezzdev.config.fabric.ConfigFabric",
+      "runtime_classes": {
+        "generated": [
+          "net.fabricmc.fabric.api.client.networking.v1.FabricEvent$Unrolled2"
+        ],
+        "callers": {}
+      }
+    },
+    "modmenu": {
+      "version": "21.0.3",
+      "version_id": "l3vdx2pJ",
+      "status": "ok",
+      "condition": "com.terraformersmc.modmenu.ModMenu",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "not-enough-animations": {
+      "version": "1.12.8",
+      "version_id": "U91Zwupb",
+      "status": "ok",
+      "condition": "dev.tr7zw.notenoughanimations.NEAnimationsMod",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "placeholder-api": {
+      "version": "3.2.0+26.3",
+      "version_id": "lXytLqWj",
+      "status": "failed",
+      "runtime_classes": {
+        "callers": {}
+      }
+    },
+    "reeses-sodium-options": {
+      "version": "mc26.3-2.2.9+fabric",
+      "version_id": "4J9doNaF",
+      "status": "ok",
+      "condition": "me.flashyreese.mods.reeses_sodium_options.client.controlify.ReeseSodiumOptionsControlifyEntrypoint",
+      "runtime_classes": {
+        "generated": [],
+        "callers": {}
+      }
+    },
+    "sodium": {
+      "version": "mc26.3-0.9.4-fabric",
+      "version_id": "WpLMZKBh",
+      "status": "ok",
+      "condition": "net.caffeinemc.mods.sodium.fabric.SodiumPreLaunch",
+      "runtime_classes": {
+        "generated": [
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalBooleanRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl",
+          "net.caffeinemc.mods.sodium.client.render.vertex.serializers.generated.VertexSerializer$Impl$*$*",
+          "net.minecraft.client.renderer.feature.MovingBlockFeatureRenderer$Anonymous$*"
+        ],
+        "callers": {
+          "net.caffeinemc.mods.sodium.client.render.vertex.serializers.generated.VertexSerializerFactory": [
+            "defineClass"
+          ]
+        }
+      }
+    },
+    "sodium-extra": {
+      "version": "mc26.3-0.9.7+fabric",
+      "version_id": "x7dhlTg5",
+      "status": "ok",
+      "condition": "me.flashyreese.mods.sodiumextra.SodiumExtraFabricClientModInitializer",
+      "runtime_classes": {
+        "generated": [
+          "org.spongepowered.asm.synthetic.args.Args$*"
+        ],
+        "callers": {}
+      }
+    },
+    "veinminer": {
+      "version": "2.14.1",
+      "version_id": "drjxSKGX",
+      "status": "ok",
+      "condition": "de.miraculixx.veinminer.Veinminer",
+      "runtime_classes": {
+        "generated": [
+          "net.fabricmc.fabric.api.event.player.FabricEvent$Unrolled2"
+        ],
+        "callers": {}
+      }
+    },
+    "veinminer-client": {
+      "version": "2.14.1",
+      "version_id": "FvTxZOV7",
+      "status": "ok",
+      "condition": "de.miraculixx.veinminerClient.VeinminerClient",
+      "runtime_classes": {
+        "generated": [
+          "net.fabricmc.fabric.api.client.networking.v1.FabricEvent$Unrolled2"
+        ],
+        "callers": {}
+      }
+    },
+    "xaeros-minimap": {
+      "version": "fabric-26.3-26.6.3",
+      "version_id": "nlWMQvIZ",
+      "status": "ok",
+      "condition": "xaero.minimap.XaeroMinimapFabric",
+      "runtime_classes": {
+        "generated": [
+          "net.fabricmc.fabric.api.entity.event.v1.FabricEvent$Unrolled2"
+        ],
+        "callers": {}
+      }
+    },
+    "xaeros-world-map": {
+      "version": "fabric-26.3-1.47.3",
+      "version_id": "WcnIWnOg",
+      "status": "ok",
+      "condition": "xaero.map.WorldMapFabric",
+      "runtime_classes": {
+        "generated": [
+          "net.fabricmc.fabric.api.entity.event.v1.FabricEvent$Unrolled2"
+        ],
+        "callers": {}
+      }
+    },
+    "yacl": {
+      "version": "3.9.12+26.3-fabric",
+      "version_id": "GAdyZJj9",
+      "status": "ok",
+      "condition": "dev.isxander.yacl3.platform.PlatformEntrypoint",
+      "runtime_classes": {
+        "generated": [
+          "net.fabricmc.fabric.api.entity.event.v1.effect.FabricEvent$Invoker"
+        ],
+        "callers": {}
+      }
+    }
+  },
+  "carried_from": "26.4",
+  "vanilla": {
+    "graalvm": "25.7.0-dev"
+  },
+  "fabric": {
+    "graalvm": "25.7.0-dev",
+    "runtime_classes": {
+      "generated": []
+    }
+  },
+  "runtime_classes": {
+    "generated": [
+      "org.lwjgl.opengl.GLDebugMessageCallbackI$invoke",
+      "org.lwjgl.sdl.SDL_LogOutputFunctionI$invoke",
+      "org.lwjgl.stb.STBIWriteCallbackI$invoke",
+      "org.lwjgl.system.JNIBindingsImpl",
+      "org.lwjgl.util.shaderc.ShadercIncludeResolveI$invoke",
+      "org.lwjgl.util.shaderc.ShadercIncludeResultReleaseI$invoke",
+      "org.lwjgl.vulkan.VkDebugUtilsMessengerCallbackEXTI$invoke"
+    ],
+    "callers": {}
+  }
+}

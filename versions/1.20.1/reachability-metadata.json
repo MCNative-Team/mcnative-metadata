@@ -18642,6 +18642,6248 @@
         "typeReached": "net.raphimc.immediatelyfast.injection.ImmediatelyFastMixinPlugin"
       },
       "type": "org.spongepowered.asm.util.Bytecode"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "java.util.zip.CRC32"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.language.kotlin.KotlinAdapter"
+      },
+      "type": "net.fabricmc.language.kotlin.KotlinAdapter",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.language.kotlin.KotlinAdapter"
+      },
+      "type": "net.fabricmc.loader.api.LanguageAdapter"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.language.kotlin.KotlinAdapter"
+      },
+      "type": "net.fabricmc.loader.api.LanguageAdapterException"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.hud.category.rule.ExcludeListMode",
+      "fields": [
+        {
+          "name": "ALL_BUT"
+        },
+        {
+          "name": "ONLY"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.hud.minimap.radar.icon.definition.form.model.config.RadarIconModelConfig",
+      "fields": [
+        {
+          "name": "baseScale"
+        },
+        {
+          "name": "modelMainPartFieldAliases"
+        },
+        {
+          "name": "modelRootPath"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "java.awt.image.SinglePixelPackedSampleModel",
+      "jniAccessible": true,
+      "fields": [
+        {
+          "name": "bitMasks"
+        },
+        {
+          "name": "bitOffsets"
+        },
+        {
+          "name": "bitSizes"
+        },
+        {
+          "name": "maxBitSize"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "java.awt.image.BufferedImage",
+      "jniAccessible": true,
+      "fields": [
+        {
+          "name": "colorModel"
+        },
+        {
+          "name": "imageType"
+        },
+        {
+          "name": "raster"
+        }
+      ],
+      "methods": [
+        {
+          "name": "getRGB",
+          "parameterTypes": [
+            "int",
+            "int",
+            "int",
+            "int",
+            "int[]",
+            "int",
+            "int"
+          ]
+        },
+        {
+          "name": "setRGB",
+          "parameterTypes": [
+            "int",
+            "int",
+            "int",
+            "int",
+            "int[]",
+            "int",
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "java.awt.image.ColorModel",
+      "jniAccessible": true,
+      "fields": [
+        {
+          "name": "colorSpace"
+        },
+        {
+          "name": "colorSpaceType"
+        },
+        {
+          "name": "isAlphaPremultiplied"
+        },
+        {
+          "name": "is_sRGB"
+        },
+        {
+          "name": "nBits"
+        },
+        {
+          "name": "numComponents"
+        },
+        {
+          "name": "supportsAlpha"
+        },
+        {
+          "name": "transparency"
+        }
+      ],
+      "methods": [
+        {
+          "name": "getRGBdefault",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "sun.awt.image.ByteComponentRaster",
+      "jniAccessible": true,
+      "fields": [
+        {
+          "name": "data"
+        },
+        {
+          "name": "dataOffsets"
+        },
+        {
+          "name": "pixelStride"
+        },
+        {
+          "name": "scanlineStride"
+        },
+        {
+          "name": "type"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "java.awt.image.Raster",
+      "jniAccessible": true,
+      "fields": [
+        {
+          "name": "dataBuffer"
+        },
+        {
+          "name": "height"
+        },
+        {
+          "name": "minX"
+        },
+        {
+          "name": "minY"
+        },
+        {
+          "name": "numBands"
+        },
+        {
+          "name": "numDataElements"
+        },
+        {
+          "name": "sampleModel"
+        },
+        {
+          "name": "sampleModelTranslateX"
+        },
+        {
+          "name": "sampleModelTranslateY"
+        },
+        {
+          "name": "width"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.hud.category.serialization.data.FilterObjectCategoryData",
+      "fields": [
+        {
+          "name": "excludeList"
+        },
+        {
+          "name": "excludeMode"
+        },
+        {
+          "name": "hardInclude"
+        },
+        {
+          "name": "includeList"
+        },
+        {
+          "name": "includeListInSuperCategory"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.minecraft.class_310",
+      "fields": [
+        {
+          "name": "field_1689"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.minecraft.class_4019",
+      "fields": [
+        {
+          "name": "field_17951"
+        },
+        {
+          "name": "field_17952"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "java.awt.image.SampleModel",
+      "jniAccessible": true,
+      "fields": [
+        {
+          "name": "height"
+        },
+        {
+          "name": "width"
+        }
+      ],
+      "methods": [
+        {
+          "name": "getPixels",
+          "parameterTypes": [
+            "int",
+            "int",
+            "int",
+            "int",
+            "int[]",
+            "java.awt.image.DataBuffer"
+          ]
+        },
+        {
+          "name": "setPixels",
+          "parameterTypes": [
+            "int",
+            "int",
+            "int",
+            "int",
+            "int[]",
+            "java.awt.image.DataBuffer"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "java.awt.image.IndexColorModel",
+      "jniAccessible": true,
+      "fields": [
+        {
+          "name": "map_size"
+        },
+        {
+          "name": "rgb"
+        },
+        {
+          "name": "transparent_index"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.hud.minimap.radar.icon.definition.RadarIconDefinition",
+      "fields": [
+        {
+          "name": "modelConfigs"
+        },
+        {
+          "name": "variantMethod"
+        },
+        {
+          "name": "variants"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.hud.category.serialization.data.ObjectCategoryData",
+      "fields": [
+        {
+          "name": "name"
+        },
+        {
+          "name": "protection"
+        },
+        {
+          "name": "settingOverrides"
+        },
+        {
+          "name": "subCategories"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.minecraft.class_2818",
+      "fields": [
+        {
+          "name": "xaero_chunkClean"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "sun.java2d.Disposer",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "addRecord",
+          "parameterTypes": [
+            "java.lang.Object",
+            "long",
+            "long"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "java.awt.GraphicsEnvironment",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "isHeadless",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "com.llamalad7.mixinextras.injector.ModifyReturnValueInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "java.util.ArrayList",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "java.util.HashMap",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.lib.XaeroLibFabric",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.lib.mixin.plugin.MixinPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.minimap.XaeroMinimapFabric",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "java.lang.System",
+      "methods": [
+        {
+          "name": "load",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "de.siphalor.amecs.api.KeyModifiers"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "dev.ftb.mods.ftbranks.api.FTBRanksAPI"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "dev.ftb.mods.ftbteams.api.FTBTeamsAPI"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "earth.terrarium.argonauts.api.ApiHelper"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "earth.terrarium.prometheus.api.permissions.PermissionApi"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "java.io.FileWriter"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "javax.crypto.Cipher"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "javax.imageio.ImageIO"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "javax.imageio.ImageReadParam"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "javax.imageio.ImageReader"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "javax.imageio.ImageTypeSpecifier"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "javax.imageio.spi.ImageReaderSpi"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "javax.imageio.spi.ImageWriterSpi"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "javax.imageio.stream.ImageInputStream"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "me.lucko.fabric.api.permissions.v0.Options"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.coderbot.iris.layer.IrisRenderLayerWrapper"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.coderbot.iris.layer.IrisRenderTypeWrapper"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.fabricmc.api.DedicatedServerModInitializer"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.fabricmc.fabric.api.event.network.S2CPacketTypeCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.fabricmc.loader.api.MappingResolver"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.fabricmc.loader.api.metadata.ModOrigin"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.fabricmc.loader.api.metadata.ModOrigin$Kind"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.irisshaders.iris.api.v0.IrisApi"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.minecraft.class_1921$class_4687"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.minecraft.class_1921$class_4688"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.minecraft.class_4592"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.minecraft.class_4595"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.minecraft.class_4597$class_4598"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.minecraft.class_4599"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.minecraft.class_4668$class_4683"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.minecraft.class_4723"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "net.minecraft.class_895"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "optifine.Patcher"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "org.vivecraft.api.VRData"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.common.minimap.render.radar.EntityIconDefinitions"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.common.platform.services.FabricPlatformHelper"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.hud.minimap.radar.category.serialization.data.EntityRadarCategoryData"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.hud.minimap.radar.icon.definition.BuiltInRadarIconDefinitions"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.lib.platform.services.PlatformClientOnlyHelperFabric"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.lib.platform.services.PlatformHelperFabric"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.lib.platform.services.PlatformMixinHelperFabric"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.map.WorldMap"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.pac.OpenPartiesAndClaims"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.pac.common.server.api.OpenPACServerAPI"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xaero.pvp.BetterPVP"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "xfacthd.framedblocks.FramedBlocks"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseBlockCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "traben.entity_texture_features.config.ETFConfig$SkinTransparencyMode",
+      "fields": [
+        {
+          "name": "ALL"
+        },
+        {
+          "name": "ETF_SKINS_ONLY"
+        },
+        {
+          "name": "VANILLA"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "traben.entity_texture_features.config.ETFConfig$IllegalPathMode",
+      "fields": [
+        {
+          "name": "All"
+        },
+        {
+          "name": "Entity"
+        },
+        {
+          "name": "None"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "traben.entity_texture_features.config.ETFConfig$UpdateFrequency",
+      "fields": [
+        {
+          "name": "Average"
+        },
+        {
+          "name": "Fast"
+        },
+        {
+          "name": "Instant"
+        },
+        {
+          "name": "Never"
+        },
+        {
+          "name": "Slow"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "traben.entity_texture_features.config.ETFConfig$SettingsButtonLocation",
+      "fields": [
+        {
+          "name": "BOTTOM_LEFT"
+        },
+        {
+          "name": "BOTTOM_RIGHT"
+        },
+        {
+          "name": "OFF"
+        },
+        {
+          "name": "TOP_LEFT"
+        },
+        {
+          "name": "TOP_RIGHT"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "traben.entity_texture_features.config.ETFConfig$EmissiveRenderModes",
+      "fields": [
+        {
+          "name": "BRIGHT"
+        },
+        {
+          "name": "DULL"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "traben.entity_texture_features.config.ETFConfig$DebugLogMode",
+      "fields": [
+        {
+          "name": "Chat"
+        },
+        {
+          "name": "Log"
+        },
+        {
+          "name": "None"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "traben.entity_texture_features.config.ETFConfig$RenderLayerOverride",
+      "fields": [
+        {
+          "name": "END"
+        },
+        {
+          "name": "OUTLINE"
+        },
+        {
+          "name": "TRANSLUCENT"
+        },
+        {
+          "name": "TRANSLUCENT_CULL"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "traben.entity_texture_features.config.ETFConfig",
+      "fields": [
+        {
+          "name": "advanced_IncreaseCacheSizeModifier"
+        },
+        {
+          "name": "alwaysCheckVanillaEmissiveSuffix"
+        },
+        {
+          "name": "blinkFrequency"
+        },
+        {
+          "name": "blinkLength"
+        },
+        {
+          "name": "configButtonLoc"
+        },
+        {
+          "name": "debugLoggingMode"
+        },
+        {
+          "name": "disableVanillaDirectoryVariantTextures"
+        },
+        {
+          "name": "emissiveRenderMode"
+        },
+        {
+          "name": "enableArmorAndTrims"
+        },
+        {
+          "name": "enableBlinking"
+        },
+        {
+          "name": "enableCustomBlockEntities"
+        },
+        {
+          "name": "enableCustomTextures"
+        },
+        {
+          "name": "enableEmissiveBlockEntities"
+        },
+        {
+          "name": "enableEmissiveTextures"
+        },
+        {
+          "name": "enableEnchantedTextures"
+        },
+        {
+          "name": "enableEnemyTeamPlayersSkinFeatures"
+        },
+        {
+          "name": "enableFullBodyWardenTextures"
+        },
+        {
+          "name": "entityEmissiveBrightOverrides"
+        },
+        {
+          "name": "entityEmissiveOverrides"
+        },
+        {
+          "name": "entityLightOverrides"
+        },
+        {
+          "name": "entityRandomOverrides"
+        },
+        {
+          "name": "entityRenderLayerOverrides"
+        },
+        {
+          "name": "hideConfigButton"
+        },
+        {
+          "name": "illegalPathSupportMode"
+        },
+        {
+          "name": "logTextureDataInitialization"
+        },
+        {
+          "name": "optifine_allowWeirdSkipsInTrueRandom"
+        },
+        {
+          "name": "optifine_limitRandomVariantGapsBy10"
+        },
+        {
+          "name": "optifine_preventBaseTextureInOptifineDirectory"
+        },
+        {
+          "name": "propertiesDisabled"
+        },
+        {
+          "name": "propertyInvertUpdatingOverrides"
+        },
+        {
+          "name": "skinFeaturesEnableFullTransparency"
+        },
+        {
+          "name": "skinFeaturesEnableTransparency"
+        },
+        {
+          "name": "skinFeaturesEnabled"
+        },
+        {
+          "name": "skinTransparencyInExtraPixels"
+        },
+        {
+          "name": "skinTransparencyMode"
+        },
+        {
+          "name": "stackDebugPrinting"
+        },
+        {
+          "name": "textureUpdateFrequency_V2"
+        },
+        {
+          "name": "tryETFTransparencyForAllSkins"
+        },
+        {
+          "name": "use3DSkinLayerPatch"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.transformer.MixinInfo$State",
+      "fields": [
+        {
+          "name": "classNode"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.transformer.MixinConfig",
+      "fields": [
+        {
+          "name": "compatibility"
+        },
+        {
+          "name": "injectorOptions"
+        },
+        {
+          "name": "mixinClasses"
+        },
+        {
+          "name": "mixinClassesClient"
+        },
+        {
+          "name": "requiredValue"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.struct.InjectionNodes$InjectionNode",
+      "fields": [
+        {
+          "name": "decorations"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.transformer.MixinConfig$InjectorOptions",
+      "fields": [
+        {
+          "name": "defaultRequireValue"
+        },
+        {
+          "name": "maxShiftBy"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "traben.entity_texture_features.config.screens.ETFConfigScreenWarnings$WarningConfig",
+      "fields": [
+        {
+          "name": "ignoredConfigIds"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.struct.InjectionInfo",
+      "fields": [
+        {
+          "name": "injector"
+        },
+        {
+          "name": "targetNodes"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.transformer.TargetClassContext",
+      "fields": [
+        {
+          "name": "mixins"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.InjectionPoint",
+      "fields": [
+        {
+          "name": "types"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "com.llamalad7.mixinextras.sugar.impl.handlers.LocalHandlerTransformer",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.extensibility.IMixinInfo",
+            "com.llamalad7.mixinextras.sugar.impl.SugarParameter"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "com.llamalad7.mixinextras.sugar.impl.LocalSugarApplicator",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionInfo",
+            "com.llamalad7.mixinextras.sugar.impl.SugarParameter"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "com.llamalad7.mixinextras.sugar.impl.ShareSugarApplicator",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionInfo",
+            "com.llamalad7.mixinextras.sugar.impl.SugarParameter"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.points.BeforeConstant",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionPointData"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.points.BeforeFinalReturn",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionPointData"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.points.BeforeInvoke",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionPointData"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.points.BeforeReturn",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionPointData"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.points.MethodHead",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionPointData"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "com.llamalad7.mixinextras.injector.ModifyReturnValueInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "com.llamalad7.mixinextras.sugar.impl.SugarWrapperInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "com.llamalad7.mixinextras.versions.MixinVersionImpl_v0_8_7",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "java.util.HashMap",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "java.util.HashSet",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "traben.entity_texture_features.ETFInit",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "traben.entity_texture_features.config.ETFConfig$String2BooleanNullMap",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "traben.entity_texture_features.config.ETFConfig$String2EnumNullMap",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "traben.entity_texture_features.mixin.Plugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "java.lang.invoke.MethodHandles$Lookup",
+      "methods": [
+        {
+          "name": "defineClass",
+          "parameterTypes": [
+            "byte[]"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.transformer.ClassInfo",
+      "methods": [
+        {
+          "name": "fromClassNode",
+          "parameterTypes": [
+            "org.objectweb.asm.tree.ClassNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.transformer.MixinInfo",
+      "methods": [
+        {
+          "name": "getState",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.logging.LoggerAdapterAbstract",
+      "methods": [
+        {
+          "name": "info",
+          "parameterTypes": [
+            "java.lang.String",
+            "java.lang.Object[]"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "com.llamalad7.mixinextras.expression.impl.wrapper.ExpressionInjectorWrapperInjectionInfo"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "com.llamalad7.mixinextras.wrapper.factory.FactoryRedirectWrapperInjectionInfo"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "java.io.FileWriter"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "java.lang.annotation.Repeatable"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "me.jellysquid.mods.sodium.client.render.vertex.buffer.ExtendedBufferBuilder"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "net.fabricmc.api.ClientModInitializer"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "net.fabricmc.loader.api.FabricLoader"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.objectweb.asm.ClassVisitor"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.objectweb.asm.ClassWriter"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.objectweb.asm.Handle"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.objectweb.asm.Label"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.objectweb.asm.MethodVisitor"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.objectweb.asm.commons.InstructionAdapter"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.objectweb.asm.signature.SignatureReader"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.objectweb.asm.signature.SignatureVisitor"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.objectweb.asm.tree.AbstractInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.objectweb.asm.tree.ClassNode"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.objectweb.asm.tree.InsnList"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.objectweb.asm.tree.InsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.objectweb.asm.tree.JumpInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.objectweb.asm.tree.LabelNode"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.objectweb.asm.tree.LocalVariableNode"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.objectweb.asm.tree.MethodInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.objectweb.asm.tree.TypeInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.objectweb.asm.tree.VarInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.Shadow"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.InjectionPoint$AtCode"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.ModifyConstant"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.Redirect"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.callback.CallbackInfo"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.code.Injector$InjectorData"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.modify.InvalidImplicitDiscriminatorException"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.modify.LocalVariableDiscriminator"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.modify.LocalVariableDiscriminator$Context"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.selectors.ISelectorContext"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.selectors.dynamic.DynamicSelectorDesc"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.struct.Target"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.throwables.InjectionError"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.refmap.IMixinContext"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.throwables.MixinException"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.service.IClassBytecodeProvider"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.service.IMixinService"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.util.Annotations"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.util.Bytecode"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.util.PrettyPrinter$IPrettyPrintable"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.util.VersionNumber"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.util.asm.ASM"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "org.spongepowered.asm.util.asm.MethodNodeEx"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "traben.tconfig.TConfig"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "type": "traben.tconfig.TConfig$NoGUI"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "dev.architectury.plugin.fabric.ArchitecturyMixinPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "dev.architectury.init.fabric.ArchitecturyClient",
+      "methods": [
+        {
+          "name": "init",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "dev.architectury.utils.fabric.GameInstanceImpl",
+      "methods": [
+        {
+          "name": "init",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.AttackEntityCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseItemCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.EventActor"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientChatEvent$Received"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientChatEvent$Send"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientCommandRegistrationEvent"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientGuiEvent$ContainerScreenRenderBackground"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientGuiEvent$ContainerScreenRenderForeground"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientGuiEvent$DebugText"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientGuiEvent$RenderHud"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientGuiEvent$ScreenInitPost"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientGuiEvent$ScreenInitPre"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientGuiEvent$ScreenRenderPost"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientGuiEvent$ScreenRenderPre"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientGuiEvent$SetScreen"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientLifecycleEvent$ClientLevelState"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientLifecycleEvent$ClientState"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientPlayerEvent$ClientPlayerJoin"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientPlayerEvent$ClientPlayerQuit"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientPlayerEvent$ClientPlayerRespawn"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientRawInputEvent$KeyPressed"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientRawInputEvent$MouseClicked"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientRecipeUpdateEvent"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientReloadShadersEvent"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientScreenInputEvent$KeyPressed"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientScreenInputEvent$KeyReleased"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientScreenInputEvent$KeyTyped"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientScreenInputEvent$MouseClicked"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientScreenInputEvent$MouseReleased"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientSystemMessageEvent$Received"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientTickEvent$Client"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientTickEvent$ClientLevel"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientTooltipEvent$Item"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientTooltipEvent$Render"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientTooltipEvent$RenderModifyColor"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.client.ClientTooltipEvent$RenderModifyPosition"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.BlockEvent$Break"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.BlockEvent$FallingLand"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.ChatEvent$Decorate"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.ChatEvent$Received"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.ChunkEvent$LoadData"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.ChunkEvent$SaveData"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.CommandRegistrationEvent"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.EntityEvent$Add"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.EntityEvent$EnterSection"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.EntityEvent$LivingCheckSpawn"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.InteractionEvent$LeftClickBlock"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.InteractionEvent$RightClickBlock"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.LifecycleEvent$ServerLevelState"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.LifecycleEvent$ServerState"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.LootEvent$ModifyLootTable"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.PlayerEvent$ChangeDimension"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.PlayerEvent$CloseMenu"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.PlayerEvent$PickupItem"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.PlayerEvent$PickupItemPredicate"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.PlayerEvent$PlayerAdvancement"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.PlayerEvent$PlayerJoin"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.PlayerEvent$PlayerQuit"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.TickEvent$Player"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.TickEvent$Server"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.TickEvent$ServerLevelTick"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "java.lang.Runnable"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod"
+      },
+      "type": "me.flashyreese.mods.sodiumextra.client.gui.SodiumExtraGameOptions$TextContrast",
+      "fields": [
+        {
+          "name": "BACKGROUND"
+        },
+        {
+          "name": "NONE"
+        },
+        {
+          "name": "SHADOW"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod"
+      },
+      "type": "me.flashyreese.mods.sodiumextra.client.gui.SodiumExtraGameOptions$OverlayCorner",
+      "fields": [
+        {
+          "name": "BOTTOM_LEFT"
+        },
+        {
+          "name": "BOTTOM_RIGHT"
+        },
+        {
+          "name": "TOP_LEFT"
+        },
+        {
+          "name": "TOP_RIGHT"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod"
+      },
+      "type": "me.flashyreese.mods.sodiumextra.client.gui.SodiumExtraGameOptions$ExtraSettings",
+      "fields": [
+        {
+          "name": "advancementToast"
+        },
+        {
+          "name": "cloudDistance"
+        },
+        {
+          "name": "cloudHeight"
+        },
+        {
+          "name": "instantSneak"
+        },
+        {
+          "name": "overlayCorner"
+        },
+        {
+          "name": "preventShaders"
+        },
+        {
+          "name": "recipeToast"
+        },
+        {
+          "name": "reduceResolutionOnMac"
+        },
+        {
+          "name": "showCoords"
+        },
+        {
+          "name": "showFPSExtended"
+        },
+        {
+          "name": "showFps"
+        },
+        {
+          "name": "steadyDebugHud"
+        },
+        {
+          "name": "steadyDebugHudRefreshInterval"
+        },
+        {
+          "name": "systemToast"
+        },
+        {
+          "name": "textContrast"
+        },
+        {
+          "name": "toasts"
+        },
+        {
+          "name": "tutorialToast"
+        },
+        {
+          "name": "useAdaptiveSync"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod"
+      },
+      "type": "me.flashyreese.mods.sodiumextra.client.gui.SodiumExtraGameOptions$AnimationSettings",
+      "fields": [
+        {
+          "name": "animation"
+        },
+        {
+          "name": "blockAnimations"
+        },
+        {
+          "name": "fire"
+        },
+        {
+          "name": "lava"
+        },
+        {
+          "name": "portal"
+        },
+        {
+          "name": "sculkSensor"
+        },
+        {
+          "name": "water"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod"
+      },
+      "type": "me.flashyreese.mods.sodiumextra.client.gui.SodiumExtraGameOptions",
+      "fields": [
+        {
+          "name": "animationSettings"
+        },
+        {
+          "name": "detailSettings"
+        },
+        {
+          "name": "extraSettings"
+        },
+        {
+          "name": "particleSettings"
+        },
+        {
+          "name": "renderSettings"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod"
+      },
+      "type": "me.flashyreese.mods.sodiumextra.client.gui.SodiumExtraGameOptions$RenderSettings",
+      "fields": [
+        {
+          "name": "armorStand"
+        },
+        {
+          "name": "beaconBeam"
+        },
+        {
+          "name": "dimensionFogDistanceMap"
+        },
+        {
+          "name": "enchantingTableBook"
+        },
+        {
+          "name": "fogDistance"
+        },
+        {
+          "name": "fogStart"
+        },
+        {
+          "name": "itemFrame"
+        },
+        {
+          "name": "itemFrameNameTag"
+        },
+        {
+          "name": "lightUpdates"
+        },
+        {
+          "name": "limitBeaconBeamHeight"
+        },
+        {
+          "name": "multiDimensionFogControl"
+        },
+        {
+          "name": "painting"
+        },
+        {
+          "name": "piston"
+        },
+        {
+          "name": "playerNameTag"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod"
+      },
+      "type": "me.flashyreese.mods.sodiumextra.client.gui.SodiumExtraGameOptions$DetailSettings",
+      "fields": [
+        {
+          "name": "biomeColors"
+        },
+        {
+          "name": "rainSnow"
+        },
+        {
+          "name": "sky"
+        },
+        {
+          "name": "skyColors"
+        },
+        {
+          "name": "stars"
+        },
+        {
+          "name": "sunMoon"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod"
+      },
+      "type": "me.flashyreese.mods.sodiumextra.client.gui.SodiumExtraGameOptions$ParticleSettings",
+      "fields": [
+        {
+          "name": "blockBreak"
+        },
+        {
+          "name": "blockBreaking"
+        },
+        {
+          "name": "otherMap"
+        },
+        {
+          "name": "particles"
+        },
+        {
+          "name": "rainSplash"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod"
+      },
+      "type": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod"
+      },
+      "type": "me.flashyreese.mods.sodiumextra.mixin.SodiumExtraMixinConfigPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "me.jellysquid.mods.sodium.client.SodiumPreLaunch"
+      },
+      "type": "java.nio.file.StandardCopyOption"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "traben.entity_model_features.config.EMFConfig$CustomEntityModelSupportMode",
+      "fields": [
+        {
+          "name": "ALL"
+        },
+        {
+          "name": "KNOWN_ONLY"
+        },
+        {
+          "name": "OFF"
+        },
+        {
+          "name": "UNKNOWN_ONLY"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "traben.entity_model_features.config.EMFConfig$ModelPrintMode",
+      "fields": [
+        {
+          "name": "ALL_LOG_AND_JEM"
+        },
+        {
+          "name": "ALL_LOG_ONLY"
+        },
+        {
+          "name": "LOG_AND_JEM"
+        },
+        {
+          "name": "LOG_ONLY"
+        },
+        {
+          "name": "NONE"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "traben.entity_model_features.config.EMFConfig$PhysicsModCompatChoice",
+      "fields": [
+        {
+          "name": "CUSTOM"
+        },
+        {
+          "name": "OFF"
+        },
+        {
+          "name": "VANILLA"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "traben.entity_model_features.config.EMFConfig$RenderModeChoice",
+      "fields": [
+        {
+          "name": "LINES"
+        },
+        {
+          "name": "LINES_AND_TEXTURE"
+        },
+        {
+          "name": "LINES_AND_TEXTURE_FLASH"
+        },
+        {
+          "name": "NONE"
+        },
+        {
+          "name": "NORMAL"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "traben.entity_model_features.config.EMFConfig$VanillaModelRenderMode",
+      "fields": [
+        {
+          "name": "NORMAL"
+        },
+        {
+          "name": "OFF"
+        },
+        {
+          "name": "OFFSET"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "traben.entity_model_features.config.EMFConfig",
+      "fields": [
+        {
+          "name": "allowEBEModConfigModify"
+        },
+        {
+          "name": "allowOptifineFallbackProperties"
+        },
+        {
+          "name": "allowedCEM"
+        },
+        {
+          "name": "animationFrameSkipDuringIrisShadowPass"
+        },
+        {
+          "name": "animationLODDistance"
+        },
+        {
+          "name": "asmMaths"
+        },
+        {
+          "name": "attemptPhysicsModPatch_2"
+        },
+        {
+          "name": "automaticModelExporting"
+        },
+        {
+          "name": "debugOnRightClick"
+        },
+        {
+          "name": "doubleChestAnimFix"
+        },
+        {
+          "name": "enforceOptiFineAnimSyntaxLimits"
+        },
+        {
+          "name": "enforceOptiFineFloorUVs"
+        },
+        {
+          "name": "enforceOptifineSubFoldersVariantOnly"
+        },
+        {
+          "name": "enforceOptifineVariationRequiresDefaultModel"
+        },
+        {
+          "name": "enforceOptifineVariationRequiresDefaultModel_v2"
+        },
+        {
+          "name": "entityPhysicsModPatchOverrides"
+        },
+        {
+          "name": "entityRenderModeOverrides"
+        },
+        {
+          "name": "entityVanillaHologramOverrides"
+        },
+        {
+          "name": "exportRotations"
+        },
+        {
+          "name": "logASM"
+        },
+        {
+          "name": "logModelCreationData"
+        },
+        {
+          "name": "modelExportMode"
+        },
+        {
+          "name": "modelUpdateFrequency"
+        },
+        {
+          "name": "modelsNamesDisabled"
+        },
+        {
+          "name": "onlyClientPlayerModel"
+        },
+        {
+          "name": "onlyDebugRenderOnHover"
+        },
+        {
+          "name": "parrotShoulderPositionAnimatesByDefault"
+        },
+        {
+          "name": "preventFirstPersonHandAnimating"
+        },
+        {
+          "name": "renderModeChoice"
+        },
+        {
+          "name": "resetPlayerModelEachRender"
+        },
+        {
+          "name": "resetPlayerModelEachRender_v2"
+        },
+        {
+          "name": "retainDetailOnLargerMobs"
+        },
+        {
+          "name": "retainDetailOnLowFps"
+        },
+        {
+          "name": "showReloadErrorToast"
+        },
+        {
+          "name": "sodiumFastVertexWriting"
+        },
+        {
+          "name": "vanillaModelHologramRenderMode_2"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "org.objectweb.asm.commons.ClassRemapper",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.objectweb.asm.ClassVisitor",
+            "org.objectweb.asm.commons.Remapper"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.points.BeforeFieldAccess",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionPointData"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "com.llamalad7.mixinextras.injector.ModifyExpressionValueInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "com.llamalad7.mixinextras.injector.v2.WrapWithConditionInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "com.llamalad7.mixinextras.injector.wrapmethod.WrapMethodInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "traben.entity_model_features.EMFInit",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "traben.entity_model_features.mixin.Plugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "com.llamalad7.mixinextras.injector.MixinExtrasLateInjectionInfo",
+      "methods": [
+        {
+          "name": "wrap",
+          "parameterTypes": [
+            "com.llamalad7.mixinextras.injector.LateApplyingInjectorInfo"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "org.objectweb.asm.Type[]"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "org.objectweb.asm.tree.FieldInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "org.objectweb.asm.tree.IntInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "org.objectweb.asm.tree.InvokeDynamicInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "org.objectweb.asm.tree.LdcInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "type": "org.spongepowered.asm.util.Bytecode$Visibility"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "java.awt.image.SinglePixelPackedSampleModel",
+      "jniAccessible": true,
+      "fields": [
+        {
+          "name": "bitMasks"
+        },
+        {
+          "name": "bitOffsets"
+        },
+        {
+          "name": "bitSizes"
+        },
+        {
+          "name": "maxBitSize"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "java.awt.image.BufferedImage",
+      "jniAccessible": true,
+      "fields": [
+        {
+          "name": "colorModel"
+        },
+        {
+          "name": "imageType"
+        },
+        {
+          "name": "raster"
+        }
+      ],
+      "methods": [
+        {
+          "name": "getRGB",
+          "parameterTypes": [
+            "int",
+            "int",
+            "int",
+            "int",
+            "int[]",
+            "int",
+            "int"
+          ]
+        },
+        {
+          "name": "setRGB",
+          "parameterTypes": [
+            "int",
+            "int",
+            "int",
+            "int",
+            "int[]",
+            "int",
+            "int"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "java.awt.image.ColorModel",
+      "jniAccessible": true,
+      "fields": [
+        {
+          "name": "colorSpace"
+        },
+        {
+          "name": "colorSpaceType"
+        },
+        {
+          "name": "isAlphaPremultiplied"
+        },
+        {
+          "name": "is_sRGB"
+        },
+        {
+          "name": "nBits"
+        },
+        {
+          "name": "numComponents"
+        },
+        {
+          "name": "supportsAlpha"
+        },
+        {
+          "name": "transparency"
+        }
+      ],
+      "methods": [
+        {
+          "name": "getRGBdefault",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "sun.awt.image.ByteComponentRaster",
+      "jniAccessible": true,
+      "fields": [
+        {
+          "name": "data"
+        },
+        {
+          "name": "dataOffsets"
+        },
+        {
+          "name": "pixelStride"
+        },
+        {
+          "name": "scanlineStride"
+        },
+        {
+          "name": "type"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "java.awt.image.Raster",
+      "jniAccessible": true,
+      "fields": [
+        {
+          "name": "dataBuffer"
+        },
+        {
+          "name": "height"
+        },
+        {
+          "name": "minX"
+        },
+        {
+          "name": "minY"
+        },
+        {
+          "name": "numBands"
+        },
+        {
+          "name": "numDataElements"
+        },
+        {
+          "name": "sampleModel"
+        },
+        {
+          "name": "sampleModelTranslateX"
+        },
+        {
+          "name": "sampleModelTranslateY"
+        },
+        {
+          "name": "width"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "net.minecraft.class_310",
+      "fields": [
+        {
+          "name": "field_17404"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "java.awt.image.SampleModel",
+      "jniAccessible": true,
+      "fields": [
+        {
+          "name": "height"
+        },
+        {
+          "name": "width"
+        }
+      ],
+      "methods": [
+        {
+          "name": "getPixels",
+          "parameterTypes": [
+            "int",
+            "int",
+            "int",
+            "int",
+            "int[]",
+            "java.awt.image.DataBuffer"
+          ]
+        },
+        {
+          "name": "setPixels",
+          "parameterTypes": [
+            "int",
+            "int",
+            "int",
+            "int",
+            "int[]",
+            "java.awt.image.DataBuffer"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "java.awt.image.IndexColorModel",
+      "jniAccessible": true,
+      "fields": [
+        {
+          "name": "map_size"
+        },
+        {
+          "name": "rgb"
+        },
+        {
+          "name": "transparent_index"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "net.minecraft.class_2818",
+      "fields": [
+        {
+          "name": "xaero_wm_chunkClean"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "sun.java2d.Disposer",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "addRecord",
+          "parameterTypes": [
+            "java.lang.Object",
+            "long",
+            "long"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "java.awt.GraphicsEnvironment",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "isHeadless",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "xaero.lib.XaeroLibFabric",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "xaero.lib.mixin.plugin.MixinPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "xaero.map.WorldMapFabric",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "java.lang.System",
+      "methods": [
+        {
+          "name": "load",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "de.siphalor.amecs.api.KeyModifiers"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "dev.ftb.mods.ftbranks.api.FTBRanksAPI"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "dev.ftb.mods.ftbteams.api.FTBTeamsAPI"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "earth.terrarium.argonauts.api.ApiHelper"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "earth.terrarium.prometheus.api.permissions.PermissionApi"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "java.io.FileWriter"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "java.nio.file.StandardCopyOption"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "java.util.zip.ZipOutputStream"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "javax.crypto.Cipher"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "javax.imageio.ImageIO"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "javax.imageio.ImageReadParam"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "javax.imageio.ImageReader"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "javax.imageio.ImageTypeSpecifier"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "javax.imageio.spi.ImageReaderSpi"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "javax.imageio.spi.ImageWriterSpi"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "javax.imageio.stream.ImageInputStream"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "me.lucko.fabric.api.permissions.v0.Options"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "net.fabricmc.api.DedicatedServerModInitializer"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "net.fabricmc.fabric.api.event.network.S2CPacketTypeCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "net.fabricmc.loader.api.MappingResolver"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "net.fabricmc.loader.api.metadata.ModOrigin"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "net.fabricmc.loader.api.metadata.ModOrigin$Kind"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "net.irisshaders.iris.api.v0.IrisApi"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "optifine.Patcher"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "org.vivecraft.api.VRData"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "xaero.common.IXaeroMinimap"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "xaero.common.XaeroMinimapSession"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "xaero.lib.platform.services.PlatformClientOnlyHelperFabric"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "xaero.lib.platform.services.PlatformHelperFabric"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "xaero.map.platform.services.FabricPlatformHelper"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "xaero.pac.OpenPartiesAndClaims"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "xaero.pac.common.server.api.OpenPACServerAPI"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "xfacthd.framedblocks.FramedBlocks"
+    },
+    {
+      "condition": {
+        "typeReached": "squeek.appleskin.AppleSkin"
+      },
+      "type": "me.shedaniel.autoconfig.example.ExampleConfig",
+      "fields": [
+        {
+          "name": "empty"
+        },
+        {
+          "name": "moduleA"
+        },
+        {
+          "name": "moduleB"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "squeek.appleskin.AppleSkin"
+      },
+      "type": "squeek.appleskin.ModConfig",
+      "fields": [
+        {
+          "name": "maxHudOverlayFlashAlpha"
+        },
+        {
+          "name": "showFoodDebugInfo"
+        },
+        {
+          "name": "showFoodExhaustionHudUnderlay"
+        },
+        {
+          "name": "showFoodHealthHudOverlay"
+        },
+        {
+          "name": "showFoodValuesHudOverlay"
+        },
+        {
+          "name": "showFoodValuesHudOverlayWhenOffhand"
+        },
+        {
+          "name": "showFoodValuesInTooltip"
+        },
+        {
+          "name": "showFoodValuesInTooltipAlways"
+        },
+        {
+          "name": "showSaturationHudOverlay"
+        },
+        {
+          "name": "showVanillaAnimationsOverlay"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "squeek.appleskin.AppleSkin"
+      },
+      "type": "squeek.appleskin.mixin.util.BeforeInc",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionPointData"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "squeek.appleskin.AppleSkin"
+      },
+      "type": "me.shedaniel.autoconfig.example.ExampleConfig$Empty",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "squeek.appleskin.AppleSkin"
+      },
+      "type": "me.shedaniel.autoconfig.example.ExampleConfig$ModuleA",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "squeek.appleskin.AppleSkin"
+      },
+      "type": "me.shedaniel.autoconfig.example.ExampleConfig$ModuleB",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "squeek.appleskin.AppleSkin"
+      },
+      "type": "squeek.appleskin.AppleSkin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "squeek.appleskin.AppleSkin"
+      },
+      "type": "me.shedaniel.autoconfig.example.ExampleInits",
+      "methods": [
+        {
+          "name": "exampleCommonInit",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "squeek.appleskin.AppleSkin"
+      },
+      "type": "java.util.Vector"
+    },
+    {
+      "condition": {
+        "typeReached": "squeek.appleskin.AppleSkin"
+      },
+      "type": "net.fabricmc.loader.api.entrypoint.EntrypointContainer"
+    },
+    {
+      "condition": {
+        "typeReached": "squeek.appleskin.AppleSkin"
+      },
+      "type": "org.objectweb.asm.tree.IincInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "squeek.appleskin.AppleSkin"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.struct.InjectionPointData"
+    },
+    {
+      "condition": {
+        "typeReached": "squeek.appleskin.AppleSkin"
+      },
+      "type": "squeek.appleskin.api.handler.EventHandler[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "type": "dev.tr7zw.notenoughanimations.versionless.animations.HoldUpModes",
+      "fields": [
+        {
+          "name": "ALL"
+        },
+        {
+          "name": "CONFIG"
+        },
+        {
+          "name": "CONFIG_INVERTED"
+        },
+        {
+          "name": "NONE"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "type": "dev.tr7zw.notenoughanimations.versionless.animations.HoldUpTarget",
+      "fields": [
+        {
+          "name": "CAMERA"
+        },
+        {
+          "name": "NONE"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "type": "dev.tr7zw.notenoughanimations.versionless.animations.BowAnimation",
+      "fields": [
+        {
+          "name": "CUSTOM_V1"
+        },
+        {
+          "name": "VANILLA"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "type": "dev.tr7zw.notenoughanimations.versionless.RotationLock",
+      "fields": [
+        {
+          "name": "FIXED"
+        },
+        {
+          "name": "NONE"
+        },
+        {
+          "name": "SMOOTH"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "type": "dev.tr7zw.trender.gui.impl.client.style.GuiStyle",
+      "fields": [
+        {
+          "name": "MODERN"
+        },
+        {
+          "name": "MODERN_DARK"
+        },
+        {
+          "name": "VANILLA_MODERN"
+        },
+        {
+          "name": "VANILLA_OLD"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "type": "dev.tr7zw.notenoughanimations.versionless.config.Config",
+      "fields": [
+        {
+          "name": "animateLanterns"
+        },
+        {
+          "name": "animationSmoothingSpeed"
+        },
+        {
+          "name": "applyRotationLockToEveryone"
+        },
+        {
+          "name": "bowAnimation"
+        },
+        {
+          "name": "burningAnimation"
+        },
+        {
+          "name": "clampCrossbowAnimations"
+        },
+        {
+          "name": "configVersion"
+        },
+        {
+          "name": "customBowRotationLock"
+        },
+        {
+          "name": "disableLegSmoothing"
+        },
+        {
+          "name": "dontHoldItemsInBed"
+        },
+        {
+          "name": "enableAnimationSmoothing"
+        },
+        {
+          "name": "enableCrawlingAnimation"
+        },
+        {
+          "name": "enableEatDrinkAnimation"
+        },
+        {
+          "name": "enableHorseAnimation"
+        },
+        {
+          "name": "enableHorseLegAnimation"
+        },
+        {
+          "name": "enableInWorldMapRendering"
+        },
+        {
+          "name": "enableLadderAnimation"
+        },
+        {
+          "name": "enableOffhandHiding"
+        },
+        {
+          "name": "enableRotateToLadder"
+        },
+        {
+          "name": "enableRotationLocking"
+        },
+        {
+          "name": "enableRowBoatAnimation"
+        },
+        {
+          "name": "fallingAnimation"
+        },
+        {
+          "name": "freezeArmsInBed"
+        },
+        {
+          "name": "freezingAnimation"
+        },
+        {
+          "name": "hideItemsForTheseBows"
+        },
+        {
+          "name": "holdUpCameraOffset"
+        },
+        {
+          "name": "holdUpItemOffset"
+        },
+        {
+          "name": "holdUpItemsMode"
+        },
+        {
+          "name": "holdUpOnlySelf"
+        },
+        {
+          "name": "holdUpTarget"
+        },
+        {
+          "name": "holdingItems"
+        },
+        {
+          "name": "holdupLockToFP"
+        },
+        {
+          "name": "huggingAnimation"
+        },
+        {
+          "name": "itemSwapAnimation"
+        },
+        {
+          "name": "ladderAnimationAmplifier"
+        },
+        {
+          "name": "ladderAnimationArmHeight"
+        },
+        {
+          "name": "ladderAnimationArmSpeed"
+        },
+        {
+          "name": "lanternItems"
+        },
+        {
+          "name": "limitRotationLockToFP"
+        },
+        {
+          "name": "maxBlockingAngle"
+        },
+        {
+          "name": "maxNormalAngle"
+        },
+        {
+          "name": "narutoRunning"
+        },
+        {
+          "name": "petAnimation"
+        },
+        {
+          "name": "rotationLock"
+        },
+        {
+          "name": "sheathSwords"
+        },
+        {
+          "name": "showLastUsedSword"
+        },
+        {
+          "name": "tweakElytraAnimation"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "type": "dev.tr7zw.transition.config.TransitionConfig",
+      "fields": [
+        {
+          "name": "disableRecipeBookCodes"
+        },
+        {
+          "name": "userConsentedToSendCrashReports"
+        },
+        {
+          "name": "version"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "type": "dev.tr7zw.trender.gui.impl.client.config.LibGuiConfig",
+      "fields": [
+        {
+          "name": "style"
+        },
+        {
+          "name": "version"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "type": "dev.tr7zw.notenoughanimations.NEAnimationsMod",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "type": "dev.tr7zw.transition.ClientTRansitionMod",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "type": "dev.tr7zw.trender.gui.impl.LibGuiMixinPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "type": "dev.tr7zw.trender.gui.impl.client.LibGuiClient",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "type": "dev.tr7zw.firstperson.FirstPersonModelCore"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "type": "net.backslot.BackSlotMain"
+    },
+    {
+      "condition": {
+        "typeReached": "net.mezzdev.config.fabric.ConfigFabric"
+      },
+      "type": "net.mezzdev.config.fabric.ConfigFabric",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.mezzdev.config.fabric.ConfigFabric"
+      },
+      "type": "net.mezzdev.config.fabric.ConfigFabricClient",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.mezzdev.config.fabric.ConfigFabric"
+      },
+      "type": "java.io.InterruptedIOException"
+    },
+    {
+      "condition": {
+        "typeReached": "net.mezzdev.config.fabric.ConfigFabric"
+      },
+      "type": "java.nio.charset.CharsetDecoder"
+    },
+    {
+      "condition": {
+        "typeReached": "net.mezzdev.config.fabric.ConfigFabric"
+      },
+      "type": "java.nio.file.AtomicMoveNotSupportedException"
+    },
+    {
+      "condition": {
+        "typeReached": "net.mezzdev.config.fabric.ConfigFabric"
+      },
+      "type": "java.nio.file.ClosedWatchServiceException"
+    },
+    {
+      "condition": {
+        "typeReached": "net.mezzdev.config.fabric.ConfigFabric"
+      },
+      "type": "java.nio.file.FileSystemException"
+    },
+    {
+      "condition": {
+        "typeReached": "net.mezzdev.config.fabric.ConfigFabric"
+      },
+      "type": "java.nio.file.StandardCopyOption"
+    },
+    {
+      "condition": {
+        "typeReached": "net.mezzdev.config.fabric.ConfigFabric"
+      },
+      "type": "java.nio.file.StandardWatchEventKinds"
+    },
+    {
+      "condition": {
+        "typeReached": "net.mezzdev.config.fabric.ConfigFabric"
+      },
+      "type": "java.nio.file.WatchEvent$Kind"
+    },
+    {
+      "condition": {
+        "typeReached": "net.mezzdev.config.fabric.ConfigFabric"
+      },
+      "type": "java.nio.file.WatchKey"
+    },
+    {
+      "condition": {
+        "typeReached": "net.mezzdev.config.fabric.ConfigFabric"
+      },
+      "type": "java.nio.file.WatchService"
+    },
+    {
+      "condition": {
+        "typeReached": "net.mezzdev.config.fabric.ConfigFabric"
+      },
+      "type": "java.util.HexFormat"
+    },
+    {
+      "condition": {
+        "typeReached": "net.mezzdev.config.fabric.ConfigFabric"
+      },
+      "type": "java.util.concurrent.ScheduledThreadPoolExecutor"
+    },
+    {
+      "condition": {
+        "typeReached": "net.mezzdev.config.fabric.ConfigFabric"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseItemCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "net.mezzdev.config.fabric.ConfigFabric"
+      },
+      "type": "net.mezzdev.config.fabric.ConfigFabricPhysicalSideProvider"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "com.sun.management.VMOption$Origin",
+      "jniAccessible": true,
+      "fields": [
+        {
+          "name": "ATTACH_ON_DEMAND"
+        },
+        {
+          "name": "CONFIG_FILE"
+        },
+        {
+          "name": "DEFAULT"
+        },
+        {
+          "name": "ENVIRON_VAR"
+        },
+        {
+          "name": "ERGONOMIC"
+        },
+        {
+          "name": "MANAGEMENT"
+        },
+        {
+          "name": "OTHER"
+        },
+        {
+          "name": "VM_CREATION"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "net.minecraft.server.MinecraftServer",
+      "fields": [
+        {
+          "name": "field_23784"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "com.sun.management.internal.Flag",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.lang.String",
+            "java.lang.Object",
+            "boolean",
+            "boolean",
+            "com.sun.management.VMOption$Origin"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.fabric.JustEnoughItems",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.fabric.JustEnoughItemsClient",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.fabric.plugins.fabric.FabricGuiPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.gui.plugins.JeiGuiPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.library.plugins.jei.JeiInternalPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.library.plugins.vanilla.VanillaPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "java.lang.management.ManagementFactory",
+      "methods": [
+        {
+          "name": "getPlatformMXBean",
+          "parameterTypes": [
+            "java.lang.Class"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "com.sun.management.HotSpotDiagnosticMXBean",
+      "methods": [
+        {
+          "name": "getVMOption",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "com.sun.management.VMOption",
+      "methods": [
+        {
+          "name": "getValue",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "byte[][]"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "java.lang.Runnable[]"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "java.lang.Runtime$Version"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "java.lang.VirtualMachineError"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "java.lang.invoke.VarHandle"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "java.lang.reflect.InaccessibleObjectException"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "java.nio.file.WatchEvent"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "java.security.KeyPair"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "java.util.concurrent.ConcurrentHashMap$KeySetView"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "java.util.concurrent.CopyOnWriteArraySet"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "java.util.concurrent.SynchronousQueue"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.fabric.events.JeiCharTypedEvents$AfterCharTyped[]"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.fabric.events.JeiCharTypedEvents$BeforeCharTyped[]"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.fabric.events.JeiLifecycleEvents$RegisterResourceReloadListener[]"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.fabric.events.JeiScreenEvents$AfterRenderBackground[]"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.fabric.events.JeiScreenEvents$AllowMouseDrag[]"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.fabric.events.JeiScreenEvents$AllowTooltip[]"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.fabric.events.JeiScreenEvents$DrawForeground[]"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.fabric.platform.PlatformHelper"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.codecs.lucene90.Lucene90DocValuesFormat"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.codecs.lucene912.Lucene912Codec"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.codecs.lucene912.Lucene912PostingsFormat"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.index.ConcurrentMergeScheduler"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.index.DocsWithFieldSet"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.index.IndexWriter"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.index.SegmentReader"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.internal.hppc.IntObjectHashMap"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.internal.hppc.LongArrayList"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.internal.hppc.LongHashSet"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.internal.hppc.LongObjectHashMap"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.search.DocIdSet"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.store.DataOutput"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.store.FilterIndexInput"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.BitSet"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.ByteBlockPool"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.BytesRef"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.BytesRefBlockPool"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.BytesRefHash"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.FixedBitSet"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.FrequencyTrackingRingBuffer"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.FrequencyTrackingRingBuffer$IntBag"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.LongValues"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.PagedBytes"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.PagedBytes$Reader"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.fst.FST"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.fst.FSTCompiler$Arc[]"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.fst.GrowableByteArrayDataOutput"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.fst.OffHeapFSTStore"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.packed.DeltaPackedLongValues"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.packed.DeltaPackedLongValues$Builder"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.packed.DirectMonotonicReader"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.packed.DirectMonotonicReader$Meta"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.packed.PackedInts$Reader[]"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.packed.PackedLongValues"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "mezz.jei.modshade.org.apache.lucene.util.packed.PackedLongValues$Builder"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "net.fabricmc.fabric.api.event.network.S2CPacketTypeCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "net.fabricmc.loader.api.EntrypointException"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "net.fabricmc.loader.api.entrypoint.EntrypointContainer"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "net.mezzdev.config.registration.ConfigProvider"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "net.minecraft.class_1132"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "net.minecraft.class_1255"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "type": "net.minecraft.class_4093"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.skinlayers.SkinLayersMod"
+      },
+      "type": "dev.tr7zw.trender.gui.impl.client.style.GuiStyle",
+      "fields": [
+        {
+          "name": "MODERN"
+        },
+        {
+          "name": "MODERN_DARK"
+        },
+        {
+          "name": "VANILLA_MODERN"
+        },
+        {
+          "name": "VANILLA_OLD"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.skinlayers.SkinLayersMod"
+      },
+      "type": "dev.tr7zw.skinlayers.versionless.config.Config",
+      "fields": [
+        {
+          "name": "applySodiumWorkaround"
+        },
+        {
+          "name": "baseVoxelSize"
+        },
+        {
+          "name": "bodyVoxelWidthSize"
+        },
+        {
+          "name": "compatibilityMode"
+        },
+        {
+          "name": "enableHat"
+        },
+        {
+          "name": "enableJacket"
+        },
+        {
+          "name": "enableLeftPants"
+        },
+        {
+          "name": "enableLeftSleeve"
+        },
+        {
+          "name": "enableRightPants"
+        },
+        {
+          "name": "enableRightSleeve"
+        },
+        {
+          "name": "enableSkulls"
+        },
+        {
+          "name": "enableSkullsItems"
+        },
+        {
+          "name": "fastRender"
+        },
+        {
+          "name": "firstPersonPixelScaling"
+        },
+        {
+          "name": "headVoxelSize"
+        },
+        {
+          "name": "irisCompatibilityMode"
+        },
+        {
+          "name": "renderDistanceLOD"
+        },
+        {
+          "name": "skullVoxelSize"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.skinlayers.SkinLayersMod"
+      },
+      "type": "dev.tr7zw.transition.config.TransitionConfig",
+      "fields": [
+        {
+          "name": "disableRecipeBookCodes"
+        },
+        {
+          "name": "userConsentedToSendCrashReports"
+        },
+        {
+          "name": "version"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.skinlayers.SkinLayersMod"
+      },
+      "type": "dev.tr7zw.trender.gui.impl.client.config.LibGuiConfig",
+      "fields": [
+        {
+          "name": "style"
+        },
+        {
+          "name": "version"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.skinlayers.SkinLayersMod"
+      },
+      "type": "dev.tr7zw.skinlayers.SkinLayersMod",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.skinlayers.SkinLayersMod"
+      },
+      "type": "dev.tr7zw.transition.ClientTRansitionMod",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.skinlayers.SkinLayersMod"
+      },
+      "type": "dev.tr7zw.trender.gui.impl.LibGuiMixinPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.skinlayers.SkinLayersMod"
+      },
+      "type": "dev.tr7zw.trender.gui.impl.client.LibGuiClient",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.skinlayers.SkinLayersMod"
+      },
+      "type": "dev.tr7zw.disguiseheads.DisguiseHeadsShared"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.skinlayers.SkinLayersMod"
+      },
+      "type": "me.jellysquid.mods.sodium.client.render.immediate.model.ModelPartData"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.skinlayers.SkinLayersMod"
+      },
+      "type": "net.caffeinemc.mods.sodium.client.render.immediate.model.ModelCuboid"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.lwjgl.system.MemoryUtil",
+      "fields": [
+        {
+          "name": "ADDRESS"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.transformer.MixinInfo$State",
+      "fields": [
+        {
+          "name": "classNode"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.transformer.MixinConfig",
+      "fields": [
+        {
+          "name": "compatibility"
+        },
+        {
+          "name": "injectorOptions"
+        },
+        {
+          "name": "mixinClasses"
+        },
+        {
+          "name": "mixinClassesClient"
+        },
+        {
+          "name": "overwriteOptions"
+        },
+        {
+          "name": "refMapperConfig"
+        },
+        {
+          "name": "requiredValue"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.transformer.MixinConfig$OverwriteOptions",
+      "fields": [
+        {
+          "name": "conformAccessModifiers"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.refmap.ReferenceMapper",
+      "fields": [
+        {
+          "name": "data"
+        },
+        {
+          "name": "mappings"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.struct.InjectionNodes$InjectionNode",
+      "fields": [
+        {
+          "name": "decorations"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.transformer.MixinConfig$InjectorOptions",
+      "fields": [
+        {
+          "name": "defaultRequireValue"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.struct.InjectionInfo",
+      "fields": [
+        {
+          "name": "injector"
+        },
+        {
+          "name": "targetNodes"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.transformer.TargetClassContext",
+      "fields": [
+        {
+          "name": "mixins"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.InjectionPoint",
+      "fields": [
+        {
+          "name": "types"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "com.mojang.datafixers.util.Either$Left",
+      "fields": [
+        {
+          "name": "value"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "com.mojang.datafixers.util.Either$Right",
+      "fields": [
+        {
+          "name": "value"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.commons.ClassRemapper",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.objectweb.asm.ClassVisitor",
+            "org.objectweb.asm.commons.Remapper"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "com.llamalad7.mixinextras.sugar.impl.handlers.LocalHandlerTransformer",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.extensibility.IMixinInfo",
+            "com.llamalad7.mixinextras.sugar.impl.SugarParameter"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "com.llamalad7.mixinextras.sugar.impl.LocalSugarApplicator",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionInfo",
+            "com.llamalad7.mixinextras.sugar.impl.SugarParameter"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "com.llamalad7.mixinextras.sugar.impl.ShareSugarApplicator",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionInfo",
+            "com.llamalad7.mixinextras.sugar.impl.SugarParameter"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.modify.AfterStoreLocal",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionPointData"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.points.BeforeFieldAccess",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionPointData"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.points.BeforeFinalReturn",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionPointData"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.points.BeforeInvoke",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionPointData"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.points.BeforeNew",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionPointData"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.points.BeforeReturn",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionPointData"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.points.MethodHead",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionPointData"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "com.llamalad7.mixinextras.injector.ModifyExpressionValueInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "com.llamalad7.mixinextras.injector.ModifyReturnValueInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "com.llamalad7.mixinextras.injector.v2.WrapWithConditionInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "com.llamalad7.mixinextras.injector.wrapmethod.WrapMethodInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "com.llamalad7.mixinextras.injector.wrapoperation.WrapOperationInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "com.llamalad7.mixinextras.sugar.impl.SugarWrapperInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "com.llamalad7.mixinextras.versions.MixinVersionImpl_v0_8_7",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.embeddedt.modernfix.ModernFixClientFabric",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.embeddedt.modernfix.ModernFixFabric",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.embeddedt.modernfix.ModernFixPreLaunchFabric",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.embeddedt.modernfix.core.ModernFixMixinPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.embeddedt.modernfix.platform.fabric.ModernFixPlatformHooksImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "java.lang.invoke.MethodHandles$Lookup",
+      "methods": [
+        {
+          "name": "defineClass",
+          "parameterTypes": [
+            "byte[]"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.transformer.ClassInfo",
+      "methods": [
+        {
+          "name": "fromClassNode",
+          "parameterTypes": [
+            "org.objectweb.asm.tree.ClassNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.transformer.MixinInfo",
+      "methods": [
+        {
+          "name": "getState",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.logging.LoggerAdapterAbstract",
+      "methods": [
+        {
+          "name": "info",
+          "parameterTypes": [
+            "java.lang.String",
+            "java.lang.Object[]"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.lwjgl.stb.STBRPRect",
+      "unsafeAllocated": true,
+      "methods": [
+        {
+          "name": "set",
+          "parameterTypes": [
+            "int",
+            "int",
+            "int",
+            "int",
+            "int",
+            "boolean"
+          ]
+        },
+        {
+          "name": "set",
+          "parameterTypes": [
+            "int",
+            "short",
+            "short",
+            "short",
+            "short",
+            "boolean"
+          ]
+        },
+        {
+          "name": "x",
+          "parameterTypes": []
+        },
+        {
+          "name": "y",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "com.llamalad7.mixinextras.expression.impl.wrapper.ExpressionInjectorWrapperInjectionInfo"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "com.llamalad7.mixinextras.wrapper.factory.FactoryRedirectWrapperInjectionInfo"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "java.io.FileWriter"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "java.lang.AbstractStringBuilder"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "java.lang.IllegalThreadStateException"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "java.lang.annotation.Repeatable"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "mezz.jei.gui.ingredients.IngredientFilter"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "net.fabricmc.api.ClientModInitializer"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "net.fabricmc.api.EnvType"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "net.fabricmc.api.ModInitializer"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "net.fabricmc.loader.api.FabricLoader"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "net.fabricmc.loader.api.ModContainer"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "net.fabricmc.loader.api.entrypoint.PreLaunchEntrypoint"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "net.fabricmc.loader.api.metadata.ModMetadata"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "net.minecraft.class_1055$class_1056[]"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "net.minecraft.class_2945"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "optifine.OptiFineTransformationService"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.embeddedt.modernfix.platform.forge.ModernFixPlatformHooksImpl"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.lwjgl.stb.STBRPContext",
+      "unsafeAllocated": true
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.lwjgl.stb.STBRPNode",
+      "unsafeAllocated": true
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.lwjgl.stb.STBRPNode$Buffer",
+      "unsafeAllocated": true
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.lwjgl.stb.STBRPRect$Buffer",
+      "unsafeAllocated": true
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.ClassReader"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.ClassVisitor"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.ClassWriter"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.Handle"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.Label"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.MethodVisitor"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.Type[]"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.commons.InstructionAdapter"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.signature.SignatureReader"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.signature.SignatureVisitor"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.tree.AbstractInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.tree.ClassNode"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.tree.FieldInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.tree.InsnList"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.tree.InsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.tree.IntInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.tree.InvokeDynamicInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.tree.JumpInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.tree.LabelNode"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.tree.LdcInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.tree.LocalVariableNode"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.tree.MethodInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.tree.TypeInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.objectweb.asm.tree.VarInsnNode"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.Mixin"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.Shadow"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.InjectionPoint$AtCode"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.ModifyConstant"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.Redirect"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.callback.CallbackInfo"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.code.Injector$InjectorData"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.modify.InvalidImplicitDiscriminatorException"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.modify.LocalVariableDiscriminator"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.modify.LocalVariableDiscriminator$Context"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.selectors.ISelectorContext"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.selectors.dynamic.DynamicSelectorDesc"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.struct.Target"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.throwables.InjectionError"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.throwables.InvalidInjectionException"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.refmap.IMixinContext"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.throwables.MixinException"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.transformer.meta.MixinMerged"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.util.Annotations"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.util.Bytecode"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.util.Bytecode$Visibility"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.util.PrettyPrinter$IPrettyPrintable"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.util.VersionNumber"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.util.asm.ASM"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "type": "org.spongepowered.asm.util.asm.MethodNodeEx"
+    },
+    {
+      "condition": {
+        "typeReached": "me.pepperbell.continuity.client.ContinuityClient"
+      },
+      "type": "com.llamalad7.mixinextras.injector.ModifyReturnValueInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "me.pepperbell.continuity.client.ContinuityClient"
+      },
+      "type": "me.pepperbell.continuity.client.ContinuityClient",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "me.pepperbell.continuity.client.ContinuityClient"
+      },
+      "type": "java.util.concurrent.locks.StampedLock"
+    },
+    {
+      "condition": {
+        "typeReached": "me.pepperbell.continuity.client.ContinuityClient"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseItemCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "software.bernie.example.GeckoLibMod"
+      },
+      "type": "software.bernie.geckolib.loading.json.FormatVersion",
+      "fields": [
+        {
+          "name": "V_1_12_0"
+        },
+        {
+          "name": "V_1_14_0"
+        },
+        {
+          "name": "V_1_21_0"
+        },
+        {
+          "name": "V_1_21_2"
+        },
+        {
+          "name": "V_1_21_20"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "software.bernie.example.GeckoLibMod"
+      },
+      "type": "com.eliotlash.mclib.math.functions.limit.Clamp",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "com.eliotlash.mclib.math.IValue[]",
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "software.bernie.example.GeckoLibMod"
+      },
+      "type": "software.bernie.geckolib.core.molang.functions.CosDegrees",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "com.eliotlash.mclib.math.IValue[]",
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "software.bernie.example.GeckoLibMod"
+      },
+      "type": "software.bernie.geckolib.core.molang.functions.SinDegrees",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "com.eliotlash.mclib.math.IValue[]",
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "software.bernie.example.GeckoLibMod"
+      },
+      "type": "software.bernie.example.ClientListener",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "software.bernie.example.GeckoLibMod"
+      },
+      "type": "software.bernie.example.GeckoLibMod",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "software.bernie.example.GeckoLibMod"
+      },
+      "type": "software.bernie.geckolib.loading.json.raw.Bone[]"
+    },
+    {
+      "condition": {
+        "typeReached": "software.bernie.example.GeckoLibMod"
+      },
+      "type": "software.bernie.geckolib.loading.json.raw.Cube[]"
+    },
+    {
+      "condition": {
+        "typeReached": "software.bernie.example.GeckoLibMod"
+      },
+      "type": "software.bernie.geckolib.loading.json.raw.MinecraftGeometry[]"
+    },
+    {
+      "condition": {
+        "typeReached": "software.bernie.example.GeckoLibMod"
+      },
+      "type": "software.bernie.geckolib.loading.json.raw.TextureMesh[]"
     }
   ],
   "resources": [
@@ -20259,6 +26501,522 @@
         "typeReached": "net.raphimc.immediatelyfast.injection.ImmediatelyFastMixinPlugin"
       },
       "glob": "immediatelyfast-fabric.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "bundle": "sun.awt.resources.awt"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "glob": "META-INF/services/javax.imageio.spi.ImageInputStreamSpi"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "glob": "META-INF/services/javax.imageio.spi.ImageOutputStreamSpi"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "glob": "META-INF/services/javax.imageio.spi.ImageReaderSpi"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "glob": "META-INF/services/javax.imageio.spi.ImageTranscoderSpi"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "glob": "META-INF/services/javax.imageio.spi.ImageWriterSpi"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "glob": "META-INF/services/xaero.common.platform.services.IPlatformHelper"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "glob": "META-INF/services/xaero.lib.platform.services.IPlatformClientOnlyHelper"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "glob": "META-INF/services/xaero.lib.platform.services.IPlatformHelper"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "glob": "META-INF/services/xaero.lib.platform.services.IPlatformMixinHelper"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "module": "java.desktop",
+      "glob": "sun/awt/resources/awt_en.properties"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "module": "java.desktop",
+      "glob": "sun/awt/resources/awt_en_US.properties"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "glob": "xaerohud.fabric.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "glob": "xaerohud.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "glob": "xaerolib.fabric.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "glob": "xaerolib.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "glob": "xaerolib.refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "glob": "xaerominimap.fabric.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "glob": "xaerominimap.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "glob": "xaerominimap.refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_texture_features.ETFInit"
+      },
+      "glob": "entity_texture_features.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "glob": "architectury-common-refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "glob": "architectury-common.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "glob": "architectury-fabric-refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "glob": "architectury.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod"
+      },
+      "bundle": "net.fabricmc.loader.Messages"
+    },
+    {
+      "condition": {
+        "typeReached": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod"
+      },
+      "glob": "META-INF/services/java.util.spi.ResourceBundleControlProvider"
+    },
+    {
+      "condition": {
+        "typeReached": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod"
+      },
+      "glob": "net/fabricmc/loader/Messages.properties"
+    },
+    {
+      "condition": {
+        "typeReached": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod"
+      },
+      "glob": "net/fabricmc/loader/Messages_en.properties"
+    },
+    {
+      "condition": {
+        "typeReached": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod"
+      },
+      "glob": "net/fabricmc/loader/Messages_en_US.properties"
+    },
+    {
+      "condition": {
+        "typeReached": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod"
+      },
+      "glob": "sodium-extra-refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "me.flashyreese.mods.sodiumextra.client.SodiumExtraClientMod"
+      },
+      "glob": "sodium-extra.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "traben.entity_model_features.EMFInit"
+      },
+      "glob": "entity_model_features.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "bundle": "sun.awt.resources.awt"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "glob": "META-INF/services/javax.imageio.spi.ImageInputStreamSpi"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "glob": "META-INF/services/javax.imageio.spi.ImageOutputStreamSpi"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "glob": "META-INF/services/javax.imageio.spi.ImageReaderSpi"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "glob": "META-INF/services/javax.imageio.spi.ImageTranscoderSpi"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "glob": "META-INF/services/javax.imageio.spi.ImageWriterSpi"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "glob": "META-INF/services/xaero.lib.platform.services.IPlatformClientOnlyHelper"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "glob": "META-INF/services/xaero.lib.platform.services.IPlatformHelper"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "glob": "META-INF/services/xaero.map.platform.services.IPlatformHelper"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "module": "java.desktop",
+      "glob": "sun/awt/resources/awt_en.properties"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "module": "java.desktop",
+      "glob": "sun/awt/resources/awt_en_US.properties"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "glob": "xaerolib.fabric.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "glob": "xaerolib.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "glob": "xaerolib.refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "glob": "xaeroworldmap.fabric.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "glob": "xaeroworldmap.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "glob": "xaeroworldmap.refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "squeek.appleskin.AppleSkin"
+      },
+      "glob": "appleskin-fabric-refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "squeek.appleskin.AppleSkin"
+      },
+      "glob": "appleskin.jei.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "squeek.appleskin.AppleSkin"
+      },
+      "glob": "appleskin.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "glob": "notenoughanimations.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "glob": "notenoughanimations.refmap.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "glob": "transition.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "glob": "transition.refmap.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "glob": "trender.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.notenoughanimations.NEAnimationsMod"
+      },
+      "glob": "trender.refmap.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "net.mezzdev.config.fabric.ConfigFabric"
+      },
+      "glob": "META-INF/services/net.mezzdev.config.registration.ConfigPhysicalSideProvider"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "bundle": "sun.util.logging.resources.logging"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "glob": "META-INF/services/mezz.jei.common.platform.IPlatformHelper"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "glob": "META-INF/services/mezz.jei.modshade.org.apache.lucene.codecs.Codec"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "glob": "META-INF/services/mezz.jei.modshade.org.apache.lucene.codecs.DocValuesFormat"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "glob": "META-INF/services/mezz.jei.modshade.org.apache.lucene.codecs.PostingsFormat"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "glob": "META-INF/services/net.mezzdev.config.api.Configs$IConfigProvider"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "glob": "jei.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "module": "java.logging",
+      "glob": "sun/util/logging/resources/logging_en.properties"
+    },
+    {
+      "condition": {
+        "typeReached": "mezz.jei.fabric.JustEnoughItems"
+      },
+      "module": "java.logging",
+      "glob": "sun/util/logging/resources/logging_en_US.properties"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.skinlayers.SkinLayersMod"
+      },
+      "glob": "skinlayers3d.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.skinlayers.SkinLayersMod"
+      },
+      "glob": "skinlayers3d.refmap.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.skinlayers.SkinLayersMod"
+      },
+      "glob": "transition.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.skinlayers.SkinLayersMod"
+      },
+      "glob": "transition.refmap.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.skinlayers.SkinLayersMod"
+      },
+      "glob": "trender.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.tr7zw.skinlayers.SkinLayersMod"
+      },
+      "glob": "trender.refmap.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "glob": "modernfix-common-common-refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "glob": "modernfix-common.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "glob": "modernfix-fabric-fabric-refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "glob": "modernfix-fabric.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "glob": "modernfix-forge.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "org.embeddedt.modernfix.ModernFixPreLaunchFabric"
+      },
+      "glob": "modernfix/option_categories.json"
+    },
+    {
+      "condition": {
+        "typeReached": "me.pepperbell.continuity.client.ContinuityClient"
+      },
+      "glob": "continuity-refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "me.pepperbell.continuity.client.ContinuityClient"
+      },
+      "glob": "continuity.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "software.bernie.example.GeckoLibMod"
+      },
+      "glob": "geckolib-fabric-1.20.1-refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "software.bernie.example.GeckoLibMod"
+      },
+      "glob": "geckolib.mixins.json"
     }
   ]
 }

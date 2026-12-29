@@ -240,7 +240,7 @@ def mod_ids(jar) -> list:
         names = set(zf.namelist())
         if "fabric.mod.json" not in names:
             return []
-        mod = json.loads(zf.read("fabric.mod.json").decode("utf-8-sig"), strict=False)
+        mod = mod_json(zf, "fabric.mod.json")
         ids = [mod["id"]]
         for nested in mod.get("jars", []):
             if nested["file"] in names:
@@ -257,7 +257,7 @@ def mod_links(jar):
         names = set(zf.namelist())
         if "fabric.mod.json" not in names:
             return [], set()
-        mod = json.loads(zf.read("fabric.mod.json").decode("utf-8-sig"), strict=False)
+        mod = mod_json(zf, "fabric.mod.json")
         ids, depends = [mod["id"], *mod.get("provides", [])], set(mod.get("depends", {}))
         for nested in mod.get("jars", []):
             if nested["file"] in names:
@@ -403,7 +403,7 @@ class Modpack(Mods):
             used.add(slug)
             if version is None:
                 with zipfile.ZipFile(file) as zf:
-                    mod = json.loads(zf.read("fabric.mod.json").decode("utf-8-sig"), strict=False)
+                    mod = mod_json(zf, "fabric.mod.json")
                 version = {"id": hashes[file][:24], "version_number": mod["version"]}
             requires = {providers[d] for d in depends - set(ids) if d in providers}
             for dep in version.get("dependencies", []):
@@ -443,6 +443,23 @@ def split_by_owner(doc, owners) -> dict:
     return out
 
 
+JSON_EXTRAS = re.compile(r'("(?:\\.|[^"\\])*")|/\*.*?\*/|//[^\n]*|#[^\n]*|,(?=(?:\s|/\*.*?\*/|//[^\n]*|#[^\n]*)*[}\]])', re.S)
+
+
+def mod_json(zf, name) -> dict:
+    text = zf.read(name).decode("utf-8-sig")
+    try:
+        found = json.loads(text, strict=False)
+    except ValueError:
+        try:
+            found = json.loads(JSON_EXTRAS.sub(lambda m: m[1] or " ", text), strict=False)
+        except ValueError as e:
+            raise ValueError(f"{name} is not valid JSON: {e}") from None
+    if not isinstance(found, dict):
+        raise ValueError(f"{name} does not contain a JSON object")
+    return found
+
+
 def condition_class(jar) -> str:
     """The class whose initialization means "this mod is present". It has to live in the mod's own jar, because a
     bundled library can also be there without the mod.
@@ -456,11 +473,7 @@ def condition_class(jar) -> str:
         if "fabric.mod.json" not in names:
             return None
 
-        def read(name):
-            # Some mods ship raw line breaks inside strings, which Fabric Loader tolerates.
-            return json.loads(zf.read(name).decode("utf-8-sig"), strict=False)
-
-        mod = read("fabric.mod.json")
+        mod = mod_json(zf, "fabric.mod.json")
         entrypoints = mod.get("entrypoints", {})
 
         def of_stage(stage):
@@ -474,7 +487,10 @@ def condition_class(jar) -> str:
         for config in mod.get("mixins", []):
             config = config["config"] if isinstance(config, dict) else config
             if config in names:
-                candidates.append(read(config).get("plugin"))
+                try:
+                    candidates.append(mod_json(zf, config).get("plugin"))
+                except ValueError as e:
+                    log(f"  {mod.get('id')}: skipped a mixin config, {e}")
         candidates += [name for stage in entrypoints if stage not in stages for name in of_stage(stage)]
         for name in candidates:
             if name and name.replace(".", "/") + ".class" in names:

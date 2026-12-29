@@ -110,6 +110,15 @@ def unconditional(doc) -> dict:
     return out
 
 
+def applying(doc, conditions) -> dict:
+    out = {}
+    for path, entries in sections(doc):
+        for entry in entries:
+            if entry.get("condition", {}).get("typeReached") in conditions:
+                append(out, path, entry)
+    return out
+
+
 def with_condition(doc, type_reached) -> dict:
     out = {}
     for path, entries in sections(doc):

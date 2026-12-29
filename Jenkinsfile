@@ -17,6 +17,11 @@ pipeline {
 			description: 'Minecraft versions to cover, space separated. Empty walks every release from the newest down to MIN_VERSION, plus everything already in versions/'
 		)
 		string(
+			name: 'MODPACK',
+			defaultValue: '',
+			description: 'Fabric modpacks to cover, space separated: Modrinth pages or https links to an .mrpack. Without VERSIONS the build covers only these'
+		)
+		string(
 			name: 'MIN_VERSION',
 			defaultValue: '26.4',
 			description: 'Oldest release to walk to. Needs 1.20 or newer'
@@ -57,6 +62,7 @@ pipeline {
 		BRANCH = 'metadata/auto'
 		// The first build after a parameter is added does not get it as a shell variable, but params has its default.
 		MIN_VERSION = "${params.MIN_VERSION}"
+		MODPACK = "${params.MODPACK}"
 		MODS = "${params.MODS}"
 		JOBS = "${params.JOBS}"
 		BUDGET_MINUTES = "${params.BUDGET_MINUTES}"
@@ -126,10 +132,13 @@ pipeline {
 						rm -f work/report.md
 						retry=
 						if [ "$RETRY_FAILED" = "true" ]; then retry=--retry-failed; fi
+						set -f
+						set --
+						for pack in ${MODPACK:-}; do set -- "$@" --modpack "$pack"; done
 						# VERSIONS is a list, so it is split on purpose. It can be unset when empty.
 						python3 ci/generate.py --graalvm "$GRAALVM_HOME" --judgelib work/judgelib.jar --work work \
 							--min-version "$MIN_VERSION" --mods "$MODS" --jobs "$JOBS" --budget-minutes "$BUDGET_MINUTES" \
-							--report work/report.md --commit $retry -- ${VERSIONS:-}
+							--report work/report.md --commit $retry "$@" -- ${VERSIONS:-}
 					'''
 				}
 			}

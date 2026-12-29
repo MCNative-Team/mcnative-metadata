@@ -34,7 +34,7 @@ import urllib.request
 import uuid
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import metadata
 import runtime_classes
@@ -51,6 +51,8 @@ WORLD = "ci"
 SCREEN = "1280x720"
 START_TIMEOUT = 420
 STOP_TIMEOUT = 90
+PACK_START_TIMEOUT = 1200
+PACK_HEAP = "5G"
 SETTLE = 25  # from joining until the terrain is there; software rendering is slow
 PLAYER = "MetadataCI"  # as in Launch.java
 CHAT = "metadata walkthrough"
@@ -103,10 +105,13 @@ def log(message) -> None:
 # --------------------------------------------------------------------------- #
 # Downloads
 # --------------------------------------------------------------------------- #
-def http_get(url: str) -> bytes:
+def http_get(url: str, body=None) -> bytes:
     for attempt in range(4):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            headers = {"User-Agent": USER_AGENT}
+            if body is not None:
+                headers["Content-Type"] = "application/json"
+            req = urllib.request.Request(url, data=body, headers=headers)
             with urllib.request.urlopen(req, timeout=60) as resp:
                 return resp.read()
         except urllib.error.HTTPError as e:
@@ -122,6 +127,10 @@ def get_json(url: str, **query):
     if query:
         url += "?" + urllib.parse.urlencode(query)
     return json.loads(http_get(url))
+
+
+def post_json(url: str, body):
+    return json.loads(http_get(url, json.dumps(body).encode()))
 
 
 def download(url: str, dest: Path, algorithm: str, digest: str) -> Path:
@@ -243,6 +252,189 @@ def ignore_minecraft_version(ids) -> dict:
     return {"version": 1, "overrides": {i: {"-depends": {"minecraft": ""}} for i in sorted(set(ids))}}
 
 
+def mod_links(jar):
+    with zipfile.ZipFile(jar) as zf:
+        names = set(zf.namelist())
+        if "fabric.mod.json" not in names:
+            return [], set()
+        mod = json.loads(zf.read("fabric.mod.json").decode("utf-8-sig"), strict=False)
+        ids, depends = [mod["id"], *mod.get("provides", [])], set(mod.get("depends", {}))
+        for nested in mod.get("jars", []):
+            if nested["file"] in names:
+                nested_ids, nested_depends = mod_links(io.BytesIO(zf.read(nested["file"])))
+                ids += nested_ids
+                depends |= nested_depends
+        return ids, depends
+
+
+def jar_contents(jar) -> set:
+    found = set()
+    with zipfile.ZipFile(jar) as zf:
+        for name in zf.namelist():
+            if name.endswith(".jar"):
+                found |= jar_contents(io.BytesIO(zf.read(name)))
+            elif not name.endswith("/"):
+                found.add(name)
+    return found
+
+
+class Modpack(Mods):
+    def __init__(self, link: str, cache: Path):
+        super().__init__(None, cache / "mods")
+        self.files = {}
+        self.jars = []
+        self.slug = None
+        pack = self.fetch(link, cache / "modpacks")
+        self.version_id = hashlib.sha512(pack.read_bytes()).hexdigest()[:24]
+        try:
+            self.read(pack)
+        except (zipfile.BadZipFile, KeyError, TypeError, ValueError) as e:
+            raise RunFailed(f"{link} is not a valid .mrpack: {e!r}")
+
+    def fetch(self, link: str, cache: Path) -> Path:
+        if "://" not in link:
+            path = Path(link).expanduser()
+            if not path.is_file():
+                raise RunFailed(f"{link} is neither a file nor a link")
+            return path
+        url = urllib.parse.urlsplit(link)
+        if url.scheme != "https":
+            raise RunFailed(f"{link} is not an https link")
+        parts = [urllib.parse.unquote(part) for part in url.path.split("/") if part]
+        if url.hostname not in ("modrinth.com", "www.modrinth.com"):
+            data = http_get(link)
+            path = cache / f"{hashlib.sha512(data).hexdigest()[:24]}.mrpack"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+            return path
+        if len(parts) < 2:
+            raise RunFailed(f"{link} is not the page of a modpack")
+        project = f"{MODRINTH}/project/{urllib.parse.quote(parts[1], safe='')}"
+        info = get_json(project)
+        if info["project_type"] != "modpack":
+            raise RunFailed(f"{link} is a {info['project_type']}, not a modpack")
+        self.slug = info["slug"]
+        versions = get_json(f"{project}/version", loaders='["fabric"]')
+        if len(parts) > 3 and parts[2] == "version":
+            versions = [v for v in versions if parts[3] in (v["id"], v["version_number"])]
+        if not versions:
+            raise RunFailed(f"{link} has no such version for Fabric")
+        version = next((v for v in versions if v["version_type"] == "release"), versions[0])
+        file = next((f for f in version["files"] if f["primary"]), version["files"][0])
+        sha = file["hashes"]["sha512"]
+        return download(file["url"], cache / f"{sha[:24]}.mrpack", "sha512", sha)
+
+    def read(self, pack: Path) -> None:
+        with zipfile.ZipFile(pack) as zf:
+            index = json.loads(zf.read("modrinth.index.json"))
+            if index["game"] != "minecraft" or "fabric-loader" not in index["dependencies"]:
+                raise RunFailed(f"{index['name']} is not a Fabric modpack")
+            self.mc = index["dependencies"]["minecraft"]
+            self.name, self.version = index["name"], index["versionId"]
+            self.slug = self.slug or re.sub(r"[^a-z0-9]+", "-", self.name.lower()).strip("-") or self.version_id
+            listed = [f for f in index["files"] if f.get("env", {}).get("client") != "unsupported"]
+            with ThreadPoolExecutor(8) as pool:
+                files = dict(zip([self.inside(f["path"]) for f in listed], pool.map(self.obtain, listed)))
+            for folder in ("overrides/", "client-overrides/"):
+                for name in zf.namelist():
+                    if name.startswith(folder) and not name.endswith("/"):
+                        files[self.inside(name[len(folder):])] = self.store(zf.read(name), name)
+        mods = {}
+        for path, file in files.items():
+            if path.parent == PurePosixPath("mods") and path.suffix == ".jar":
+                self.jars.append(file)
+                mods[file] = mod_links(file)
+                if not mods[file][0]:
+                    log(f"  {path.name}: not a Fabric mod")
+            elif path != PurePosixPath("options.txt") and path.parts[0] != "saves":
+                self.files[path] = file
+        self.identify({file: links for file, links in mods.items() if links[0]})
+
+    @staticmethod
+    def inside(path: str) -> PurePosixPath:
+        found = PurePosixPath(path)
+        if not found.parts or found.is_absolute() or ".." in found.parts or "\\" in path or ":" in path:
+            raise RunFailed(f"the modpack has a file outside of the game directory: {path}")
+        return found
+
+    def cached(self, sha: str, name: str) -> Path:
+        return self.cache / f"{sha[:24]}{PurePosixPath(name).suffix}"
+
+    def obtain(self, file) -> Path:
+        sha = file["hashes"]["sha512"]
+        error = RunFailed(f"{file['path']} has no https download")
+        for url in file["downloads"]:
+            if url.startswith("https://"):
+                try:
+                    return download(url, self.cached(sha, file["path"]), "sha512", sha)
+                except (OSError, RuntimeError) as e:
+                    error = e
+        raise error
+
+    def store(self, data: bytes, name: str) -> Path:
+        path = self.cached(hashlib.sha512(data).hexdigest(), name)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        return path
+
+    def identify(self, mods) -> None:
+        hashes = {file: hashlib.sha512(file.read_bytes()).hexdigest() for file in mods}
+        known = post_json(f"{MODRINTH}/version_files", {"hashes": list(hashes.values()), "algorithm": "sha512"})
+        projects = sorted({v["project_id"] for v in known.values()})
+        slugs = {}
+        for at in range(0, len(projects), 100):
+            for project in get_json(f"{MODRINTH}/projects", ids=json.dumps(projects[at:at + 100])):
+                slugs[project["id"]] = project["slug"]
+        providers = {}
+        for file, (ids, _) in mods.items():
+            for mod_id in ids[1:]:
+                providers.setdefault(mod_id, ids[0])
+        providers.update({ids[0]: ids[0] for ids, _ in mods.values()})
+        used = set()
+        for file, (ids, depends) in mods.items():
+            version = known.get(hashes[file])
+            slug = slugs.get(version["project_id"], ids[0]) if version else ids[0]
+            if slug in used:
+                slug = ids[0]
+            used.add(slug)
+            if version is None:
+                with zipfile.ZipFile(file) as zf:
+                    mod = json.loads(zf.read("fabric.mod.json").decode("utf-8-sig"), strict=False)
+                version = {"id": hashes[file][:24], "version_number": mod["version"]}
+            requires = {providers[d] for d in depends - set(ids) if d in providers} - {ids[0]}
+            self.by_id[ids[0]] = {"slug": slug, "version": version, "requires": sorted(requires),
+                                  "built_for": self.mc, "jar": file}
+
+    def jar(self, pid) -> Path:
+        return self.by_id[pid]["jar"]
+
+    def dependency_overrides(self) -> dict:
+        path = PurePosixPath("config/fabric_loader_dependencies.json")
+        return {path: self.files[path]} if path in self.files else {}
+
+    def owners(self, conditions) -> dict:
+        found = {}
+        for pid, condition in conditions.items():
+            for name in jar_contents(self.jar(pid)):
+                found.setdefault(name, set()).add(condition)
+        return {name: classes.copy().pop() for name, classes in found.items() if len(classes) == 1 and None not in classes}
+
+
+def split_by_owner(doc, owners) -> dict:
+    out = {}
+    for path, entries in metadata.sections(doc):
+        for entry in entries:
+            about = entry.get("type", entry.get("glob", ""))
+            if isinstance(about, dict):
+                about = about.get("proxy") or about.get("lambda", {}).get("declaringClass", "")
+            names = about if isinstance(about, list) else [about]
+            if "type" in entry:
+                names = [name.removesuffix("[]").replace(".", "/") + ".class" for name in names if isinstance(name, str)]
+            condition = next((owners[name] for name in names if name in owners), FABRIC_CONDITION)
+            metadata.append(out.setdefault(condition, {}), path, entry)
+    return out
+
+
 def condition_class(jar) -> str:
     """The class whose initialization means "this mod is present". It has to live in the mod's own jar, because a
     bundled library can also be there without the mod.
@@ -296,18 +488,18 @@ class RunFailed(Exception):
 
 
 class Harness:
-    def __init__(self, args, mc: str):
+    def __init__(self, args, mc: str, name: str):
         self.args = args
         self.mc = mc
         self.java = str(args.graalvm / "bin" / "java")
-        self.dir = args.work / "runs" / mc
+        self.dir = args.work / "runs" / name
         self.world = self.dir / "world"
         self.generated = {}
         shutil.rmtree(self.dir, ignore_errors=True)
         self.dir.mkdir(parents=True)
 
-    def judgelib(self, *command) -> list:
-        return [self.java, "-cp", str(self.args.judgelib), str(CI / "Launch.java"), *map(str, command)]
+    def judgelib(self, *command, heap="3G") -> list:
+        return [self.java, f"-Dheap={heap}", "-cp", str(self.args.judgelib), str(CI / "Launch.java"), *map(str, command)]
 
     def install(self, loader: str) -> None:
         out = self.dir / f"install-{loader.lower()}.log"
@@ -389,7 +581,8 @@ class Harness:
             time.sleep(1)
         raise RunFailed(f"no {text!r} within {timeout}s, see {path}")
 
-    def record(self, name: str, loader: str, mods=(), port=None, backend="default", unlisted=()) -> dict:
+    def record(self, name: str, loader: str, mods=(), port=None, backend="default", unlisted=(), files=None,
+               heap="3G", timeout=START_TIMEOUT) -> dict:
         """Launches the client, joins a world, plays a little and returns what the agent recorded."""
         run = self.dir / name
         shutil.rmtree(run, ignore_errors=True)
@@ -402,6 +595,9 @@ class Harness:
         (game / "options.txt").write_text(OPTIONS.format(data_version=self.data_version(), backend=backend))
         for jar in mods:
             shutil.copy(jar, game / "mods")
+        for path, file in (files or {}).items():
+            (game / path).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(file, game / path)
         if unlisted:
             (game / "config").mkdir()
             (game / "config" / "fabric_loader_dependencies.json").write_text(
@@ -432,11 +628,11 @@ class Harness:
                        SDL_VIDEODRIVER="x11", SDL_VIDEO_DRIVER="x11", XDG_SESSION_TYPE="x11", ALSOFT_DRIVERS="null")
             launcher = subprocess.Popen(
                 self.judgelib("launch", loader, self.mc, self.args.work / "cache", instance, self.args.graalvm,
-                              agent, *join),
+                              agent, *join, heap=heap),
                 env=env, stdin=subprocess.DEVNULL, stdout=open(out, "wb"), stderr=subprocess.STDOUT,
                 start_new_session=True)
             joined = out if port is None else self.dir / "server" / "server.log"
-            self.wait_for(joined, f"{PLAYER} joined the game", launcher, START_TIMEOUT)
+            self.wait_for(joined, f"{PLAYER} joined the game", launcher, timeout)
             time.sleep(SETTLE)
             self.play(env)
             subprocess.run(["import", "-window", "root", str(run / "screen.png")], env=env, timeout=30,
@@ -557,13 +753,13 @@ def fabric_supports(mc: str) -> bool:
 # --------------------------------------------------------------------------- #
 # Classes defined at run time
 # --------------------------------------------------------------------------- #
-def scan_jars(args, sources, mods: Mods, version) -> list:
+def scan_jars(args, sources, records, mods: Mods, version) -> list:
     """Looks for defineClass calls in every jar that sources.json has no scan of. Returns what was scanned."""
     client = version["downloads"]["client"]
     jars = {"minecraft": (sources, lambda: download(
         client["url"], args.work / "cache" / "clients" / f"{client['sha1']}.jar", "sha1", client["sha1"]))}
     for pid, mod in mods.by_id.items():
-        state = sources["mods"].get(mod["slug"])
+        state = records.get(mod["slug"])
         if state and state["version_id"] == mod["version"]["id"]:
             jars[mod["slug"]] = (state, lambda pid=pid: mods.jar(pid))
     scanned = []
@@ -582,15 +778,15 @@ def note_runtime_classes(state, **found) -> None:
     state["runtime_classes"] = {**state.get("runtime_classes", {}), **found}
 
 
-def unhandled_classes(sources) -> dict:
-    states = {"minecraft": sources, "fabric": sources.get("fabric", {}), **sources["mods"]}
+def unhandled_classes(sources, records) -> dict:
+    states = {"minecraft": sources, "fabric": sources.get("fabric", {}), **records}
     found = {name: runtime_classes.unhandled(state.get("runtime_classes", {})) for name, state in states.items()}
     return {name: classes for name, classes in found.items() if classes}
 
 
-def describe_unhandled(mc: str, sources, names) -> list:
+def describe_unhandled(mc: str, sources, records, names) -> list:
     lines = []
-    for name, classes in unhandled_classes(sources).items():
+    for name, classes in unhandled_classes(sources, records).items():
         line = f"{mc}: {name} defines classes at run time that MCNativeTools does not handle: {', '.join(classes)}"
         log(f"  WARNING {line}")
         if name in names:
@@ -610,46 +806,66 @@ def commit(args, mc: str, message: str, *paths) -> None:
 # --------------------------------------------------------------------------- #
 # One Minecraft version
 # --------------------------------------------------------------------------- #
-def cover(args, manifest, mc: str, deadline: float) -> list:
+def covered(sources, mod) -> dict:
+    tables = [sources["mods"], *(pack["mods"] for pack in sources.get("modpacks", {}).values())]
+    states = [table[mod["slug"]] for table in tables if mod["slug"] in table]
+    states = [state for state in states if state["version_id"] == mod["version"]["id"]]
+    return next((state for state in states if state["status"] == "ok"), states[0] if states else None)
+
+
+def cover(args, manifest, mc: str, deadline: float, pack: Modpack = None) -> list:
     """Brings versions/<mc> up to date. Returns a line for the report, or an empty list if nothing was new."""
     target = VERSIONS / mc / "reachability-metadata.json"
     sources_path = VERSIONS / mc / "sources.json"
     sources = metadata.load(sources_path) or {"minecraft": mc, "mods": {}}
     config = json.loads((CI / "mods.json").read_text())
-    mods = Mods(mc, args.work / "cache" / "mods", config["compatible"].get(mc, ()))
+    mods = pack or Mods(mc, args.work / "cache" / "mods", config["compatible"].get(mc, ()))
+    title = f"{mc}, modpack {pack.name} {pack.version}" if pack else mc
     # A new release often has to do without Fabric for some days. A later run adds it.
     loaders = ["VANILLA"]
     if fabric_supports(mc):
         loaders.append("FABRIC")
-        mods.select(args.mods, config["include"], config["exclude"])
+        if not pack:
+            mods.select(args.mods, config["include"], config["exclude"])
+    elif pack:
+        raise RunFailed("no Fabric Loader for this version")
     else:
         log(f"{mc}: no Fabric Loader yet")
 
+    conditions = {pid: config["conditions"].get(mod["slug"]) or condition_class(mods.jar(pid))
+                  for pid, mod in mods.by_id.items()} if pack else {}
+    alone = [pid for pid in mods.by_id if not pack or conditions[pid]]
+    previous = sources.get("modpacks", {}).get(pack.slug, {}) if pack else {}
+    launch_pack = pack and (args.force or previous.get("version_id") != pack.version_id
+                            or previous["status"] == "postponed"
+                            or args.retry_failed and previous["status"] == "failed")
+    records = previous.get("mods", {}) if pack else sources["mods"]
+
     def is_new(pid):
         mod = mods.by_id[pid]
-        done = sources["mods"].get(mod["slug"])
+        done = covered(sources, mod) if pack else sources["mods"].get(mod["slug"])
         if done is None or done["version_id"] != mod["version"]["id"]:
             return True
         return args.force or args.retry_failed and done["status"] == "failed"
 
-    todo = [pid for pid in mods.by_id if is_new(pid)]
+    todo = [pid for pid in alone if is_new(pid)]
     need_baseline = args.force or any(loader.lower() not in sources for loader in loaders)
     entry = next(v for v in manifest["versions"] if v["id"] == mc)
     version = get_json(entry["url"])
-    if not todo and not need_baseline:
+    if not todo and not need_baseline and not launch_pack:
         if args.plan:
-            log(f"{mc}: up to date")
+            log(f"{title}: up to date")
             return []
-        scanned = scan_jars(args, sources, mods, version)
-        unhandled = describe_unhandled(mc, sources, scanned)
+        scanned = scan_jars(args, sources, records, mods, version)
+        unhandled = describe_unhandled(mc, sources, records, scanned)
         if not scanned:
-            log(f"{mc}: up to date")
+            log(f"{title}: up to date")
             return []
         metadata.save(sources_path, sources)
-        report = f"{mc}: checked {len(scanned)} jars for classes defined at run time"
+        report = f"{title}: checked {len(scanned)} jars for classes defined at run time"
         commit(args, mc, "\n".join([report, *unhandled]), sources_path)
         return [report, *unhandled]
-    log(f"{mc}: {'baseline and ' if need_baseline else ''}{len(todo)} of {len(mods.by_id)} mods to record")
+    log(f"{title}: {'baseline and ' if need_baseline else ''}{'the whole modpack and ' if launch_pack else ''}{len(todo)} of {len(mods.by_id)} mods to record")
     if args.plan:
         for pid in todo:
             mod = mods.by_id[pid]
@@ -657,7 +873,7 @@ def cover(args, manifest, mc: str, deadline: float) -> list:
                   + (f" (built for {mod['built_for']})" if mod["built_for"] != mc else ""))
         return []
 
-    harness = Harness(args, mc)
+    harness = Harness(args, mc, f"{mc}-{pack.slug}" if pack else mc)
     for loader in loaders:
         harness.install(loader)
 
@@ -716,16 +932,38 @@ def cover(args, manifest, mc: str, deadline: float) -> list:
         used = [pid, *mods.closure(pid)]
         jars = [mods.jar(p) for p in used]
         unlisted = [i for p, jar in zip(used, jars) if mods.by_id[p]["built_for"] != mc for i in mod_ids(jar)]
-        condition = config["conditions"].get(slug) or condition_class(jars[0])
+        condition = conditions.get(pid) or config["conditions"].get(slug) or condition_class(jars[0])
         if condition is None:
             raise RunFailed("found no class to use as the condition, set one under conditions in ci/mods.json")
         started = time.monotonic()
-        recorded = attempt(f"mod-{slug}", "FABRIC", mods=jars, unlisted=unlisted)
+        recorded = attempt(f"mod-{slug}", "FABRIC", mods=jars, unlisted=unlisted,
+                           files=pack.dependency_overrides() if pack else None)
         log(f"  {slug}: recorded in {time.monotonic() - started:.0f}s")
         return condition, recorded, harness.generated[f"mod-{slug}"]
 
+    whole, status = None, previous.get("status")
+    if launch_pack:
+        status = "postponed"
+        if time.monotonic() <= deadline:
+            try:
+                whole = attempt("modpack", "FABRIC", mods=pack.jars, files=pack.files, heap=PACK_HEAP,
+                                timeout=PACK_START_TIMEOUT)
+                status = "ok"
+            except Exception as e:
+                log(f"  the whole modpack: failed, {e}")
+                status = "failed"
+    if pack:
+        records = {}
+        for pid, mod in mods.by_id.items():
+            state = covered(sources, mod)
+            if state:
+                records[mod["slug"]] = dict(state)
+            elif pid not in alone:
+                records[mod["slug"]] = {"version": mod["version"]["version_number"],
+                                        "version_id": mod["version"]["id"], "status": "modpack only"}
+
     # A mod's metadata must not repeat its dependencies', so those are recorded even if they are not new.
-    wanted = list(dict.fromkeys(p for pid in todo for p in [pid, *mods.closure(pid)]))
+    wanted = list(dict.fromkeys(p for pid in todo for p in [pid, *mods.closure(pid)] if p in alone))
     with ThreadPoolExecutor(args.jobs) as pool:
         futures = {pid: pool.submit(record_mod, pid) for pid in wanted}
     results = {}
@@ -740,12 +978,12 @@ def cover(args, manifest, mc: str, deadline: float) -> list:
         except Exception as e:  # one broken mod must not lose the others
             log(f"  {mod['slug']}: failed, {e}")
             failed.append(mod["slug"])
-            sources["mods"][mod["slug"]] = {**state, "status": "failed"}
+            records[mod["slug"]] = {**state, "status": "failed"}
             continue
         if results[pid] is None:
             postponed += 1
         else:
-            sources["mods"][mod["slug"]] = {**state, "status": "ok", "condition": results[pid][0]}
+            records[mod["slug"]] = {**state, "status": "ok", "condition": results[pid][0]}
 
     recorded = 0
     for pid in wanted:
@@ -755,17 +993,33 @@ def cover(args, manifest, mc: str, deadline: float) -> list:
         deps = [results[p][1] for p in mods.closure(pid) if results.get(p)]
         extra = metadata.subtract(own, unconditional, fabric, *deps)
         known = set().union(*generated.values(), *(results[p][2] for p in mods.closure(pid) if results.get(p)))
-        note_runtime_classes(sources["mods"][mods.by_id[pid]["slug"]], generated=sorted(defined - known))
+        note_runtime_classes(records[mods.by_id[pid]["slug"]], generated=sorted(defined - known))
         metadata.merge_into(doc, metadata.with_condition(extra, condition))
         log(f"  {mods.by_id[pid]['slug']}: {metadata.count(extra)} entries if {condition} is reached")
         recorded += 1
 
-    scanned = scan_jars(args, sources, mods, version)
-    unhandled = describe_unhandled(mc, sources, {"minecraft", "fabric", *scanned, *(mods.by_id[p]["slug"] for p in wanted)})
-    sources["mods"] = dict(sorted(sources["mods"].items()))
+    if whole:
+        usable = {None, FABRIC_CONDITION, *conditions.values()}
+        extra = metadata.subtract(whole, metadata.applying(doc, usable), fabric)
+        for condition, part in split_by_owner(extra, pack.owners(conditions)).items():
+            metadata.merge_into(doc, metadata.with_condition(part, condition))
+        log(f"  the whole modpack: {metadata.count(extra)} entries that no mod needs on its own")
+
+    scanned = scan_jars(args, sources, records, mods, version)
+    unhandled = describe_unhandled(mc, sources, records,
+                                   {"minecraft", "fabric", *scanned, *(mods.by_id[p]["slug"] for p in wanted)})
+    records = dict(sorted(records.items()))
+    if pack:
+        sources.setdefault("modpacks", {})[pack.slug] = {
+            "name": pack.name, "version": pack.version, "version_id": pack.version_id, "status": status,
+            "mods": records}
+    else:
+        sources["mods"] = records
     metadata.save(target, doc)
     metadata.save(sources_path, sources)
-    report = f"{mc}: {' and '.join(loader.capitalize() for loader in loaders)} and {recorded} mods recorded"
+    report = f"{title}: {' and '.join(loader.capitalize() for loader in loaders)} and {recorded} mods recorded"
+    if launch_pack:
+        report += f", the whole modpack: {status}"
     if failed:
         report += f", failed: {', '.join(sorted(failed))}"
     if postponed:
@@ -777,6 +1031,9 @@ def cover(args, manifest, mc: str, deadline: float) -> list:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("versions", nargs="*", help="Minecraft versions (default: walk releases down to --min-version)")
+    ap.add_argument("--modpack", action="append", default=[], metavar="LINK",
+                    help="cover a Fabric modpack: a Modrinth page, a link to an .mrpack or a file. Can be repeated. "
+                         "Without versions, only modpacks are covered")
     ap.add_argument("--min-version", default="26.4", help="oldest release to walk to (default: %(default)s)")
     ap.add_argument("--mods", type=int, default=25, help="most-downloaded Fabric mods per version (default: %(default)s)")
     ap.add_argument("--jobs", type=int, default=2, help="clients to run at once, about 4 GB each (default: %(default)s)")
@@ -804,7 +1061,13 @@ def main():
     deadline = time.monotonic() + args.budget_minutes * 60
     manifest = get_json(MANIFEST_URL)
     report, broken = [], []
-    for mc in select_versions(manifest, args.versions, args.min_version):
+    modpacks = args.modpack
+    if not args.modpack and not args.versions:
+        modpacks = json.loads((CI / "mods.json").read_text())["modpacks"]
+    versions = []
+    if args.versions or not args.modpack:
+        versions = select_versions(manifest, args.versions, args.min_version)
+    for mc in versions:
         if time.monotonic() > deadline:
             report.append(f"{mc}: left for the next run")
             continue
@@ -814,6 +1077,19 @@ def main():
             log(f"{mc}: failed, {e}")
             broken.append(mc)
             report.append(f"{mc}: failed, {e}")
+    for link in modpacks:
+        if time.monotonic() > deadline:
+            report.append(f"{link}: left for the next run")
+            continue
+        try:
+            pack = Modpack(link, args.work / "cache")
+            if pack.mc not in {v["id"] for v in manifest["versions"]}:
+                raise RunFailed(f"unknown Minecraft version {pack.mc}")
+            report += cover(args, manifest, pack.mc, deadline, pack)
+        except (RunFailed, RuntimeError, OSError, subprocess.SubprocessError) as e:
+            log(f"{link}: failed, {e}")
+            broken.append(link)
+            report.append(f"{link}: failed, {e}")
     for line in report:
         log(line)
     if args.report:

@@ -56,7 +56,7 @@ public class Launch {
         String[] jvmArgs = {
                 "-agentlib:native-image-agent=config-output-dir=" + Path.of(args[6]).toAbsolutePath(),
                 "-Xlog:class+load=info:file=" + Path.of(args[6]).toAbsolutePath().resolveSibling("classes.txt") + "::filesize=0",
-                "-Xmx3G",
+                "-Xmx" + System.getProperty("heap", "3G"),
                 // The game skips software Vulkan drivers without this, and CI has no other.
                 "-Drenderpearl.vulkan.allowcpudevice=true",
         };

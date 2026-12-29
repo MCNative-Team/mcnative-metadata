@@ -63,9 +63,26 @@ use as its condition, for mods where CI finds none. `compatible` maps a Minecraf
 run on it, best first. A mod without a build for the version itself is then taken from those, and CI overrides the
 Minecraft version its `fabric.mod.json` asks for. `sources.json` says so in `built_for`, and `status` whether it worked.
 
+### Modpacks
+
+Set `MODPACK` when starting a build, or list packs under `modpacks` in `ci/mods.json` to have the nightly build follow
+them. A pack is a Modrinth page (`https://modrinth.com/modpack/<slug>`, optionally with `/version/<version>`) or an https
+link to an `.mrpack`. By hand, `--modpack` also takes a file. Only Fabric packs work.
+
+CI uses the exact mods and configs of the pack, including those in its `overrides`, except for `options.txt` and `saves`:
+
+1. The whole pack is launched once, with 5 GB of heap. This finds what only happens when the mods meet.
+2. Every mod is launched on its own with the mods it depends on, unless that version is already covered.
+   Mods without a class to use as the condition only take part in the first launch (`modpack only` in `sources.json`).
+
+What only the whole pack needs gets the condition of the mod whose jar has the class or resource, or that of Fabric
+Loader if it is in none or in several. `sources.json` tracks packs under `modpacks`, apart from the newest versions in
+`mods`. A large pack can take longer than `BUDGET_MINUTES`; start the build with the same `MODPACK` again to continue.
+
 ### Running it by hand
 
     python3 ci/generate.py --graalvm <graalvm> --judgelib <judgelib.jar> 26.4.1
+    python3 ci/generate.py --graalvm <graalvm> --judgelib <judgelib.jar> --modpack <link or file>
     python3 ci/generate.py --graalvm <graalvm> --judgelib <judgelib.jar> --plan     # only list what is new
 
 The JudgeLib jar is the one the `Jenkinsfile` downloads. `ci/Launch.java` is written against its API.

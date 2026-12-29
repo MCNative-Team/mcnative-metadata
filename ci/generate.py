@@ -390,6 +390,10 @@ class Modpack(Mods):
             for mod_id in ids[1:]:
                 providers.setdefault(mod_id, ids[0])
         providers.update({ids[0]: ids[0] for ids, _ in mods.values()})
+        hosted = {}
+        for file, (ids, _) in mods.items():
+            if hashes[file] in known:
+                hosted[known[hashes[file]]["project_id"]] = hosted[known[hashes[file]]["id"]] = ids[0]
         used = set()
         for file, (ids, depends) in mods.items():
             version = known.get(hashes[file])
@@ -401,7 +405,11 @@ class Modpack(Mods):
                 with zipfile.ZipFile(file) as zf:
                     mod = json.loads(zf.read("fabric.mod.json").decode("utf-8-sig"), strict=False)
                 version = {"id": hashes[file][:24], "version_number": mod["version"]}
-            requires = {providers[d] for d in depends - set(ids) if d in providers} - {ids[0]}
+            requires = {providers[d] for d in depends - set(ids) if d in providers}
+            for dep in version.get("dependencies", []):
+                if dep["dependency_type"] == "required":
+                    requires.add(hosted.get(dep["project_id"] or dep["version_id"], ids[0]))
+            requires.discard(ids[0])
             self.by_id[ids[0]] = {"slug": slug, "version": version, "requires": sorted(requires),
                                   "built_for": self.mc, "jar": file}
 

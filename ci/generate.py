@@ -349,7 +349,7 @@ class Modpack(Mods):
             self.mc = index["dependencies"]["minecraft"]
             self.name, self.version = index["name"], index["versionId"]
             self.slug = self.slug or re.sub(r"[^a-z0-9]+", "-", self.name.lower()).strip("-") or self.version_id
-            listed = [f for f in index["files"] if f.get("env", {}).get("client") != "unsupported"]
+            listed = [f for f in index["files"] if f.get("env", {}).get("client") not in ("unsupported", "optional")]
             with ThreadPoolExecutor(8) as pool:
                 files = dict(zip([self.inside(f["path"]) for f in listed], pool.map(self.obtain, listed)))
             for folder in ("overrides/", "client-overrides/"):

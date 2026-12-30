@@ -46470,6 +46470,66 @@
           "parameterTypes": []
         }
       ]
+    },
+    {
+      "condition": {
+        "typeReached": "dev.isxander.yacl3.platform.PlatformEntrypoint"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents$AfterAdd[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.isxander.yacl3.platform.PlatformEntrypoint"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents$AfterRemove[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.isxander.yacl3.platform.PlatformEntrypoint"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents$AllowAdd[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.isxander.yacl3.platform.PlatformEntrypoint"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents$AllowEarlyRemove[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.isxander.yacl3.platform.PlatformEntrypoint"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents$BeforeAdd[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.isxander.yacl3.platform.PlatformEntrypoint"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents$BeforeRemove[]"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl"
+      },
+      "type": "net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents$After[]"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.BlockEvents$UseItemOnCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.BlockEvents$UseWithoutItemCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseBlockCallback[]"
     }
   ],
   "resources": [

@@ -1,6 +1,9 @@
 {
   "callers": {
     "com.llamalad7.mixinextras.utils.ClassGenUtils": "Mixin, applied while the image is built",
+    "de.keksuccino.net.minidev.asm.BeansAccessBuilder": "Never reached, Konkrete only reads values from JSON text",
+    "de.keksuccino.net.minidev.asm.DynamicClassLoader": "Never reached, Konkrete only reads values from JSON text",
+    "dev.yumi.commons.event.invoker.dynamic.DynamicInvokerFactory": "YumiEventInvokers",
     "malte0811.ferritecore.classloading.FastImmutableMapDefiner": "ModClassPatches",
     "me.jellysquid.mods.sodium.client.render.vertex.serializers.generated.VertexSerializerFactory": "SodiumVertexSerializers",
     "net.caffeinemc.mods.sodium.client.render.vertex.serializers.generated.VertexSerializerFactory": "SodiumVertexSerializers",
@@ -26,6 +29,7 @@
     "org\\.spongepowered\\.asm\\.synthetic\\..*": "Mixin, applied while the image is built",
     ".*\\$Anonymous\\$\\*": "Mixin, applied while the image is built",
     "net\\.minecraft\\..*\\$\\d+[A-Za-z]\\w*\\$\\*": "Mixin, applied while the image is built",
-    "com\\.google\\.common\\.collect\\.FerriteCore\\w+Access": "ModClassPatches"
+    "com\\.google\\.common\\.collect\\.FerriteCore\\w+Access": "ModClassPatches",
+    "dev\\.yumi\\.commons\\.event\\.invoker\\.dynamic\\.DynamicInvokerFactory\\$\\w+\\$\\w+Impl": "YumiEventInvokers"
   }
 }

@@ -35,6 +35,7 @@ import uuid
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePosixPath
+from typing import NamedTuple
 
 import metadata
 import runtime_classes
@@ -56,6 +57,10 @@ PACK_HEAP = "5G"
 SETTLE = 25  # from joining until the terrain is there; software rendering is slow
 PLAYER = "MetadataCI"  # as in Launch.java
 CHAT = "metadata walkthrough"
+TELEPORT_REPLY = rf"Teleported .*{PLAYER}"
+DRAGON_REPLY = r"Modified entity data|Nothing changed"
+REPLY_TIMEOUT = 15
+SAY_ATTEMPTS = 5
 END = "/execute in minecraft:the_end run tp 0 128 0"
 
 # Without its data version the game treats this as an old file and resets the graphics backend.
@@ -75,12 +80,14 @@ soundCategory_master:0.0
 """
 
 
-def say(text: str, pause: float) -> list:
-    return [(["key", "t"], 1), (["type", "--delay", "25", text], 0.5), (["key", "Return"], pause)]
+class Say(NamedTuple):
+    text: str
+    reply: str
+    pause: float
 
 
-# (xdotool arguments, seconds to wait). Opens the screens and does the actions that work on every version.
 WALKTHROUGH = [
+    Say(CHAT, CHAT, 2),
     (["key", "F3"], 2), (["key", "F3"], 1),
     (["key", "F5"], 1), (["key", "F5"], 1), (["key", "F5"], 1),
     (["key", "F2"], 2),
@@ -88,12 +95,11 @@ WALKTHROUGH = [
     (["keydown", "w"], 2), (["key", "space"], 1), (["keyup", "w"], 1),
     (["mousemove_relative", "--", "60", "200"], 1), (["click", "1"], 1), (["click", "3"], 1),
     (["key", "l"], 2), (["key", "Escape"], 1),
-    *say(CHAT, 2),
     # The dragon fight creates every phase of the dragon through reflection. Waiting for all of them to happen would
     # take a whole fight, so step through them. 9 is dying, so it comes last.
-    *say(END, 25),
-    *(step for phase in (0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 9)
-      for step in say(f"/data merge entity @e[type=ender_dragon,limit=1] {{DragonPhase:{phase}}}", 1.5)),
+    Say(END, TELEPORT_REPLY, 25),
+    *(Say(f"/data merge entity @e[type=ender_dragon,limit=1] {{DragonPhase:{phase}}}", DRAGON_REPLY, 1.5)
+      for phase in (0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 9)),
     (["key", "Escape"], 3),
 ]
 
@@ -658,7 +664,7 @@ class Harness:
             joined = out if port is None else self.dir / "server" / "server.log"
             self.wait_for(joined, f"{PLAYER} joined the game", launcher, timeout)
             time.sleep(SETTLE)
-            self.play(env)
+            self.play(env, out)
             subprocess.run(["import", "-window", "root", str(run / "screen.png")], env=env, timeout=30,
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             if launcher.poll() is not None:
@@ -667,7 +673,7 @@ class Harness:
             used = re.search(r"Using graphics backend (\w+)", text)
             if used and backend not in ("default", used[1].lower()):
                 log(f"  {name}: this machine has no {backend}, the game used {used[1]}; its metadata will be missing")
-            if CHAT not in text or f"Teleported {PLAYER}" not in text or "Modified entity data" not in text:
+            if CHAT not in text or not re.search(TELEPORT_REPLY, text) or "Modified entity data" not in text:
                 # Mods may well rebind or cover the chat, but plain Minecraft has to react to the input.
                 if not mods:
                     raise RunFailed(f"the walkthrough had no effect, see {run / 'screen.png'}")
@@ -692,9 +698,38 @@ class Harness:
         return doc
 
     @staticmethod
-    def play(env) -> None:
+    def play(env, out: Path) -> None:
         def xdotool(*command):
             return subprocess.run(["xdotool", *command], env=env, timeout=30, capture_output=True, text=True)
+
+        def replies(pattern: str) -> int:
+            text = "\n".join(line for line in out.read_text(errors="replace").splitlines() if "[CHAT]" in line)
+            return len(re.findall(pattern, text))
+
+        def replied(pattern: str, before: int, timeout: float) -> bool:
+            deadline = time.monotonic() + timeout
+            while replies(pattern) <= before:
+                if time.monotonic() > deadline:
+                    return False
+                time.sleep(0.25)
+            return True
+
+        def say(step: Say, attempts: int) -> bool:
+            before = replies(step.reply)
+            for attempt in range(1, attempts + 1):
+                xdotool("key", "t")
+                time.sleep(attempt)
+                xdotool("type", "--delay", "25", step.text)
+                time.sleep(0.5 * attempt)
+                xdotool("key", "Return")
+                if replied(step.reply, before, REPLY_TIMEOUT):
+                    time.sleep(step.pause)
+                    return True
+                xdotool("key", "Escape")
+                time.sleep(attempt)
+                if replies(step.reply) > before:
+                    return True
+            return False
 
         # There is no window manager, so nothing else gives the window keyboard focus.
         xdotool("mousemove", "640", "360")
@@ -702,9 +737,14 @@ class Harness:
         if not window or f"Geometry: {SCREEN}\n" in xdotool("getwindowgeometry", window).stdout:
             raise RunFailed("no Minecraft window")
         xdotool("windowfocus", window)
-        for command, pause in WALKTHROUGH:
-            xdotool(*command)
-            time.sleep(pause)
+        attempts = SAY_ATTEMPTS
+        for step in WALKTHROUGH:
+            if isinstance(step, Say):
+                attempts = SAY_ATTEMPTS if say(step, attempts) else 1
+            else:
+                command, pause = step
+                xdotool(*command)
+                time.sleep(pause)
 
     @staticmethod
     def stop_game(launcher) -> None:

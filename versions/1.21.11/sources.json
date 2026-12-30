@@ -355,8 +355,6 @@
     "star-3-2-1": {
       "name": "Star 3.2.1",
       "version": "3.2.1",
-      "version_id": "a28c735f3284f414639ce99c",
-      "status": "ok",
       "mods": {
         "3dskinlayers": {
           "version": "1.10.2",

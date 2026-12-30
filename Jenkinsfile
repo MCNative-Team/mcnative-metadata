@@ -33,7 +33,7 @@ pipeline {
 		)
 		string(
 			name: 'JOBS',
-			defaultValue: '2',
+			defaultValue: '4',
 			description: 'Minecraft clients to run at once, about 4 GB of memory each'
 		)
 		string(
@@ -45,6 +45,11 @@ pipeline {
 			name: 'RETRY_FAILED',
 			defaultValue: false,
 			description: 'Launch mods again that failed in an earlier build. A new mod version is always tried'
+		)
+		booleanParam(
+			name: 'FORCE',
+			defaultValue: false,
+			description: 'Record everything again, even if it is up to date. Set VERSIONS or MODPACK to limit it. The next build does not continue where a forced one stopped'
 		)
 		booleanParam(
 			name: 'PUBLISH',
@@ -132,13 +137,15 @@ pipeline {
 						rm -f work/report.md
 						retry=
 						if [ "$RETRY_FAILED" = "true" ]; then retry=--retry-failed; fi
+						force=
+						if [ "${FORCE:-}" = "true" ]; then force=--force; fi
 						set -f
 						set --
 						for pack in ${MODPACK:-}; do set -- "$@" --modpack "$pack"; done
 						# VERSIONS is a list, so it is split on purpose. It can be unset when empty.
 						python3 ci/generate.py --graalvm "$GRAALVM_HOME" --judgelib work/judgelib.jar --work work \
 							--min-version "$MIN_VERSION" --mods "$MODS" --jobs "$JOBS" --budget-minutes "$BUDGET_MINUTES" \
-							--report work/report.md --commit $retry "$@" -- ${VERSIONS:-}
+							--report work/report.md --commit $retry $force "$@" -- ${VERSIONS:-}
 					'''
 				}
 			}

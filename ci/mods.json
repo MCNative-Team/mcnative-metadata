@@ -3,5 +3,6 @@
   "exclude": [],
   "compatible": {"26.4.1": ["26.4"]},
   "modpacks": [],
-  "conditions": {}
+  "conditions": {},
+  "requires": {"green-background": ["modmenu"]}
 }

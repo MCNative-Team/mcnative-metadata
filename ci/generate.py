@@ -224,6 +224,17 @@ class Mods:
                             "built_for": built_for}
         return pid
 
+    def require(self, slug: str, needed) -> None:
+        for mod in [m for m in self.by_id.values() if m["slug"] == slug]:
+            for other in needed:
+                try:
+                    pid = self.resolve(other)
+                except (LookupError, urllib.error.HTTPError) as e:
+                    log(f"  {slug}: launched without {other}, {e}")
+                    continue
+                if pid not in mod["requires"]:
+                    mod["requires"].append(pid)
+
     def closure(self, pid):
         """Every transitive dependency of pid, without pid."""
         found, queue = [], list(self.by_id[pid]["requires"])
@@ -418,6 +429,12 @@ class Modpack(Mods):
             requires.discard(ids[0])
             self.by_id[ids[0]] = {"slug": slug, "version": version, "requires": sorted(requires),
                                   "built_for": self.mc, "jar": file}
+
+    def resolve(self, project: str, trail=()):
+        for pid, mod in self.by_id.items():
+            if mod["slug"] == project:
+                return pid
+        raise LookupError(f"{project} is not in the modpack")
 
     def jar(self, pid) -> Path:
         return self.by_id[pid]["jar"]
@@ -895,6 +912,8 @@ def cover(args, manifest, mc: str, deadline: float, pack: Modpack = None) -> lis
         raise RunFailed("no Fabric Loader for this version")
     else:
         log(f"{mc}: no Fabric Loader yet")
+    for slug, needed in config.get("requires", {}).items():
+        mods.require(slug, needed)
 
     conditions = {pid: config["conditions"].get(mod["slug"]) or condition_class(mods.jar(pid))
                   for pid, mod in mods.by_id.items()} if pack else {}

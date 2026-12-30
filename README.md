@@ -59,7 +59,8 @@ never uses, so a warning is a reason to look, not proof of a crash.
   [Minecraft EULA](https://aka.ms/MinecraftEULA).
 
 `ci/mods.json` lists Modrinth slugs to always `include` or to `exclude`. `conditions` maps a slug to the class to
-use as its condition, for mods where CI finds none. `compatible` maps a Minecraft version to others whose mods also
+use as its condition, for mods where CI finds none. `requires` maps a slug to the mods it does not start without,
+for mods that do not declare them. `compatible` maps a Minecraft version to others whose mods also
 run on it, best first. A mod without a build for the version itself is then taken from those, and CI overrides the
 Minecraft version its `fabric.mod.json` asks for. `sources.json` says so in `built_for`, and `status` whether it worked.
 

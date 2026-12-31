@@ -365,8 +365,8 @@
       }
     },
     "xaeros-minimap": {
-      "version": "fabric-26.3-26.6.3",
-      "version_id": "nlWMQvIZ",
+      "version": "fabric-26.3-26.6.8",
+      "version_id": "p9LXA4V1",
       "status": "ok",
       "condition": "xaero.minimap.XaeroMinimapFabric",
       "runtime_classes": {
@@ -377,8 +377,8 @@
       }
     },
     "xaeros-world-map": {
-      "version": "fabric-26.3-1.47.3",
-      "version_id": "WcnIWnOg",
+      "version": "fabric-26.3-1.47.10",
+      "version_id": "xmFrv3cZ",
       "status": "ok",
       "condition": "xaero.map.WorldMapFabric",
       "runtime_classes": {

@@ -15,6 +15,7 @@ which a closed-world native image cannot do. Python standard library only.
 """
 
 import argparse
+import contextlib
 import gzip
 import hashlib
 import io
@@ -534,6 +535,34 @@ class RunFailed(Exception):
     pass
 
 
+def run_xdotool(env, *command):
+    return subprocess.run(["xdotool", *command], env=env, timeout=30, capture_output=True, text=True)
+
+
+def visible_windows(env) -> list:
+    return run_xdotool(env, "search", "--onlyvisible", "--maxdepth", "1", "--name", "").stdout.split()
+
+
+def game_window(env, before) -> str:
+    """The largest window on the screen that was not there before the launch. Leaves the pointer on it."""
+    screen = [int(side) for side in SCREEN.split("x")]
+    found = {}
+    for window in visible_windows(env):
+        shell = run_xdotool(env, "getwindowgeometry", "--shell", window).stdout
+        g = {k: int(v) for k, v in re.findall(r"^(X|Y|WIDTH|HEIGHT)=(-?\d+)$", shell, re.M)}
+        if window not in before and len(g) == 4:
+            left, top = max(g["X"], 0), max(g["Y"], 0)
+            right, bottom = min(g["X"] + g["WIDTH"], screen[0]), min(g["Y"] + g["HEIGHT"], screen[1])
+            found[window] = (left, top, right, bottom)
+    usable = {w: box for w, box in found.items() if box[2] - box[0] >= 100 and box[3] - box[1] >= 100}
+    if not usable:
+        raise RunFailed(f"no Minecraft window, the screen has {found or 'no windows'}")
+    window = max(usable, key=lambda w: (usable[w][2] - usable[w][0]) * (usable[w][3] - usable[w][1]))
+    left, top, right, bottom = usable[window]
+    run_xdotool(env, "mousemove", str((left + right) // 2), str((top + bottom) // 2))
+    return window
+
+
 class Harness:
     def __init__(self, args, mc: str, name: str):
         self.args = args
@@ -673,6 +702,7 @@ class Harness:
             env["SDL_VIDEO_FORCE_EGL"] = "1"
             env.update(DISPLAY=f":{number}", LIBGL_ALWAYS_SOFTWARE="1", __GLX_VENDOR_LIBRARY_NAME="mesa",
                        SDL_VIDEODRIVER="x11", SDL_VIDEO_DRIVER="x11", XDG_SESSION_TYPE="x11", ALSOFT_DRIVERS="null")
+            before = visible_windows(env)
             launcher = subprocess.Popen(
                 self.judgelib("launch", loader, self.mc, self.args.work / "cache", instance, self.args.graalvm,
                               agent, *join, heap=heap),
@@ -681,9 +711,12 @@ class Harness:
             joined = out if port is None else self.dir / "server" / "server.log"
             self.wait_for(joined, f"{PLAYER} joined the game", launcher, timeout)
             time.sleep(SETTLE)
-            self.play(env, out)
-            subprocess.run(["import", "-window", "root", str(run / "screen.png")], env=env, timeout=30,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            try:
+                self.play(env, out, before)
+            finally:
+                with contextlib.suppress(subprocess.TimeoutExpired):
+                    subprocess.run(["import", "-window", "root", str(run / "screen.png")], env=env, timeout=30,
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             if launcher.poll() is not None:
                 raise RunFailed(f"the game exited during the walkthrough, see {out}")
             text = out.read_text(errors="replace")
@@ -715,9 +748,9 @@ class Harness:
         return doc
 
     @staticmethod
-    def play(env, out: Path) -> None:
+    def play(env, out: Path, before) -> None:
         def xdotool(*command):
-            return subprocess.run(["xdotool", *command], env=env, timeout=30, capture_output=True, text=True)
+            return run_xdotool(env, *command)
 
         def replies(pattern: str) -> int:
             text = "\n".join(line for line in out.read_text(errors="replace").splitlines() if "[CHAT]" in line)
@@ -749,11 +782,7 @@ class Harness:
             return False
 
         # There is no window manager, so nothing else gives the window keyboard focus.
-        xdotool("mousemove", "640", "360")
-        window = xdotool("getmouselocation", "--shell").stdout.partition("WINDOW=")[2].strip()
-        if not window or f"Geometry: {SCREEN}\n" in xdotool("getwindowgeometry", window).stdout:
-            raise RunFailed("no Minecraft window")
-        xdotool("windowfocus", window)
+        xdotool("windowfocus", game_window(env, before))
         attempts = SAY_ATTEMPTS
         for step in WALKTHROUGH:
             if isinstance(step, Say):

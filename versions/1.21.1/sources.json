@@ -2862,6 +2862,2506 @@
           }
         }
       }
+    },
+    "icebyte-modded-mc": {
+      "name": "Icebyte Modded MC",
+      "version": "1.0.0",
+      "version_id": "a5755115e4f45f329710ae4f",
+      "status": "failed",
+      "mods": {
+        "3dskinlayers": {
+          "version": "1.12.0",
+          "version_id": "F3qZNvUC",
+          "status": "ok",
+          "condition": "dev.tr7zw.skinlayers.SkinLayersMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "ad-astra": {
+          "version": "1.16.26",
+          "version_id": "R1Zh2VaO",
+          "status": "failed",
+          "runtime_classes": {
+            "callers": {}
+          }
+        },
+        "advancement-plaques": {
+          "version": "1.6.8",
+          "version_id": "g0SNjiMq",
+          "status": "ok",
+          "condition": "com.anthonyhilyard.advancementplaques.fabric.AdvancementPlaquesFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "ae2": {
+          "version": "19.2.18-alpha.1+fabric",
+          "version_id": "ea71be5552391e2e6f6c574f",
+          "status": "ok",
+          "condition": "appeng.core.AppEngClientStartup",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "alloy-forgery": {
+          "version": "2.4.1+1.21",
+          "version_id": "czJc7eUX",
+          "status": "ok",
+          "condition": "wraith.alloyforgery.AlloyForgery",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "animal_feeding_trough": {
+          "version": "1.1.2+1.21.1",
+          "version_id": "BgW2cRLu",
+          "status": "ok",
+          "condition": "slexom.animal_feeding_trough.platform.fabric.AnimalFeedingTroughModFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "appleskin": {
+          "version": "3.0.6+mc1.21",
+          "version_id": "b5ZiCjAr",
+          "status": "ok",
+          "condition": "squeek.appleskin.AppleSkinCommon",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "archers": {
+          "version": "3.1.3+1.21.1-fabric",
+          "version_id": "PADcptb0",
+          "status": "failed",
+          "runtime_classes": {
+            "callers": {}
+          }
+        },
+        "architectury-api": {
+          "version": "13.0.12+fabric",
+          "version_id": "WklfM1A0",
+          "status": "ok",
+          "condition": "dev.architectury.utils.fabric.GameInstanceImpl",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "armor-model-api": {
+          "version": "1.1.0+1.21.1-fabric",
+          "version_id": "eqjiejBH",
+          "status": "ok",
+          "condition": "net.rpg_foundation.armor_api.fabric.ArmorModelApiFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "armory-rpg-series": {
+          "version": "1.5.2+1.21.1-fabric",
+          "version_id": "Dn09X5Dm",
+          "status": "ok",
+          "condition": "net.armory.fabric.FabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "arsenal-rpg-series": {
+          "version": "1.5.0+1.21.1-fabric",
+          "version_id": "uUEYqOXk",
+          "status": "ok",
+          "condition": "net.arsenal.fabric.FabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "artifacts": {
+          "version": "13.2.4",
+          "version_id": "cTss6Iq4",
+          "status": "ok",
+          "condition": "artifacts.fabric.ArtifactsFabric",
+          "runtime_classes": {
+            "generated": [
+              "org.ladysnake.cca.internal.base.asm._generated_$ComponentTypeImpl",
+              "org.ladysnake.cca.internal.base.asm._generated_$GeneratedComponentContainer",
+              "org.ladysnake.cca.internal.base.asm._generated_$GeneratedComponentContainerImpl",
+              "org.ladysnake.cca.internal.base.asm._generated_$GeneratedContainerFactory"
+            ],
+            "callers": {
+              "org.ladysnake.cca.internal.base.asm.CcaAsmHelper": [
+                "defineClass",
+                "defineHiddenClass",
+                "defineHiddenClassWithClassData"
+              ]
+            }
+          }
+        },
+        "artsandcrafts": {
+          "version": "1.21.1-V1.6.1",
+          "version_id": "cvTUXGqW",
+          "status": "ok",
+          "condition": "com.kekecreations.arts_and_crafts.fabric.ArtsAndCraftsFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "athena-ctm": {
+          "version": "4.0.6",
+          "version_id": "JfyYsWKP",
+          "status": "ok",
+          "condition": "earth.terrarium.athena.impl.client.DefaultModels",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "auth-me": {
+          "version": "v9.0.1+1.21.1",
+          "version_id": "D0QqKqZn",
+          "status": "ok",
+          "condition": "me.axieum.mcmod.authme.impl.fabric.AuthMeFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "automobility": {
+          "version": "0.5.0.h",
+          "version_id": "vvzu2A6h",
+          "status": "ok",
+          "condition": "io.github.foundationgames.automobility.fabric.AutomobilityFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "beautify-refabricated": {
+          "version": "3.7.6-fabric+1.21.1",
+          "version_id": "1i6PMtg7",
+          "status": "ok",
+          "condition": "io.github.suel_ki.beautify.platform.fabric.FabricEntrypoint",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "better-third-person": {
+          "version": "1.9.0",
+          "version_id": "QZTn8cTa",
+          "status": "ok",
+          "condition": "io.socol.betterthirdperson.BetterThirdPerson",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "betterf3": {
+          "version": "11.0.3",
+          "version_id": "phATjGhF",
+          "status": "ok",
+          "condition": "me.cominixo.betterf3.BetterF3Fabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "bhc": {
+          "version": "1.0.3",
+          "version_id": "0e7b4cb0828fa3c2ec06d67c",
+          "status": "failed",
+          "runtime_classes": {
+            "callers": {}
+          }
+        },
+        "biolith": {
+          "version": "3.0.14",
+          "version_id": "aBinwigO",
+          "status": "ok",
+          "condition": "com.terraformersmc.biolith.impl.BiolithInit",
+          "runtime_classes": {
+            "generated": [
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl"
+            ],
+            "callers": {}
+          }
+        },
+        "bl4cks-sit": {
+          "version": "r28",
+          "version_id": "uQnamhq3",
+          "status": "ok",
+          "condition": "bl4ckscor3.mod.sit.Sit",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "blur-plus": {
+          "version": "6.3.1+1.21.1-fabric",
+          "version_id": "43qbjsIi",
+          "status": "ok",
+          "condition": "eu.midnightdust.blur.Blur$BlurFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "bookshelf-lib": {
+          "version": "21.1.81",
+          "version_id": "kpkjWpa5",
+          "status": "ok",
+          "condition": "net.darkhax.bookshelf.fabric.impl.FabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "bridging-mod": {
+          "version": "2.6.2+1.21.1.fabric",
+          "version_id": "gzES5dh5",
+          "status": "ok",
+          "condition": "me.cg360.mod.bridging.entrypoint.fabric.BridgingModFabric",
+          "runtime_classes": {
+            "generated": [
+              "net.minecraft.class_761$Anonymous$*"
+            ],
+            "callers": {}
+          }
+        },
+        "bundle-api": {
+          "version": "1.1.0-fabric",
+          "version_id": "b87XqtPa",
+          "status": "ok",
+          "condition": "com.github.theredbrain.fabric.FabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "cameraoverhaul": {
+          "version": "2.1.2-fabric+mc.1.21-1.21.2",
+          "version_id": "B9tByLOZ",
+          "status": "ok",
+          "condition": "mirsario.cameraoverhaul.entrypoints.FabricClientModInitializer",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "chat-heads": {
+          "version": "0.15.9",
+          "version_id": "efOFlch5",
+          "status": "ok",
+          "condition": "dzwdz.chat_heads.fabric.ChatHeadsFabric",
+          "runtime_classes": {
+            "generated": [
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalFloatRefImpl",
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl",
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl"
+            ],
+            "callers": {}
+          }
+        },
+        "cherished-worlds": {
+          "version": "10.1.1+1.21.1",
+          "version_id": "nPgbZ9q1",
+          "status": "ok",
+          "condition": "com.illusivesoulworks.cherishedworlds.CherishedWorldsFabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "chipped": {
+          "version": "4.0.2",
+          "version_id": "6h2mVZcb",
+          "status": "ok",
+          "condition": "earth.terrarium.chipped.fabric.ChippedFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "cicada": {
+          "version": "0.14.3+1.21-1.21.1",
+          "version_id": "ulZDYpW0",
+          "status": "ok",
+          "condition": "nl.enjarai.cicada.Cicada",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "classic-pipes": {
+          "version": "1.1.7",
+          "version_id": "mt4oCrx2",
+          "status": "ok",
+          "condition": "jagm.classicpipes.FabricEntrypoint",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "cloth-config": {
+          "version": "15.0.166+fabric",
+          "version_id": "cJ3qekXn",
+          "status": "ok",
+          "condition": "me.shedaniel.autoconfig.example.ExampleInits",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "clumps": {
+          "version": "19.0.0.1",
+          "version_id": "3ene3W1l",
+          "status": "modpack only",
+          "runtime_classes": {
+            "callers": {}
+          }
+        },
+        "collective": {
+          "version": "1.21.1-9.13-fabric+forge+neo",
+          "version_id": "dJCXJcx2",
+          "status": "ok",
+          "condition": "com.natamus.collective.CollectiveFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "comforts": {
+          "version": "9.0.5+1.21.1",
+          "version_id": "LUPOTXbk",
+          "status": "ok",
+          "condition": "com.illusivesoulworks.comforts.ComfortsFabricMod",
+          "runtime_classes": {
+            "generated": [
+              "org.ladysnake.cca.internal.base.asm._generated_$ComponentTypeImpl",
+              "org.ladysnake.cca.internal.base.asm._generated_$GeneratedComponentContainer",
+              "org.ladysnake.cca.internal.base.asm._generated_$GeneratedComponentContainerImpl",
+              "org.ladysnake.cca.internal.base.asm._generated_$GeneratedContainerFactory"
+            ],
+            "callers": {
+              "org.ladysnake.cca.internal.base.asm.CcaAsmHelper": [
+                "defineClass",
+                "defineHiddenClass",
+                "defineHiddenClassWithClassData"
+              ]
+            }
+          }
+        },
+        "common-storage-lib": {
+          "version": "0.0.10",
+          "version_id": "ovOlr0a1",
+          "status": "ok",
+          "condition": "earth.terrarium.common_storage_lib.FabricCommonStorageLib",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "configurable": {
+          "version": "3.5.4",
+          "version_id": "yjmG5Ep6",
+          "status": "ok",
+          "condition": "com.bawnorton.configurable.platform.ConfigurableEntrypoint",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "construction-wand-fabric": {
+          "version": "1.0.6",
+          "version_id": "gS1dPAYC",
+          "status": "ok",
+          "condition": "pw.smto.constructionwand.ConstructionWand",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "continuity": {
+          "version": "3.0.0+1.21",
+          "version_id": "kSPJ4hQv",
+          "status": "ok",
+          "condition": "me.pepperbell.continuity.client.ContinuityClient",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "controlify": {
+          "version": "3.0.1+lts",
+          "version_id": "y9bu5RxH",
+          "status": "ok",
+          "condition": "dev.isxander.controlify.ControlifyBootstrap",
+          "runtime_classes": {
+            "generated": [
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalBooleanRefImpl",
+              "net.minecraft.class_481$Anonymous$*"
+            ],
+            "callers": {}
+          }
+        },
+        "controlling": {
+          "version": "19.0.7",
+          "version_id": "MlF11VHz",
+          "status": "modpack only",
+          "runtime_classes": {
+            "callers": {}
+          }
+        },
+        "coolrain": {
+          "version": "1.4.0-1.21.1",
+          "version_id": "i2dHlstR",
+          "status": "ok",
+          "condition": "jaiz.coolrain.CoolRainClient",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "coroutil": {
+          "version": "1.21.1-1.3.8",
+          "version_id": "U0NUocji",
+          "status": "ok",
+          "condition": "com.corosus.coroutil.loader.fabric.ConfigModFabric",
+          "runtime_classes": {
+            "generated": [
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl",
+              "net.minecraft.class_7706$1ItemGroupPosition$*",
+              "net.minecraft.class_7716$Anonymous$*"
+            ],
+            "callers": {}
+          }
+        },
+        "craftpresence": {
+          "version": "2.7.1+1.21.1-fabric",
+          "version_id": "80yDscEu",
+          "status": "ok",
+          "condition": "com.gitlab.cdagaming.craftpresence.fabric.CraftPresenceFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "creativecore": {
+          "version": "2.13.60",
+          "version_id": "FnfWJFcY",
+          "status": "ok",
+          "condition": "team.creative.creativecore.CreativeCore",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {
+              "net.neoforged.bus.EventListenerFactory": [
+                "defineHiddenClassWithClassData"
+              ]
+            }
+          }
+        },
+        "creeper-overhaul": {
+          "version": "4.0.6",
+          "version_id": "O6yuPiE8",
+          "status": "ok",
+          "condition": "tech.thatgravyboat.creeperoverhaul.fabric.CreepersFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "cubes-without-borders": {
+          "version": "5.0.1+1.21.0.fabric",
+          "version_id": "eZk0ksnn",
+          "status": "ok",
+          "condition": "dev.kirant.cwb.compat.sodium.SodiumConfigBuilder",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "deeperdarker": {
+          "version": "2.0.0s-beta.4+1.21.1",
+          "version_id": "QnZxDRYL",
+          "status": "failed",
+          "runtime_classes": {
+            "callers": {}
+          }
+        },
+        "double-doors": {
+          "version": "1.21.1-7.7-fabric+forge+neo",
+          "version_id": "zMMiVrC3",
+          "status": "ok",
+          "condition": "com.serilum.doubledoors.ModFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "dynamic-waters-realistic-flowing-rivers": {
+          "version": "15.1.0-fabric+1.21.1",
+          "version_id": "ubx7hW4a",
+          "status": "ok",
+          "condition": "com.AdamNew.dynamicwaters.platform.fabric.FabricEntrypoint",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "dynamiccrosshair": {
+          "version": "9.11+1.21.1-fabric",
+          "version_id": "ubTNYZuL",
+          "status": "ok",
+          "condition": "mod.crend.dynamiccrosshair.DynamicCrosshairMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "easy-anvils": {
+          "version": "v21.1.0-1.21.1-Fabric",
+          "version_id": "znaWBlgU",
+          "status": "ok",
+          "condition": "fuzs.easyanvils.fabric.EasyAnvilsFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "easy-magic": {
+          "version": "v21.1.4-1.21.1-Fabric",
+          "version_id": "LLLfoeWJ",
+          "status": "ok",
+          "condition": "fuzs.easymagic.fabric.EasyMagicFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "ebe": {
+          "version": "0.10.2+1.21",
+          "version_id": "HBZAPs3u",
+          "status": "ok",
+          "condition": "foundationgames.enhancedblockentities.EnhancedBlockEntities",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "elytra-trims": {
+          "version": "3.10.1",
+          "version_id": "VVAaILiF",
+          "status": "ok",
+          "condition": "dev.kikugie.elytratrims.platform.ETCommonWrapper",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "emi": {
+          "version": "1.1.24+1.21.1+fabric",
+          "version_id": "on5GT1qh",
+          "status": "ok",
+          "condition": "dev.emi.emi.platform.fabric.EmiMainFabric",
+          "runtime_classes": {
+            "generated": [
+              "net.minecraft.class_485$Anonymous$*"
+            ],
+            "callers": {}
+          }
+        },
+        "enchantment-descriptions": {
+          "version": "21.1.11",
+          "version_id": "NBccO5gj",
+          "status": "ok",
+          "condition": "net.darkhax.enchdesc.fabric.impl.FabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "entity-model-features": {
+          "version": "3.3.17-fabric-1.21",
+          "version_id": "VE3yM5zj",
+          "status": "ok",
+          "condition": "traben.entity_model_features.EMFInit",
+          "runtime_classes": {
+            "generated": [
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalBooleanRefImpl",
+              "net.minecraft.class_891$Anonymous$*"
+            ],
+            "callers": {
+              "traben.entity_model_features.models.animation.math.asm.ASMParser$1": [
+                "defineClass"
+              ]
+            }
+          }
+        },
+        "entitytexturefeatures": {
+          "version": "7.2.11-fabric-1.21",
+          "version_id": "O5yHc5yn",
+          "status": "ok",
+          "condition": "traben.entity_texture_features.ETFInit",
+          "runtime_classes": {
+            "generated": [
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl"
+            ],
+            "callers": {}
+          }
+        },
+        "euphoria-patches": {
+          "version": "1.11.8-r5.10.1-fabric",
+          "version_id": "EvJ02zHJ",
+          "status": "ok",
+          "condition": "com.euphoriapatches.euphoria_patcher.fabric.ClientEuphoriaPatcher",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "exposure": {
+          "version": "1.9.21",
+          "version_id": "V8jUhCBa",
+          "status": "ok",
+          "condition": "io.github.mortuusars.exposure.fabric.ExposureFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "fabric-api": {
+          "version": "0.116.19+1.21.1",
+          "version_id": "xAFIszFy",
+          "status": "ok",
+          "condition": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl",
+          "runtime_classes": {
+            "generated": [
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl",
+              "net.minecraft.class_7706$1ItemGroupPosition$*",
+              "net.minecraft.class_7716$Anonymous$*"
+            ],
+            "callers": {}
+          }
+        },
+        "fabric-language-kotlin": {
+          "version": "1.14.4+kotlin.2.5.0",
+          "version_id": "5gm6MHc3",
+          "status": "ok",
+          "condition": "net.fabricmc.language.kotlin.KotlinAdapter",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "fallingleaves": {
+          "version": "1.17.1+1.21.1",
+          "version_id": "Y0zS16Bk",
+          "status": "ok",
+          "condition": "randommcsomethin.fallingleaves.FallingLeavesClient",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "farmers-delight-refabricated": {
+          "version": "1.21.1-3.3.6",
+          "version_id": "wbVXT4Ua",
+          "status": "ok",
+          "condition": "vectorwing.farmersdelight.FarmersDelight",
+          "runtime_classes": {
+            "generated": [
+              "net.minecraft.class_299$Anonymous$*"
+            ],
+            "callers": {}
+          }
+        },
+        "flywheel": {
+          "version": "1.0.7+1.21.1.build.49",
+          "version_id": "0f93e33e35920f956c0c4728",
+          "status": "ok",
+          "condition": "dev.engine_room.flywheel.impl.FlywheelFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "forge-config-api-port": {
+          "version": "v21.1.6-1.21.1-Fabric",
+          "version_id": "N5qzq0XV",
+          "status": "ok",
+          "condition": "fuzs.forgeconfigapiport.fabric.impl.ForgeConfigAPIPortFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "from-the-fog": {
+          "version": "1.9.4",
+          "version_id": "iZaSVw3p",
+          "status": "modpack only",
+          "runtime_classes": {
+            "callers": {}
+          }
+        },
+        "fusion-connected-textures": {
+          "version": "1.3.20-fabric-mc1.21",
+          "version_id": "6il8p2EL",
+          "status": "ok",
+          "condition": "com.supermartijn642.fusion.Fusion",
+          "runtime_classes": {
+            "generated": [
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl"
+            ],
+            "callers": {}
+          }
+        },
+        "fzzy-config": {
+          "version": "0.7.7+1.21",
+          "version_id": "zFccjYag",
+          "status": "ok",
+          "condition": "me.fzzyhmstrs.fzzy_config.FC",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "gazebos": {
+          "version": "2.2.0+1.21.1-fabric",
+          "version_id": "JYk7Ss0K",
+          "status": "ok",
+          "condition": "net.gazebo.fabric.FabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "geckolib": {
+          "version": "4.9.6",
+          "version_id": "RqHzSFlo",
+          "status": "ok",
+          "condition": "software.bernie.geckolib.GeckoLib",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "glitchcore": {
+          "version": "2.1.0.2",
+          "version_id": "ed9b87518705c68ff13ea681",
+          "status": "ok",
+          "condition": "glitchcore.fabric.core.GlitchCoreFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "handcrafted": {
+          "version": "4.0.3",
+          "version_id": "f0pKpUWd",
+          "status": "ok",
+          "condition": "earth.terrarium.handcrafted.fabric.HandcraftedFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "iceberg": {
+          "version": "1.3.3",
+          "version_id": "MCZ22wpI",
+          "status": "ok",
+          "condition": "com.anthonyhilyard.iceberg.fabric.client.IcebergFabricClient",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "icys-better-horses": {
+          "version": "2.5.1",
+          "version_id": "ZEOINiIg",
+          "status": "ok",
+          "condition": "icy.betterhorses.net.IcysBetterHorses",
+          "runtime_classes": {
+            "generated": [
+              "net.minecraft.class_1496$Anonymous$*",
+              "org.spongepowered.asm.synthetic.args.Args$*"
+            ],
+            "callers": {}
+          }
+        },
+        "immersive-aircraft": {
+          "version": "1.8.0+1.21.1",
+          "version_id": "6xBqF6L5",
+          "status": "ok",
+          "condition": "immersive_aircraft.fabric.CommonFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "immersive-armors": {
+          "version": "1.7.7+1.21.1",
+          "version_id": "nfeGhfpi",
+          "status": "ok",
+          "condition": "immersive_armors.fabric.CommonFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "immersive-melodies": {
+          "version": "0.8.6+1.21.1",
+          "version_id": "JO8KXeIQ",
+          "status": "ok",
+          "condition": "immersive_melodies.fabric.CommonFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "immersive-paintings": {
+          "version": "0.8.3+1.21.1",
+          "version_id": "HNaeeFrw",
+          "status": "ok",
+          "condition": "net.conczin.immersive_paintings.fabric.CommonFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "immersive-ui": {
+          "version": "0.3.3",
+          "version_id": "1Qx4v8mx",
+          "status": "ok",
+          "condition": "it.hurts.octostudios.immersiveui.fabric.ImmersiveUIFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "indium": {
+          "version": "1.0.35+mc1.21",
+          "version_id": "Z8VpxxGh",
+          "status": "ok",
+          "condition": "link.infra.indium.Indium",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "invmove": {
+          "version": "0.9.3+1.21.1-fabric",
+          "version_id": "nOwgsiRT",
+          "status": "ok",
+          "condition": "me.pieking1215.invmove.fabric.InvMoveFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "iris": {
+          "version": "1.8.14-beta.1+1.21.1-fabric",
+          "version_id": "bAo1Qhte",
+          "status": "ok",
+          "condition": "net.irisshaders.iris.mixin.IrisMixinPlugin",
+          "runtime_classes": {
+            "generated": [
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl",
+              "net.minecraft.class_315$Anonymous$*",
+              "net.minecraft.class_757$Anonymous$*",
+              "net.minecraft.class_862$Anonymous$*",
+              "org.spongepowered.asm.synthetic.args.Args$*"
+            ],
+            "callers": {}
+          }
+        },
+        "irisbonk": {
+          "version": "1.21.1-0.1.5",
+          "version_id": "AU5HpkVY",
+          "status": "ok",
+          "condition": "net.mehvahdjukaar.irisbonk.platform.DevRemapperFix",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "iron-smelters": {
+          "version": "21.1.0.6",
+          "version_id": "MDFbjVSN",
+          "status": "ok",
+          "condition": "com.blamejared.ironsmelters.IronSmelters",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "item-borders": {
+          "version": "1.2.5",
+          "version_id": "yZWXg0WM",
+          "status": "ok",
+          "condition": "com.anthonyhilyard.itemborders.fabric.ItemBordersFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "item-highlighter": {
+          "version": "1.1.11",
+          "version_id": "Pg76zkO0",
+          "status": "ok",
+          "condition": "com.anthonyhilyard.highlighter.fabric.HighlighterFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "itemphysic-lite": {
+          "version": "1.6.13",
+          "version_id": "S1Hiel0e",
+          "status": "ok",
+          "condition": "team.creative.itemphysiclite.ItemPhysicLite",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "jade": {
+          "version": "15.11.1+fabric",
+          "version_id": "UyQM9mfd",
+          "status": "ok",
+          "condition": "snownee.jade.util.CommonProxy",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "jewelry": {
+          "version": "2.5.2+1.21.1-fabric",
+          "version_id": "SlFOI1Cr",
+          "status": "ok",
+          "condition": "net.jewelry.fabric.FabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "jinxedlib": {
+          "version": "1.0.4",
+          "version_id": "2g3AsqOQ",
+          "status": "ok",
+          "condition": "com.kekecreations.jinxedlib.JinxedLibFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "journeymap": {
+          "version": "1.21.1-6.0.12+fabric",
+          "version_id": "TjG7wcEO",
+          "status": "ok",
+          "condition": "journeymap.common.JourneymapFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "joy-of-painting": {
+          "version": "1.21.1-3.0.0",
+          "version_id": "yWvMQALT",
+          "status": "ok",
+          "condition": "xerca.xercapaint.Mod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "kaleidoscope-cookery": {
+          "version": "1.0.1-fabric+mc1.21.1",
+          "version_id": "acNSsFFk",
+          "status": "ok",
+          "condition": "com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "kaleidoscope-doll": {
+          "version": "1.0.9",
+          "version_id": "4oeiQyIt",
+          "status": "ok",
+          "condition": "com.github.ysbbbbbb.kaleidoscopedoll.KaleidoscopeDoll",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "kilt": {
+          "version": "21.1.21",
+          "version_id": "TB4HW9dR",
+          "status": "ok",
+          "condition": "xyz.bluspring.kilt.Kilt",
+          "runtime_classes": {
+            "generated": [
+              "com.electronwill.nightconfig.core.io.ConfigParser",
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalBooleanRefImpl",
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalDoubleRefImpl",
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalFloatRefImpl",
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl",
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalLongRefImpl",
+              "net.lenni0451.classtransform.InjectionCallback",
+              "net.lenni0451.classtransform.utils.annotations.AnnotationWrapper",
+              "net.lenni0451.reflect.AgentLoader",
+              "net.minecraft.class_1937$Anonymous$*",
+              "net.neoforged.bus.EventListenerFactory$builtinMobSpawnBlocker",
+              "net.neoforged.bus.EventListenerFactory$configureModdedClient",
+              "net.neoforged.bus.EventListenerFactory$onChunkSent",
+              "net.neoforged.bus.EventListenerFactory$onChunkUnload",
+              "net.neoforged.bus.EventListenerFactory$onClientCommandsRegister",
+              "net.neoforged.bus.EventListenerFactory$onCommandsRegister",
+              "net.neoforged.bus.EventListenerFactory$onCommonSetup",
+              "net.neoforged.bus.EventListenerFactory$onDataMapsUpdated",
+              "net.neoforged.bus.EventListenerFactory$onDimensionUnload",
+              "net.neoforged.bus.EventListenerFactory$onDpSync",
+              "net.neoforged.bus.EventListenerFactory$onEntityJoinWorld",
+              "net.neoforged.bus.EventListenerFactory$onFileChange",
+              "net.neoforged.bus.EventListenerFactory$onLivingConvert",
+              "net.neoforged.bus.EventListenerFactory$onLoad",
+              "net.neoforged.bus.EventListenerFactory$onPlayerClone",
+              "net.neoforged.bus.EventListenerFactory$onRegisterClientCommands",
+              "net.neoforged.bus.EventListenerFactory$onRegisterClientExtensions",
+              "net.neoforged.bus.EventListenerFactory$onRegisterGeometryLoaders",
+              "net.neoforged.bus.EventListenerFactory$onRegisterNamedRenderTypes",
+              "net.neoforged.bus.EventListenerFactory$onRegisterReloadListeners",
+              "net.neoforged.bus.EventListenerFactory$onRegisterSpriteSourceTypes",
+              "net.neoforged.bus.EventListenerFactory$onRenderLevelStage",
+              "net.neoforged.bus.EventListenerFactory$onResourceReload",
+              "net.neoforged.bus.EventListenerFactory$playerLogin",
+              "net.neoforged.bus.EventListenerFactory$postServerTick",
+              "net.neoforged.bus.EventListenerFactory$preServerTick",
+              "net.neoforged.bus.EventListenerFactory$register",
+              "net.neoforged.bus.EventListenerFactory$registerShaders",
+              "net.neoforged.bus.EventListenerFactory$registerSpawnEggColors",
+              "net.neoforged.bus.EventListenerFactory$resourceReloadListeners",
+              "net.neoforged.bus.EventListenerFactory$tagsUpdated",
+              "org.spongepowered.asm.mixin.transformer.MixinConfig",
+              "org.spongepowered.asm.synthetic.args.Args$*"
+            ],
+            "callers": {
+              "cpw.mods.cl.ModuleClassLoader": [
+                "defineClass"
+              ],
+              "de.florianreuth.asmfabricloader.loader.feature.classtransform.MixinTransformerBootstrap": [
+                "defineClass"
+              ],
+              "net.lenni0451.classtransform.utils.HotswapClassLoader": [
+                "defineClass"
+              ],
+              "net.lenni0451.classtransform.utils.loader.InjectionClassLoader": [
+                "defineClass"
+              ],
+              "net.lenni0451.reflect.Agents": [
+                "defineClass"
+              ],
+              "net.lenni0451.reflect.ClassLoaders": [
+                "defineClass"
+              ],
+              "net.lenni0451.reflect.bytecode.wrapper.BuiltClass": [
+                "defineAnonymousClass"
+              ],
+              "net.lenni0451.reflect.proxy.ProxyClassDefiner": [
+                "defineClass"
+              ],
+              "net.lenni0451.reflect.wrapper.ASMWrapper": [
+                "defineAnonymousClass"
+              ],
+              "net.neoforged.bus.EventListenerFactory": [
+                "defineHiddenClassWithClassData"
+              ],
+              "org.openjdk.nashorn.internal.runtime.NashornLoader": [
+                "defineClass"
+              ],
+              "org.openjdk.nashorn.internal.runtime.ScriptLoader": [
+                "defineClass"
+              ],
+              "org.openjdk.nashorn.internal.runtime.StructureLoader": [
+                "defineClass"
+              ],
+              "org.openjdk.nashorn.internal.runtime.linker.JavaAdapterClassLoader$1": [
+                "defineClass"
+              ],
+              "org.openjdk.nashorn.internal.runtime.linker.JavaAdapterServices$1": [
+                "defineClass"
+              ]
+            }
+          }
+        },
+        "kyanite-portals": {
+          "version": "1.0.0+1.21.1",
+          "version_id": "Fq00RZnT",
+          "status": "ok",
+          "condition": "dev.kyanitemods.kyaniteportals.KyanitePortals",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "lambdynamiclights": {
+          "version": "4.8.12+1.21.1",
+          "version_id": "bOIG2u1l",
+          "status": "modpack only",
+          "runtime_classes": {
+            "callers": {
+              "dev.yumi.commons.event.invoker.dynamic.DynamicInvokerFactory": [
+                "defineHiddenClass"
+              ]
+            }
+          }
+        },
+        "lets-do-bakery-farmcharm-compat": {
+          "version": "2.1.12",
+          "version_id": "glNI0nRE",
+          "status": "ok",
+          "condition": "net.satisfy.bakery.fabric.BakeryFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "lets-do-beachparty": {
+          "version": "2.1.7",
+          "version_id": "U9SUH5a3",
+          "status": "ok",
+          "condition": "net.satisfy.beachparty.fabric.BeachpartyFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "lets-do-bloomingnature": {
+          "version": "1.1.15",
+          "version_id": "IZKgbWxy",
+          "status": "ok",
+          "condition": "net.satisfy.bloomingnature.fabric.BloomingNatureFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "lets-do-brewery-farmcharm-compat": {
+          "version": "2.1.15",
+          "version_id": "5vnMzRy1",
+          "status": "ok",
+          "condition": "net.satisfy.brewery.fabric.BreweryFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "lets-do-camping": {
+          "version": "2.1.7",
+          "version_id": "WSQ0veGX",
+          "status": "ok",
+          "condition": "net.satisfy.camping.CampingFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "lets-do-candlelight-farmcharm-compat": {
+          "version": "2.1.17",
+          "version_id": "1Jci8MUt",
+          "status": "ok",
+          "condition": "net.satisfy.candlelight.fabric.CandlelightFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "lets-do-farm-charm": {
+          "version": "1.1.32",
+          "version_id": "lN3C0b4A",
+          "status": "ok",
+          "condition": "net.satisfy.farm_and_charm.fabric.FarmAndCharmFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "lets-do-foundation": {
+          "version": "1.1.5-fabric",
+          "version_id": "nyvKhloT",
+          "status": "ok",
+          "condition": "net.satisfy.foundation.fabric.FoundationFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "lets-do-furniture": {
+          "version": "1.1.11",
+          "version_id": "vDVlzKtd",
+          "status": "ok",
+          "condition": "net.satisfy.furniture.fabric.FurnitureFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "lets-do-herbalbrews": {
+          "version": "1.1.4",
+          "version_id": "43g8sVYA",
+          "status": "failed",
+          "runtime_classes": {
+            "callers": {}
+          }
+        },
+        "lets-do-meadow": {
+          "version": "1.4.13",
+          "version_id": "gMXSGm0f",
+          "status": "ok",
+          "condition": "net.satisfy.meadow.fabric.MeadowFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "lets-do-vinery": {
+          "version": "1.5.7",
+          "version_id": "wd8YaUB4",
+          "status": "ok",
+          "condition": "net.satisfy.vinery.fabric.VineryFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "lets-do-wildernature": {
+          "version": "1.1.9",
+          "version_id": "ljrLExc4",
+          "status": "ok",
+          "condition": "net.satisfy.wildernature.fabric.WilderNatureFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "living-wind": {
+          "version": "v1.5.1-Fabric-1.21.1",
+          "version_id": "c3OBx0xD",
+          "status": "ok",
+          "condition": "com.macatmovie.livingwind.LivingWind",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "lootr": {
+          "version": "1.21.1-1.11.38.128",
+          "version_id": "YEKG3CzF",
+          "status": "ok",
+          "condition": "noobanidus.mods.lootr.fabric.Lootr",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "macaws-bridges": {
+          "version": "3.1.2",
+          "version_id": "pl1CA7dW",
+          "status": "ok",
+          "condition": "net.kikoz.mcwbridges.MacawsBridges",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "macaws-doors": {
+          "version": "1.1.5",
+          "version_id": "Zsfvgzu6",
+          "status": "ok",
+          "condition": "net.kikoz.mcwdoors.MacawsDoors",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "macaws-fences-and-walls": {
+          "version": "1.2.1",
+          "version_id": "ZGMGDbjg",
+          "status": "ok",
+          "condition": "net.kikoz.mcwfences.MacawsFences",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "macaws-furniture": {
+          "version": "3.4.1",
+          "version_id": "x2pXgG0s",
+          "status": "ok",
+          "condition": "net.kikoz.mcwfurnitures.MacawsFurniture",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "macaws-holidays": {
+          "version": "1.1.2",
+          "version_id": "lUJ6xjps",
+          "status": "ok",
+          "condition": "net.kikoz.mcwholidays.MacawsHolidays",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "macaws-lights-and-lamps": {
+          "version": "1.1.5",
+          "version_id": "2tPrjftM",
+          "status": "ok",
+          "condition": "net.kikoz.mcwlights.MacawsLights",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "macaws-paintings": {
+          "version": "1.1.0",
+          "version_id": "1TcCdrZ2",
+          "status": "ok",
+          "condition": "net.kikoz.mcwpaintings.MacawsPaintings",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "macaws-paths-and-pavings": {
+          "version": "1.1.2",
+          "version_id": "eINOtRRK",
+          "status": "ok",
+          "condition": "com.mcwpaths.kikoz.MacawsPaths",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "macaws-roofs": {
+          "version": "2.3.2",
+          "version_id": "BgPUaaiV",
+          "status": "ok",
+          "condition": "net.kikoz.mcwroofs.MacawsRoofs",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "macaws-stairs": {
+          "version": "1.0.2",
+          "version_id": "VXYxDkZ8",
+          "status": "ok",
+          "condition": "com.mcwstairs.kikoz.MacawsStairs",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "macaws-trapdoors": {
+          "version": "1.1.5",
+          "version_id": "Nr24HhRK",
+          "status": "ok",
+          "condition": "net.kikoz.mcwtrpdoors.MacawsTrapdoors",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "macaws-windows": {
+          "version": "2.4.2",
+          "version_id": "4mvfMpVO",
+          "status": "ok",
+          "condition": "net.kikoz.mcwwindows.MacawsWindows",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "make_bubbles_pop": {
+          "version": "0.3.0-fabric",
+          "version_id": "WyRIJsP5",
+          "status": "ok",
+          "condition": "net.tschipcraft.make_bubbles_pop.MakeBubblesPop",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "mermod": {
+          "version": "3.3.2",
+          "version_id": "l0PIcrlD",
+          "status": "ok",
+          "condition": "io.github.thatpreston.mermod.fabric.MermodFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "midnightlib": {
+          "version": "1.10.1+1.21.1-fabric",
+          "version_id": "JMnltNRl",
+          "status": "ok",
+          "condition": "eu.midnightdust.core.MidnightLib",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "mmmmmmmmmmmm": {
+          "version": "1.21-2.1.2",
+          "version_id": "xcE78LTW",
+          "status": "ok",
+          "condition": "net.mehvahdjukaar.dummmmmmy.platform.DummmmmmyFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "modelfix": {
+          "version": "1.21-1.6",
+          "version_id": "FUZo6yCk",
+          "status": "ok",
+          "condition": "net.mehvahdjukaar.modelfix.fabric.ModelFixFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "modernfix": {
+          "version": "5.25.1+mc1.21.1",
+          "version_id": "NnNX8LBn",
+          "status": "ok",
+          "condition": "org.embeddedt.modernfix.ModernFixPreLaunchFabric",
+          "runtime_classes": {
+            "generated": [
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl",
+              "net.minecraft.class_333$Anonymous$*"
+            ],
+            "callers": {}
+          }
+        },
+        "modmenu": {
+          "version": "11.0.5",
+          "version_id": "6lgOkclV",
+          "status": "ok",
+          "condition": "com.terraformersmc.modmenu.ModMenu",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "moonlight": {
+          "version": "1.21.1-3.9.12",
+          "version_id": "yVwAKVhn",
+          "status": "ok",
+          "condition": "net.mehvahdjukaar.moonlight.platform.MoonlightFabric",
+          "runtime_classes": {
+            "generated": [
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl"
+            ],
+            "callers": {}
+          }
+        },
+        "more-delight": {
+          "version": "26.04.30-1.21-fabric",
+          "version_id": "sIZPOFH7",
+          "status": "ok",
+          "condition": "com.axperty.moredelight.MoreDelight",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "mouse-tweaks": {
+          "version": "1.21-2.26-fabric",
+          "version_id": "ylmBQ38A",
+          "status": "ok",
+          "condition": "yalter.mousetweaks.fabric.MouseTweaksFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "mutant-monsters": {
+          "version": "v21.1.1-1.21.1-Fabric",
+          "version_id": "2Sdb5JWj",
+          "status": "ok",
+          "condition": "fuzs.mutantmonsters.fabric.MutantMonstersFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "neruina": {
+          "version": "3.3.5",
+          "version_id": "6UWn8dxD",
+          "status": "ok",
+          "condition": "com.bawnorton.neruina.platform.NeruinaWrapper",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "nuit": {
+          "version": "mc1.21.1-1.0.0+fabric",
+          "version_id": "oGyA6yXI",
+          "status": "ok",
+          "condition": "me.flashyreese.mods.nuit.fabric.NuitClientFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "outline-effects": {
+          "version": "2.4",
+          "version_id": "4Y78PkXC",
+          "status": "ok",
+          "condition": "net.hmioutline.HmiOutlineClient",
+          "runtime_classes": {
+            "generated": [
+              "dev.yumi.commons.event.invoker.dynamic.DynamicInvokerFactory$SequenceInvokerFactory$EventCreationImpl",
+              "dev.yumi.commons.event.invoker.dynamic.DynamicInvokerFactory$SequenceInvokerFactory$OnRegisterImpl"
+            ],
+            "callers": {}
+          }
+        },
+        "owo-lib": {
+          "version": "0.13.0-alpha.15.1+1.21",
+          "version_id": "7B3jQilk",
+          "status": "ok",
+          "condition": "io.wispforest.owo.Owo",
+          "runtime_classes": {
+            "generated": [
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalBooleanRefImpl",
+              "net.minecraft.class_8824$Anonymous$*",
+              "org.spongepowered.asm.synthetic.args.Args$*"
+            ],
+            "callers": {}
+          }
+        },
+        "paladins-and-priests": {
+          "version": "3.1.3+1.21.1-fabric",
+          "version_id": "oxt4RIOL",
+          "status": "ok",
+          "condition": "net.paladins.fabric.FabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "papyrus-config-lib": {
+          "version": "1.1.0.1-fabric-mc1.21",
+          "version_id": "u4csAXU0",
+          "status": "ok",
+          "condition": "com.supermartijn642.papyrus.PapyrusMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "particle-core": {
+          "version": "0.3.3+1.21",
+          "version_id": "mau4pnKr",
+          "status": "ok",
+          "condition": "me.fzzyhmstrs.particle_core.PcConfig",
+          "runtime_classes": {
+            "generated": [
+              "net.minecraft.class_702$Anonymous$*"
+            ],
+            "callers": {}
+          }
+        },
+        "particle-rain": {
+          "version": "v4.0.5+1.21.1-fabric",
+          "version_id": "vMBORBq4",
+          "status": "ok",
+          "condition": "pigcart.particlerain.loaders.fabric.FabricEntrypoint",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "pick-up-notifier": {
+          "version": "v21.1.1-1.21.1-Fabric",
+          "version_id": "4syRr8dj",
+          "status": "ok",
+          "condition": "fuzs.pickupnotifier.fabric.PickUpNotifierFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "placeholder-api": {
+          "version": "2.4.2+1.21",
+          "version_id": "U5bhVym2",
+          "status": "failed",
+          "runtime_classes": {
+            "callers": {}
+          }
+        },
+        "playeranimator": {
+          "version": "2.0.4+1.21.1-fabric",
+          "version_id": "CkedfDp3",
+          "status": "ok",
+          "condition": "dev.kosmx.playerAnim.fabric.client.FabricClientInitializer",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "polymer": {
+          "version": "0.9.19+1.21.1",
+          "version_id": "xqZ9fctS",
+          "status": "ok",
+          "condition": "eu.pb4.polymer.autohost.impl.AutoHost",
+          "runtime_classes": {
+            "generated": [
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl"
+            ],
+            "callers": {}
+          }
+        },
+        "polymorph": {
+          "version": "1.2.0+1.21.1",
+          "version_id": "ZPMmgVne",
+          "status": "ok",
+          "condition": "com.illusivesoulworks.polymorph.PolymorphFabricMod",
+          "runtime_classes": {
+            "generated": [
+              "org.ladysnake.cca.internal.base.asm._generated_$ComponentTypeImpl",
+              "org.ladysnake.cca.internal.base.asm._generated_$GeneratedComponentContainer",
+              "org.ladysnake.cca.internal.base.asm._generated_$GeneratedComponentContainerImpl",
+              "org.ladysnake.cca.internal.base.asm._generated_$GeneratedContainerFactory"
+            ],
+            "callers": {
+              "org.ladysnake.cca.internal.base.asm.CcaAsmHelper": [
+                "defineClass",
+                "defineHiddenClass",
+                "defineHiddenClassWithClassData"
+              ]
+            }
+          }
+        },
+        "prickle": {
+          "version": "21.1.11",
+          "version_id": "Ef7P6Rb7",
+          "status": "ok",
+          "condition": "net.darkhax.pricklemc.fabric.impl.FabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "prism-lib": {
+          "version": "1.0.11",
+          "version_id": "obM5d9Uv",
+          "status": "modpack only",
+          "runtime_classes": {
+            "callers": {}
+          }
+        },
+        "promenade": {
+          "version": "6.0.1+fabric",
+          "version_id": "y3EFEpye",
+          "status": "ok",
+          "condition": "fr.hugman.promenade.fabric.PromenadeFabric",
+          "runtime_classes": {
+            "generated": [
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl"
+            ],
+            "callers": {}
+          }
+        },
+        "punchy-fpa": {
+          "version": "3.2c",
+          "version_id": "2MW6fQNz",
+          "status": "ok",
+          "condition": "punchy.fabric.PunchyFabricClient",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "punchymoves": {
+          "version": "1.1",
+          "version_id": "bG4ByUN1",
+          "status": "ok",
+          "condition": "punchymoves.fabric.PunchyMovesFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "puzzles-lib": {
+          "version": "21.1.66",
+          "version_id": "IV6k1yRp",
+          "status": "ok",
+          "condition": "fuzs.puzzleslib.fabric.impl.PuzzlesLibFabric",
+          "runtime_classes": {
+            "generated": [
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalBooleanRefImpl"
+            ],
+            "callers": {}
+          }
+        },
+        "ranged-weapon-api": {
+          "version": "3.0.0+1.21.1-fabric",
+          "version_id": "D23XVjUe",
+          "status": "ok",
+          "condition": "net.fabric_extras.ranged_weapon.fabric.FabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "rechiseled": {
+          "version": "1.3.0.1-fabric-mc1.21",
+          "version_id": "GZx9he1D",
+          "status": "ok",
+          "condition": "com.supermartijn642.rechiseled.Rechiseled",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "relics-rpg": {
+          "version": "1.4.0+1.21.1-fabric",
+          "version_id": "N9LYLPCa",
+          "status": "ok",
+          "condition": "net.relics_rpgs.fabric.FabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "resourceful-config": {
+          "version": "3.0.11",
+          "version_id": "dQh99ERC",
+          "status": "failed",
+          "runtime_classes": {
+            "callers": {}
+          }
+        },
+        "resourceful-lib": {
+          "version": "3.0.12",
+          "version_id": "Hf91FuVF",
+          "status": "ok",
+          "condition": "com.teamresourceful.resourcefullib.ResourcefulLib",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "resourcify": {
+          "version": "1.8.10",
+          "version_id": "phJemNbB",
+          "status": "ok",
+          "condition": "dev.dediamondpro.resourcify.Resourcify",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "rogues-and-warriors": {
+          "version": "3.1.3+1.21.1-fabric",
+          "version_id": "u72fV2Ep",
+          "status": "ok",
+          "condition": "net.rogues.fabric.FabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "runes": {
+          "version": "1.3.2+1.21.1-fabric",
+          "version_id": "MUfjgRc2",
+          "status": "ok",
+          "condition": "net.runes.fabric.FabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "sandwichable-unofficial-port": {
+          "version": "1.3.2+1.21.1",
+          "version_id": "qRlgKrQt",
+          "status": "ok",
+          "condition": "com.moigferdsrte.sandwichable.Sandwichable",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "searchables": {
+          "version": "1.0.2",
+          "version_id": "tRdr8Bg3",
+          "status": "modpack only",
+          "runtime_classes": {
+            "callers": {}
+          }
+        },
+        "sereneseasons": {
+          "version": "10.1.0.3",
+          "version_id": "4bdf4cc409aa7c3cc89136a9",
+          "status": "ok",
+          "condition": "sereneseasons.fabric.core.SereneSeasonsFabric",
+          "runtime_classes": {
+            "generated": [
+              "glitchcore.network.PacketHandler$Anonymous$*"
+            ],
+            "callers": {}
+          }
+        },
+        "shatterbyte-lib": {
+          "version": "0.6.3.3+1.21",
+          "version_id": "gzGvSo8t",
+          "status": "ok",
+          "condition": "it.hurts.octostudios.octolib.fabric.OctoLibFabric",
+          "runtime_classes": {
+            "generated": [
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalDoubleRefImpl",
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl"
+            ],
+            "callers": {}
+          }
+        },
+        "shield-api": {
+          "version": "2.2.0-fabric",
+          "version_id": "rdcTHSZH",
+          "status": "ok",
+          "condition": "net.fabric_extras.fabric.FabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "show-me-your-skin": {
+          "version": "1.11.3+1.21",
+          "version_id": "qnCeuBkc",
+          "status": "ok",
+          "condition": "nl.enjarai.showmeyourskin.ShowMeYourSkin",
+          "runtime_classes": {
+            "generated": [
+              "org.ladysnake.cca.internal.base.asm._generated_$ComponentTypeImpl",
+              "org.ladysnake.cca.internal.base.asm._generated_$GeneratedComponentContainer",
+              "org.ladysnake.cca.internal.base.asm._generated_$GeneratedComponentContainerImpl",
+              "org.ladysnake.cca.internal.base.asm._generated_$GeneratedContainerFactory"
+            ],
+            "callers": {
+              "org.ladysnake.cca.internal.base.asm.CcaAsmHelper": [
+                "defineClass",
+                "defineHiddenClass",
+                "defineHiddenClassWithClassData"
+              ]
+            }
+          }
+        },
+        "shulkerboxtooltip": {
+          "version": "5.1.9+1.21.1-fabric",
+          "version_id": "NSrItCES",
+          "status": "ok",
+          "condition": "com.misterpemodder.shulkerboxtooltip.fabric.ShulkerBoxTooltipImpl",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "simple-voice-chat": {
+          "version": "fabric-1.21.1-2.6.28",
+          "version_id": "qhaeuCW2",
+          "status": "ok",
+          "condition": "de.maxhenkel.voicechat.FabricVoicechatMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "sodium": {
+          "version": "mc1.21.1-0.8.15-fabric",
+          "version_id": "P6SEPTir",
+          "status": "ok",
+          "condition": "net.caffeinemc.mods.sodium.fabric.SodiumPreLaunch",
+          "runtime_classes": {
+            "generated": [
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalBooleanRefImpl",
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl"
+            ],
+            "callers": {
+              "net.caffeinemc.mods.sodium.client.render.vertex.serializers.generated.VertexSerializerFactory": [
+                "defineClass"
+              ]
+            }
+          }
+        },
+        "sophisticated-backpacks-unoffical-fabric-port": {
+          "version": "1.21.1-3.23.4.3.106",
+          "version_id": "nHhuPdda",
+          "status": "ok",
+          "condition": "net.p3pp3rf1y.sophisticatedbackpacks.SophisticatedBackpacks",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "sophisticated-core-unofficial-fabric-port": {
+          "version": "1.21.1-1.2.9.21.168",
+          "version_id": "ZLVrtF0Q",
+          "status": "ok",
+          "condition": "net.p3pp3rf1y.sophisticatedcore.SophisticatedCore",
+          "runtime_classes": {
+            "generated": [
+              "org.spongepowered.asm.synthetic.args.Args$*"
+            ],
+            "callers": {}
+          }
+        },
+        "sophisticated-storage-unofficial-fabric-port": {
+          "version": "1.21.1-1.3.7.9.139",
+          "version_id": "kjNlOByJ",
+          "status": "ok",
+          "condition": "net.p3pp3rf1y.sophisticatedstorage.SophisticatedStorage",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "sound-physics-remastered": {
+          "version": "fabric-1.21.1-1.5.5",
+          "version_id": "6O6AtcYQ",
+          "status": "ok",
+          "condition": "com.sonicether.soundphysics.FabricSoundPhysicsMod",
+          "runtime_classes": {
+            "generated": [
+              "org.spongepowered.asm.synthetic.args.Args$*"
+            ],
+            "callers": {}
+          }
+        },
+        "spell-engine": {
+          "version": "1.10.9+1.21.1-fabric",
+          "version_id": "PITgFMUu",
+          "status": "ok",
+          "condition": "net.spell_engine.fabric.FabricMod",
+          "runtime_classes": {
+            "generated": [
+              "net.minecraft.class_1309$Anonymous$*"
+            ],
+            "callers": {}
+          }
+        },
+        "spell-power": {
+          "version": "1.6.0+1.21.1-fabric",
+          "version_id": "IyVyrKj8",
+          "status": "ok",
+          "condition": "net.spell_power.fabric.FabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "stendhal": {
+          "version": "1.4.1-1.21",
+          "version_id": "I3a5043B",
+          "status": "ok",
+          "condition": "com.nebspacefarer.stendhal.stendhal",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "structure-pool-api": {
+          "version": "1.2.1+1.21.1-fabric",
+          "version_id": "Y6aBoKEl",
+          "status": "ok",
+          "condition": "net.fabric_extras.structure_pool.fabric.FabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "supermartijn642s-core-lib": {
+          "version": "1.1.30-fabric-mc1.21",
+          "version_id": "HA4plbku",
+          "status": "ok",
+          "condition": "com.supermartijn642.core.CoreLibPreLaunch",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "supplementaries": {
+          "version": "1.21.1-4.1.10",
+          "version_id": "yPafdfzC",
+          "status": "failed",
+          "runtime_classes": {
+            "callers": {}
+          }
+        },
+        "supplementaries-squared": {
+          "version": "1.21-1.2.19",
+          "version_id": "kt9KJ5Nh",
+          "status": "failed",
+          "runtime_classes": {
+            "callers": {}
+          }
+        },
+        "terrablender": {
+          "version": "4.1.0.8",
+          "version_id": "XNtIBXyQ",
+          "status": "ok",
+          "condition": "terrablender.core.TerraBlenderFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "tide": {
+          "version": "2.1.1",
+          "version_id": "ztNu3GtG",
+          "status": "failed",
+          "runtime_classes": {
+            "callers": {}
+          }
+        },
+        "tide-extra-compatibility": {
+          "version": "2.3.0",
+          "version_id": "mBsiIcyG",
+          "status": "modpack only",
+          "runtime_classes": {
+            "callers": {}
+          }
+        },
+        "tiny-multiblock-lib": {
+          "version": "4.0.1",
+          "version_id": "I0hloNa8",
+          "status": "ok",
+          "condition": "net.nikdo53.tinymultiblocklib.TinyMultiblockLibFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "tiny-takeover-x-punchy": {
+          "version": "2.0.5",
+          "version_id": "tfmKtBEO",
+          "status": "ok",
+          "condition": "punchypuppies.fabric.PunchyPuppiesFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "travelers-titles": {
+          "version": "1.21.1-Fabric-5.1.3",
+          "version_id": "S27dNesu",
+          "status": "ok",
+          "condition": "com.yungnickyoung.minecraft.travelerstitles.TravelersTitlesFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "trinkets": {
+          "version": "3.10.0",
+          "version_id": "JagCscwi",
+          "status": "ok",
+          "condition": "dev.emi.trinkets.TrinketsMain",
+          "runtime_classes": {
+            "generated": [
+              "org.ladysnake.cca.internal.base.asm._generated_$ComponentTypeImpl",
+              "org.ladysnake.cca.internal.base.asm._generated_$GeneratedComponentContainer",
+              "org.ladysnake.cca.internal.base.asm._generated_$GeneratedComponentContainerImpl",
+              "org.ladysnake.cca.internal.base.asm._generated_$GeneratedContainerFactory"
+            ],
+            "callers": {
+              "org.ladysnake.cca.internal.base.asm.CcaAsmHelper": [
+                "defineClass",
+                "defineHiddenClass",
+                "defineHiddenClassWithClassData"
+              ]
+            }
+          }
+        },
+        "unilib": {
+          "version": "1.2.1+1.21.1-fabric",
+          "version_id": "BnJ5s0wi",
+          "status": "ok",
+          "condition": "com.gitlab.cdagaming.unilib.fabric.UniLibFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {
+              "unilib.external.io.github.classgraph.ClassGraphClassLoader": [
+                "defineClass"
+              ],
+              "unilib.external.net.lenni0451.reflect.Agents": [
+                "defineClass"
+              ],
+              "unilib.external.net.lenni0451.reflect.ClassLoaders": [
+                "defineClass"
+              ],
+              "unilib.external.net.lenni0451.reflect.bytecode.wrapper.BuiltClass": [
+                "defineAnonymousClass"
+              ],
+              "unilib.external.net.lenni0451.reflect.proxy.ProxyClassDefiner": [
+                "defineClass"
+              ],
+              "unilib.external.net.lenni0451.reflect.wrapper.ASMWrapper": [
+                "defineAnonymousClass"
+              ]
+            }
+          }
+        },
+        "universal-graves": {
+          "version": "3.4.4+1.21",
+          "version_id": "Fg64B87Y",
+          "status": "ok",
+          "condition": "eu.pb4.graves.CardboardWarning",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "veil": {
+          "version": "4.6.2",
+          "version_id": "uogTK1lq",
+          "status": "ok",
+          "condition": "foundry.veil.fabric.VeilFabric",
+          "runtime_classes": {
+            "generated": [
+              "Expression_04f59627d8af49ea80bc049f3996d3a9",
+              "Expression_0bd1772b59494e69a1c0c3df5fa03ca1",
+              "Expression_1b38838c51a048c98f8456d4e5620553",
+              "Expression_213f1352db734fbaa81d6385d71bfa0c",
+              "Expression_2cd4bb5a135f45f487624bab8f2eca7d",
+              "Expression_31c21e1c1f844a44a8c5f3a5f0b8bd08",
+              "Expression_3ffee40de4714feb85632fbe5f3bdb01",
+              "Expression_413d62ce232e45549bbcaec443f1f78e",
+              "Expression_42b4ad7f76cd46cbb0be835c1734e791",
+              "Expression_47d58bfb0d5b4e40956f58e9d40fb9aa",
+              "Expression_4aa889547cc44248bcda89db4576a5c3",
+              "Expression_4e9f9405c91b4a44b2efad8e2d7f9b63",
+              "Expression_58a35a6f89ba4c47b5c310e74d73b404",
+              "Expression_599886a1092745e19287705315dfedb3",
+              "Expression_5ba29eeb368f4c4cbd5f2876faf32bd1",
+              "Expression_65bf82b0ef93438caefe7b7ea3b77bf9",
+              "Expression_802cf19f36bd49b991f8ea57adae9d6f",
+              "Expression_834f34818a904f5b8332da191bf35903",
+              "Expression_91c4bea3ee474cdfbb1f80cb8ab43df6",
+              "Expression_95b3c1b4a61c419da8166c4458ff79d8",
+              "Expression_9cb8a7461f924eb78ae411f4cb4ade19",
+              "Expression_a7425f8d475e4c82919ea188b0bbad15",
+              "Expression_a7ef9e8e85624d7199a1f53080d90d56",
+              "Expression_a90cc7264ea54c18a647391b78ddee46",
+              "Expression_abeca54dece248ccb7b5a79ccbb0c043",
+              "Expression_b0babc2f7f3e49aba8df6f52972086ec",
+              "Expression_b207833f9a954ec9aa71027d92fa4e78",
+              "Expression_b21ebb55055b4f0485e7ecc692b3608b",
+              "Expression_b5419fee9ebf4ea8a492870c258363fa",
+              "Expression_bdc9f086d4be474992c7ef3b4895deed",
+              "Expression_c9e929f7f30345a8a03657c7b89a928d",
+              "Expression_d1c6d89c4d9d4b1fab4c049363452ba1",
+              "Expression_d5430c2a423640cb9d27bcd102302d06",
+              "Expression_fbc49067c61948c68f7c8af430c6217b",
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalFloatRefImpl",
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl",
+              "org.spongepowered.asm.synthetic.args.Args$*"
+            ],
+            "callers": {
+              "gg.moonflower.molangcompiler.core.compiler.BytecodeCompiler": [
+                "defineClass"
+              ]
+            }
+          }
+        },
+        "veinminer": {
+          "version": "2.14.1",
+          "version_id": "54SOuTss",
+          "status": "ok",
+          "condition": "de.miraculixx.veinminer.Veinminer",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "veinminer-enchantment": {
+          "version": "2.14.1",
+          "version_id": "NuOf2gZd",
+          "status": "failed",
+          "runtime_classes": {
+            "callers": {}
+          }
+        },
+        "village-taverns": {
+          "version": "1.3.0+1.21.1-fabric",
+          "version_id": "kBxjfCaP",
+          "status": "ok",
+          "condition": "net.village_taverns.fabric.FabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "vista_tv": {
+          "version": "1.21.1-7.2.1",
+          "version_id": "NbSRtbEf",
+          "status": "ok",
+          "condition": "net.mehvahdjukaar.vista.platform.VistaFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "visuality": {
+          "version": "0.7.7+1.21",
+          "version_id": "dhKbgdIb",
+          "status": "ok",
+          "condition": "visuality.VisualityMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "vmp-fabric": {
+          "version": "0.2.0+beta.7.173+1.21.1",
+          "version_id": "aRVxsHdL",
+          "status": "ok",
+          "condition": "com.ishland.vmp.VMPMod",
+          "runtime_classes": {
+            "generated": [
+              "net.minecraft.class_3204$Anonymous$*"
+            ],
+            "callers": {}
+          }
+        },
+        "voice-chat-interaction": {
+          "version": "fabric-1.21.1-1.0.8",
+          "version_id": "4m0Fd6Fa",
+          "status": "ok",
+          "condition": "de.maxhenkel.vcinteraction.VoicechatInteraction",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "wakes": {
+          "version": "0.4.1+1.21.1",
+          "version_id": "WuY7eJX9",
+          "status": "ok",
+          "condition": "com.goby56.wakes.WakesClient",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "what-are-they-up-to": {
+          "version": "1.21.0-1.2.7",
+          "version_id": "iHAQTK0N",
+          "status": "ok",
+          "condition": "com.corosus.watut.loader.fabric.WatutModFabric",
+          "runtime_classes": {
+            "generated": [
+              "net.minecraft.class_757$Anonymous$*"
+            ],
+            "callers": {}
+          }
+        },
+        "wizards": {
+          "version": "3.1.3+1.21.1-fabric",
+          "version_id": "YXyLQF2i",
+          "status": "ok",
+          "condition": "net.wizards.fabric.FabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "yacl": {
+          "version": "3.8.2+1.21.1-fabric",
+          "version_id": "o3cDn8Vp",
+          "status": "ok",
+          "condition": "dev.isxander.yacl3.platform.PlatformEntrypoint",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "yungs-api": {
+          "version": "1.21.1-Fabric-5.1.9",
+          "version_id": "9rzwORd6",
+          "status": "ok",
+          "condition": "com.yungnickyoung.minecraft.yungsapi.YungsApiFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {
+              "javassist.Loader": [
+                "defineClass"
+              ],
+              "javassist.Loader$Simple": [
+                "defineClass"
+              ],
+              "javassist.tools.web.Viewer": [
+                "defineClass"
+              ],
+              "javassist.util.proxy.DefineClassHelper": [
+                "defineClass"
+              ],
+              "javassist.util.proxy.DefineClassHelper$Java11": [
+                "defineClass"
+              ],
+              "javassist.util.proxy.DefineClassHelper$Java9": [
+                "defineClass"
+              ]
+            }
+          }
+        },
+        "yungs-better-desert-temples": {
+          "version": "1.21.1-Fabric-4.1.5",
+          "version_id": "M6eeDRkC",
+          "status": "ok",
+          "condition": "com.yungnickyoung.minecraft.betterdeserttemples.BetterDesertTemplesFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "yungs-better-dungeons": {
+          "version": "1.21.1-Fabric-5.1.4",
+          "version_id": "fQ7EjDPE",
+          "status": "ok",
+          "condition": "com.yungnickyoung.minecraft.betterdungeons.BetterDungeonsFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "yungs-better-end-island": {
+          "version": "1.21.1-Fabric-3.1.2",
+          "version_id": "zpUYcjIg",
+          "status": "ok",
+          "condition": "com.yungnickyoung.minecraft.betterendisland.BetterEndIslandFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "yungs-better-jungle-temples": {
+          "version": "1.21.1-Fabric-3.1.2",
+          "version_id": "uiGCmR8O",
+          "status": "ok",
+          "condition": "com.yungnickyoung.minecraft.betterjungletemples.BetterJungleTemplesFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "yungs-better-mineshafts": {
+          "version": "1.21.1-Fabric-5.1.1",
+          "version_id": "4ybDuGhA",
+          "status": "ok",
+          "condition": "com.yungnickyoung.minecraft.bettermineshafts.BetterMineshaftsFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "yungs-better-nether-fortresses": {
+          "version": "1.21.1-Fabric-3.1.5",
+          "version_id": "gxBGYcIL",
+          "status": "ok",
+          "condition": "com.yungnickyoung.minecraft.betterfortresses.BetterFortressesFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "yungs-better-ocean-monuments": {
+          "version": "1.21.1-Fabric-4.1.2",
+          "version_id": "TGK6gpeO",
+          "status": "ok",
+          "condition": "com.yungnickyoung.minecraft.betteroceanmonuments.BetterOceanMonumentsFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "yungs-better-strongholds": {
+          "version": "1.21.1-Fabric-5.1.3",
+          "version_id": "uYZShp1p",
+          "status": "ok",
+          "condition": "com.yungnickyoung.minecraft.betterstrongholds.BetterStrongholdsFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "yungs-better-witch-huts": {
+          "version": "1.21.1-Fabric-4.1.1",
+          "version_id": "bdpPtvTn",
+          "status": "ok",
+          "condition": "com.yungnickyoung.minecraft.betterwitchhuts.BetterWitchHutsFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "yungs-bridges": {
+          "version": "1.21.1-Fabric-5.1.1",
+          "version_id": "8h9N9fvs",
+          "status": "ok",
+          "condition": "com.yungnickyoung.minecraft.yungsbridges.YungsBridgesFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "yungs-cave-biomes": {
+          "version": "1.21.1-Fabric-3.1.1",
+          "version_id": "geZa9lJS",
+          "status": "ok",
+          "condition": "com.yungnickyoung.minecraft.yungscavebiomes.YungsCaveBiomesFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "yungs-extras": {
+          "version": "1.21.1-Fabric-5.1.1",
+          "version_id": "aVsikHca",
+          "status": "ok",
+          "condition": "com.yungnickyoung.minecraft.yungsextras.YungsExtrasFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "zoomify": {
+          "version": "2.15.2+1.21.1",
+          "version_id": "6jrMC48Z",
+          "status": "ok",
+          "condition": "dev.isxander.zoomify.Zoomify",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        }
+      }
     }
   }
 }

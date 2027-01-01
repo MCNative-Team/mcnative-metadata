@@ -92,6 +92,48 @@
       "status": "ok",
       "condition": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl",
       "runtime_classes": {
+        "generated": [
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalBooleanRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalDoubleRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalFloatRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl",
+          "com.mojang.blaze3d.vertex.SectionBufferBuilder$Anonymous$*",
+          "net.fabricmc.fabric.api.advancement.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.block.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.command.v2.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.event.lifecycle.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.event.lifecycle.v1.FabricEvent$Unrolled2",
+          "net.fabricmc.fabric.api.client.item.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.message.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.networking.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.particle.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.rendering.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.rendering.v1.level.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.screen.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.command.v2.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.creativetab.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.dimension.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.entity.event.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.event.client.player.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.event.lifecycle.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.event.lifecycle.v1.FabricEvent$Unrolled2",
+          "net.fabricmc.fabric.api.event.player.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.event.registry.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.item.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.loot.v3.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.message.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.networking.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.networking.v1.FabricEvent$Unrolled2",
+          "net.fabricmc.fabric.api.networking.v1.FabricEvent$Unrolled3",
+          "net.fabricmc.fabric.api.networking.v1.FabricEvent$Unrolled4",
+          "net.fabricmc.fabric.api.object.builder.v1.entity.FabricEvent$Invoker",
+          "net.fabricmc.fabric.impl.base.event.StableArrayBackedEvent",
+          "net.minecraft.client.renderer.feature.MovingBlockFeatureRenderer$Anonymous$*",
+          "net.minecraft.network.protocol.status.ServerStatus$Anonymous$*",
+          "net.minecraft.world.item.CreativeModeTabs$1CreativeModeTabPosition$*",
+          "net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity$Anonymous$*"
+        ],
         "callers": {
           "net.fabricmc.fabric.impl.base.event.CombinedInvokerFactory": [
             "defineHiddenClass",
@@ -185,11 +227,14 @@
       }
     },
     "modmenu": {
-      "version": "22.0.0-rc.3",
-      "version_id": "YGfRZrvk",
+      "version": "22.0.0",
+      "version_id": "Rs4sM3lN",
       "status": "ok",
       "condition": "com.terraformersmc.modmenu.ModMenu",
       "runtime_classes": {
+        "generated": [
+          "net.fabricmc.fabric.api.entity.event.v1.effect.FabricEvent$Invoker"
+        ],
         "callers": {
           "net.fabricmc.fabric.impl.base.event.CombinedInvokerFactory": [
             "defineHiddenClass",
@@ -220,11 +265,12 @@
       }
     },
     "reeses-sodium-options": {
-      "version": "mc26.4-2.2.9+fabric",
-      "version_id": "Yswi3f0r",
+      "version": "mc26.4.1-2.3.0+fabric",
+      "version_id": "aPJBUHZj",
       "status": "ok",
       "condition": "me.flashyreese.mods.reeses_sodium_options.client.config.ReeseSodiumOptionsConfigEntryPoint",
       "runtime_classes": {
+        "generated": [],
         "callers": {}
       }
     },
@@ -234,6 +280,24 @@
       "status": "ok",
       "condition": "net.caffeinemc.mods.sodium.fabric.SodiumPreLaunch",
       "runtime_classes": {
+        "generated": [
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalBooleanRefImpl",
+          "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalRefImpl",
+          "net.caffeinemc.mods.sodium.client.render.vertex.serializers.generated.VertexSerializer$Impl$*$*",
+          "net.fabricmc.fabric.api.client.event.lifecycle.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.event.lifecycle.v1.FabricEvent$Loop",
+          "net.fabricmc.fabric.api.client.event.lifecycle.v1.FabricEvent$Unrolled2",
+          "net.fabricmc.fabric.api.client.networking.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.rendering.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.client.rendering.v1.level.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.event.lifecycle.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.event.lifecycle.v1.FabricEvent$Loop",
+          "net.fabricmc.fabric.api.event.lifecycle.v1.FabricEvent$Unrolled2",
+          "net.fabricmc.fabric.api.event.registry.FabricEvent$Invoker",
+          "net.fabricmc.fabric.api.networking.v1.FabricEvent$Invoker",
+          "net.fabricmc.fabric.impl.base.event.StableArrayBackedEvent",
+          "net.minecraft.client.renderer.feature.MovingBlockFeatureRenderer$Anonymous$*"
+        ],
         "callers": {
           "net.caffeinemc.mods.sodium.client.render.vertex.serializers.generated.VertexSerializerFactory": [
             "defineClass"
@@ -277,20 +341,26 @@
       }
     },
     "xaeros-minimap": {
-      "version": "fabric-26.4-26.6.4",
-      "version_id": "RtnsXSIr",
+      "version": "fabric-26.4.1-26.6.8",
+      "version_id": "FIBAGeKL",
       "status": "ok",
       "condition": "xaero.minimap.XaeroMinimapFabric",
       "runtime_classes": {
+        "generated": [
+          "net.fabricmc.fabric.api.entity.event.v1.FabricEvent$Unrolled2"
+        ],
         "callers": {}
       }
     },
     "xaeros-world-map": {
-      "version": "fabric-26.4-1.47.5",
-      "version_id": "b2k8JmOb",
+      "version": "fabric-26.4.1-1.47.10",
+      "version_id": "rIENEbvR",
       "status": "ok",
       "condition": "xaero.map.WorldMapFabric",
       "runtime_classes": {
+        "generated": [
+          "net.fabricmc.fabric.api.entity.event.v1.FabricEvent$Unrolled2"
+        ],
         "callers": {}
       }
     },

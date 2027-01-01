@@ -26188,6 +26188,30 @@
           ]
         }
       ]
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "java.security.DigestInputStream"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "java.util.function.IntToLongFunction"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "java.security.DigestInputStream"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "java.util.function.IntToLongFunction"
     }
   ],
   "resources": [

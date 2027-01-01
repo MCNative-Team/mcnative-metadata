@@ -28373,6 +28373,138 @@
           ]
         }
       ]
+    },
+    {
+      "condition": {
+        "typeReached": "com.terraformersmc.modmenu.ModMenu"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.EntityElytraEvents$Allow"
+    },
+    {
+      "condition": {
+        "typeReached": "com.terraformersmc.modmenu.ModMenu"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.EntityElytraEvents$Allow[]"
+    },
+    {
+      "condition": {
+        "typeReached": "com.terraformersmc.modmenu.ModMenu"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.EntityElytraEvents$Custom"
+    },
+    {
+      "condition": {
+        "typeReached": "com.terraformersmc.modmenu.ModMenu"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.EntityElytraEvents$Custom[]"
+    },
+    {
+      "condition": {
+        "typeReached": "com.terraformersmc.modmenu.ModMenu"
+      },
+      "type": "net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents$After"
+    },
+    {
+      "condition": {
+        "typeReached": "com.terraformersmc.modmenu.ModMenu"
+      },
+      "type": "net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents$After[]"
+    },
+    {
+      "condition": {
+        "typeReached": "com.terraformersmc.modmenu.ModMenu"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.BlockEvents$UseItemOnCallback"
+    },
+    {
+      "condition": {
+        "typeReached": "com.terraformersmc.modmenu.ModMenu"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.BlockEvents$UseItemOnCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "com.terraformersmc.modmenu.ModMenu"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.BlockEvents$UseWithoutItemCallback"
+    },
+    {
+      "condition": {
+        "typeReached": "com.terraformersmc.modmenu.ModMenu"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.BlockEvents$UseWithoutItemCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "com.terraformersmc.modmenu.ModMenu"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseBlockCallback"
+    },
+    {
+      "condition": {
+        "typeReached": "com.terraformersmc.modmenu.ModMenu"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseBlockCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.minimap.XaeroMinimapFabric"
+      },
+      "type": "java.security.DigestInputStream"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "java.security.DigestInputStream"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents$After"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents$After[]"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.BlockEvents$UseItemOnCallback"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.BlockEvents$UseItemOnCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.BlockEvents$UseWithoutItemCallback"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.BlockEvents$UseWithoutItemCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseBlockCallback"
+    },
+    {
+      "condition": {
+        "typeReached": "xaero.map.WorldMapFabric"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseBlockCallback[]"
     }
   ],
   "resources": [

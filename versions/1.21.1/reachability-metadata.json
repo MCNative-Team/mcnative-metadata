@@ -109943,6 +109943,1067 @@
           "parameterTypes": []
         }
       ]
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.vortylib.fabric.VortyLibModFabric"
+      },
+      "type": "com.llamalad7.mixinextras.injector.wrapmethod.WrapMethodInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.vortylib.fabric.VortyLibModFabric"
+      },
+      "type": "xox.labvorty.vortylib.fabric.VortyLibModFabric",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.vortylib.fabric.VortyLibModFabric"
+      },
+      "type": "xox.labvorty.vortylib.fabric.client.VortyLibModFabricClient",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.vortylib.fabric.VortyLibModFabric"
+      },
+      "type": "com.electronwill.nightconfig.hocon.HoconFormat"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.vortylib.fabric.VortyLibModFabric"
+      },
+      "type": "com.electronwill.nightconfig.json.JsonFormat"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.vortylib.fabric.VortyLibModFabric"
+      },
+      "type": "com.electronwill.nightconfig.toml.TomlFormat"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.vortylib.fabric.VortyLibModFabric"
+      },
+      "type": "com.electronwill.nightconfig.yaml.YamlFormat"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.vortylib.fabric.VortyLibModFabric"
+      },
+      "type": "net.fabricmc.fabric.api.client.networking.v1.C2SPlayChannelEvents$Register[]"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.vortylib.fabric.VortyLibModFabric"
+      },
+      "type": "net.fabricmc.fabric.api.client.networking.v1.C2SPlayChannelEvents$Unregister[]"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.vortylib.fabric.VortyLibModFabric"
+      },
+      "type": "org.spongepowered.asm.util.Bytecode$Visibility"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.vortylib.fabric.VortyLibModFabric"
+      },
+      "type": "xox.labvorty.vortylib.fabric.compat.iris.CompatibleShaderRegistrationCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.fabric.client.WeaversParadiseModFabricClient",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.fabric_mixin.compat.WeaversParadiseFabricMixinPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "java.util.function.ObjLongConsumer"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "net.fabricmc.fabric.api.client.rendering.v1.TooltipComponentCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "net.minecraft.class_3853$class_1652[]"
+    },
+    {
+      "condition": {
+        "typeReached": "com.corosus.coroutil.loader.fabric.ConfigModFabric"
+      },
+      "type": "net.fabricmc.fabric.api.item.v1.EnchantmentEvents$AllowEnchanting[]"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "com.mojang.authlib.yggdrasil.ProfileActionType",
+      "fields": [
+        {
+          "name": "FORCED_NAME_CHANGE"
+        },
+        {
+          "name": "USING_BANNED_SKIN"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "com.mojang.authlib.yggdrasil.response.MinecraftProfilePropertiesResponse",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "java.util.UUID",
+            "java.lang.String",
+            "com.mojang.authlib.properties.PropertyMap",
+            "java.util.Set"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_060a2046e9f04863a6602fe4797e6f0f",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_1e13845aadba4b008de10ae8e39e3107",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_1f7a0af4d99940df808223c49a09baad",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_2a3b0cfedadd40bfa9ac2788b09acdf6",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_35ecc7d1c1b645ab993a197ae5aa5f5a",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_3c95d9e7743b4330a8b7d3903194a6f6",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_43bd1c9d92c74e679d30e1d2b6106a8a",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_4e9270b6f3da461ebe4ddb19049ae5b4",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_50afebbdf3364faab9070a3ca320473c",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_5489b86db8764450add075a8d485760d",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_5902e40c3daf4ecbaef57d839a412085",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_661a17a892c24b8297c65745d93d1498",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_685490875ad747d3af541083ba097462",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_7494bc0f5ee0462c92024e71ecdfd1aa",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_77f96fd988d4489f9daefd5d2cd176ce",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_8c10f48f87054327b300a196aadfbcc5",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_963a64c984914f35aa43142196d15820",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_9cd8fe0ec2e74422ae1262fc641eb25e",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_a33dd96b6c02430ab23c2c8e8659be92",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_a640463b35644a68ae7f476996a68175",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_a6fc0da38e094b21a5b950b98b042394",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_b16fb65862244203b2e27bb67f646326",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_b20d95c28dbc4e6a9d96d9e813a5bb19",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_be357efdd6454eaabb85cfd13f46d470",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_c8567b48bee8425da0d066635061c825",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_ce39f9fa93094b6a80c99b6afc98bf18",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_ce3f7299161e45e192d4f15d37f9fd3f",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_d29039f881fc48318171a6f7dfd6b048",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_d711e36c485f403dac99c2d065d1a2aa",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_e2f5e5cd33e8494db354e68c2d8f25a7",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_e871158b07ba407ea264566aa9b5c038",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_edd23fd6299043b3a25a84eda349777c",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_f0fb15d2cc0c4a96b74014ad3d820446",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_f145c5ceba014438a783aaca65662f75",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_3712"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_5544"
+    },
+    {
+      "condition": {
+        "typeReached": "fuzs.mutantmonsters.fabric.MutantMonstersFabric"
+      },
+      "type": "fuzs.mutantmonsters.world.entity.mutant.MutantEnderman"
+    },
+    {
+      "condition": {
+        "typeReached": "xyz.bluspring.kilt.Kilt"
+      },
+      "type": "io.github.fabricators_of_create.porting_lib.entity.events.EntityTeleportEvent$EnderEntity$Callback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "xyz.bluspring.kilt.Kilt"
+      },
+      "type": "io.github.fabricators_of_create.porting_lib.entity.events.living.LivingKnockBackEvent$Callback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.client.gui.AccessoriesExperimentalScreen"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.block.RottenLogBlock"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.block.entity.RottenLogBlockEntity"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.vortylib.fabric.VortyLibModFabric"
+      },
+      "type": "xox.labvorty.vortylib.fabric_compat.emi.EmiCompat",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.vortylib.fabric.VortyLibModFabric"
+      },
+      "type": "xox.labvorty.vortylib.fabric.compat.iris.CompatibleShaderInstance",
+      "methods": [
+        {
+          "name": "iris$skipDraw",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.fabric.compat.emi.EmiCompat",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.block.ChromaFlowerBlock"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.block.StarbloomBlock"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.block.WildCottonPlant"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.fabric.items.ArmorLootboxItemFabric"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.fabric.items.CottonBollItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.fabric.items.MortarAndPestleItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.fabric.items.WeaversShearsItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.armor.CosmeticPartItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.armor.CustomCosmeticItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.armor.RegistryCosmeticItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.cap.CapItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.cape.CottonCapeItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.cape.DenimCapeItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.cape.SilkCapeItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.cape.WoolCapeItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.hand_warmers.CottonHandWarmersItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.hand_warmers.SilkHandWarmersItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.hand_warmers.WoolHandWarmersItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.misc.ChokerAccessoryItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.misc.ChokerItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.misc.CottonSkirtItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.misc.LeatherGlovesItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.pants.CottonPantsItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.pants.CottonShortsItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.pants.DenimPantsItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.pants.DenimShortsItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.pants.OverallsItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.pants.SilkPantsItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.pants.SilkShortsItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.pants.WoolPantsItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.pants.WoolShortsItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.pompon_hat.PomponHatItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.thigh_highs.CottonThighHighsItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.thigh_highs.SilkThighHighsItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.thigh_highs.WoolThighHighsItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.CottonColdShoulderTopItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.CottonCropTopLongSleevedItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.CottonCropTopShortSleevedItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.CottonHoodieItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.CottonLongSleeveItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.CottonShirtItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.CottonTShirtItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.PonchoItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.SilkColdShoulderTopItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.SilkCropTopLongSleevedItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.SilkCropTopShortSleevedItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.SilkShirtItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.SweaterItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.TankTopItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.WoolColdShoulderTopItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.WoolCropTopLongSleevedItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.WoolCropTopShortSleevedItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.WoolHoodieItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.WoolTShirtItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.upperwear.WoolVestItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.clothing.ushanka.UshankaItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.dye.BottledDyeItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.dye.DyeCoreItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.dye.PigmentItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.dye.StencilItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.materials.SimpleQualityItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.misc.BlahajBlockItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.misc.FlagItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.misc.PlushieItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "type": "xox.labvorty.weaversparadise.items.misc.PlushieRenameTokenItem"
     }
   ],
   "resources": [
@@ -118740,6 +119801,30 @@
         "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
       },
       "glob": "fixcreatekeybindcrash.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.vortylib.fabric.VortyLibModFabric"
+      },
+      "glob": "vortylib-fabric.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.vortylib.fabric.VortyLibModFabric"
+      },
+      "glob": "vortylib.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "glob": "weaversparadise-fabric.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric"
+      },
+      "glob": "weaversparadise.mixins.json"
     }
   ]
 }

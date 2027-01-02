@@ -2866,7 +2866,7 @@
     "icebyte-modded-mc": {
       "name": "Icebyte Modded MC",
       "version": "1.0.1",
-      "version_id": "b4837087ca8a915ad10cca94",
+      "version_id": "c453815842d43f814dd701bb",
       "status": "ok",
       "mods": {
         "3dskinlayers": {
@@ -5272,11 +5272,33 @@
             "callers": {}
           }
         },
+        "vortylib": {
+          "version": "1.3.6",
+          "version_id": "NKZaMLYG",
+          "status": "ok",
+          "condition": "xox.labvorty.vortylib.fabric.VortyLibModFabric",
+          "runtime_classes": {
+            "generated": [
+              "net.minecraft.class_2583$class_2584$Anonymous$*"
+            ],
+            "callers": {}
+          }
+        },
         "wakes": {
           "version": "0.4.1+1.21.1",
           "version_id": "WuY7eJX9",
           "status": "ok",
           "condition": "com.goby56.wakes.WakesClient",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "weavers-paradise": {
+          "version": "1.7.2",
+          "version_id": "abGIDq2P",
+          "status": "ok",
+          "condition": "xox.labvorty.weaversparadise.fabric.WeaversParadiseModFabric",
           "runtime_classes": {
             "generated": [],
             "callers": {}

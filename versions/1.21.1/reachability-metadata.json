@@ -106692,6 +106692,3257 @@
           "parameterTypes": []
         }
       ]
+    },
+    {
+      "condition": {
+        "typeReached": "io.github.thatrobin3001.cosmetic_armor.CosmeticArmor"
+      },
+      "type": "io.github.thatrobin3001.cosmetic_armor.CosmeticArmor",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "com.corosus.coroutil.loader.fabric.ConfigModFabric"
+      },
+      "type": "net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents$After[]"
+    },
+    {
+      "condition": {
+        "typeReached": "com.redlimerl.detailab.DetailArmorBar"
+      },
+      "type": "com.redlimerl.detailab.DetailArmorBar",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.compat.config.AccessoriesConfigModel$ScreenOptions",
+      "fields": [
+        {
+          "name": "allowSideBarCraftingGrid"
+        },
+        {
+          "name": "allowSlotScrolling"
+        },
+        {
+          "name": "creativeInventoryButtonOffset"
+        },
+        {
+          "name": "entityLooksAtMouseCursor"
+        },
+        {
+          "name": "hoveredOptions"
+        },
+        {
+          "name": "inventoryButtonOffset"
+        },
+        {
+          "name": "isDarkMode"
+        },
+        {
+          "name": "selectedScreenType"
+        },
+        {
+          "name": "showEquippedStackSlotType"
+        },
+        {
+          "name": "showGroupTabs"
+        },
+        {
+          "name": "showUnusedSlots"
+        },
+        {
+          "name": "unHoveredOptions"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.compat.config.AccessoriesConfigModel$HoveredOptions",
+      "fields": [
+        {
+          "name": "brightenHovered"
+        },
+        {
+          "name": "clickbait"
+        },
+        {
+          "name": "cycleBrightness"
+        },
+        {
+          "name": "line"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.compat.config.AccessoriesConfigModel",
+      "fields": [
+        {
+          "name": "clientOptions"
+        },
+        {
+          "name": "modifiers"
+        },
+        {
+          "name": "screenOptions"
+        },
+        {
+          "name": "useExperimentalCaching"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.compat.config.AccessoriesConfigModel$UnHoveredOptions",
+      "fields": [
+        {
+          "name": "darkenUnHovered"
+        },
+        {
+          "name": "darkenedBrightness"
+        },
+        {
+          "name": "darkenedOpacity"
+        },
+        {
+          "name": "renderUnHovered"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.compat.config.AccessoriesConfigModel$GeneralClientOptions",
+      "fields": [
+        {
+          "name": "disableEmptySlotScreenError"
+        },
+        {
+          "name": "disabledDefaultRenders"
+        },
+        {
+          "name": "equipControl"
+        },
+        {
+          "name": "forceNullRenderReplacement"
+        },
+        {
+          "name": "showCosmeticAccessories"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "org.spongepowered.asm.mixin.injection.points.JumpInsnPoint",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.injection.struct.InjectionPointData"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.fabric.AccessoriesFabric",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.fabric.client.AccessoriesClientFabric",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.fabric.mixin.AccessoriesFabricMixinConfig",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.mixin.AccessoriesMixinPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.api.events.AdjustAttributeModifierCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.api.events.AllowEntityModificationCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.api.events.CanEquipCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.api.events.ContainersChangeCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.api.slot.UniqueSlotHandling$RegistrationCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.client.AccessoriesClient$WindowResizeCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.client.ClientLifecycleEvents$EndDataPackReload[]"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.client.gui.ButtonEvents$AdjustRendering[]"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.client.gui.components.ComponentUtils$OnCreativeTabChange[]"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.compat.config.ScreenType"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.impl.PlayerEquipControl"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "net.fabricmc.api.EnvType"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseEntityCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseItemCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "tschipp.carryon.common.config.CarryConfig$Common$Settings",
+      "fields": [
+        {
+          "name": "allowBabies"
+        },
+        {
+          "name": "blockSlownessMultiplier"
+        },
+        {
+          "name": "dropCarriedWhenHit"
+        },
+        {
+          "name": "entitySizeMattersStacking"
+        },
+        {
+          "name": "entitySlownessMultiplier"
+        },
+        {
+          "name": "heavyEntities"
+        },
+        {
+          "name": "heavyTiles"
+        },
+        {
+          "name": "hitWhileCarrying"
+        },
+        {
+          "name": "maxDistance"
+        },
+        {
+          "name": "maxEntityHeight"
+        },
+        {
+          "name": "maxEntityStackLimit"
+        },
+        {
+          "name": "maxEntityWidth"
+        },
+        {
+          "name": "pickupAllBlocks"
+        },
+        {
+          "name": "pickupHostileMobs"
+        },
+        {
+          "name": "pickupPlayers"
+        },
+        {
+          "name": "pickupUnbreakableBlocks"
+        },
+        {
+          "name": "placementStateExceptions"
+        },
+        {
+          "name": "relativePlayerScale"
+        },
+        {
+          "name": "scaleDistance"
+        },
+        {
+          "name": "slownessInCreative"
+        },
+        {
+          "name": "stackableEntities"
+        },
+        {
+          "name": "useScripts"
+        },
+        {
+          "name": "useWhitelistBlocks"
+        },
+        {
+          "name": "useWhitelistEntities"
+        },
+        {
+          "name": "useWhitelistStacking"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "tschipp.carryon.common.config.CarryConfig$Common$Whitelist",
+      "fields": [
+        {
+          "name": "allowedBlocks"
+        },
+        {
+          "name": "allowedEntities"
+        },
+        {
+          "name": "allowedStacking"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "tschipp.carryon.common.config.CarryConfig$Common",
+      "fields": [
+        {
+          "name": "blacklist"
+        },
+        {
+          "name": "customPickupConditions"
+        },
+        {
+          "name": "settings"
+        },
+        {
+          "name": "whitelist"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "tschipp.carryon.common.config.CarryConfig$Common$CustomPickupConditions",
+      "fields": [
+        {
+          "name": "customPickupConditionsBlocks"
+        },
+        {
+          "name": "customPickupConditionsEntities"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "tschipp.carryon.common.config.CarryConfig$Client",
+      "fields": [
+        {
+          "name": "facePlayer"
+        },
+        {
+          "name": "modelOverrides"
+        },
+        {
+          "name": "renderArms"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "tschipp.carryon.common.config.CarryConfig$Common$Blacklist",
+      "fields": [
+        {
+          "name": "forbiddenEntities"
+        },
+        {
+          "name": "forbiddenStacking"
+        },
+        {
+          "name": "forbiddenTiles"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "com.llamalad7.mixinextras.injector.v2.WrapWithConditionInjectionInfo",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "org.spongepowered.asm.mixin.transformer.MixinTargetContext",
+            "org.objectweb.asm.tree.MethodNode",
+            "org.objectweb.asm.tree.AnnotationNode"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "tschipp.carryon.CarryOnFabricClientMod",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "tschipp.carryon.CarryOnFabricMod",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "tschipp.carryon.mixin.CarryOnMixinConfigPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "net.fabricmc.fabric.api.client.networking.v1.C2SPlayChannelEvents$Register[]"
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "net.fabricmc.fabric.api.client.networking.v1.C2SPlayChannelEvents$Unregister[]"
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.AttackEntityCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseEntityCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseItemCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "tschipp.carryon.platform.FabricGamestagesHelper"
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "tschipp.carryon.platform.FabricPlatformHelper"
+    },
+    {
+      "condition": {
+        "typeReached": "com.pandaismyname1.emiletsdocompat.fabric.Emi_letsdo_compatFabric"
+      },
+      "type": "com.pandaismyname1.emiletsdocompat.LetsDoEmiPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "com.pandaismyname1.emiletsdocompat.fabric.Emi_letsdo_compatFabric"
+      },
+      "type": "com.pandaismyname1.emiletsdocompat.fabric.Emi_letsdo_compatFabric",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "com.pandaismyname1.emiletsdocompat.fabric.Emi_letsdo_compatFabric"
+      },
+      "type": "com.mojang.serialization.DataResult$Error"
+    },
+    {
+      "condition": {
+        "typeReached": "com.pandaismyname1.emiletsdocompat.fabric.Emi_letsdo_compatFabric"
+      },
+      "type": "net.satisfy.bakery.Bakery"
+    },
+    {
+      "condition": {
+        "typeReached": "com.pandaismyname1.emiletsdocompat.fabric.Emi_letsdo_compatFabric"
+      },
+      "type": "net.satisfy.beachparty.Beachparty"
+    },
+    {
+      "condition": {
+        "typeReached": "com.pandaismyname1.emiletsdocompat.fabric.Emi_letsdo_compatFabric"
+      },
+      "type": "net.satisfy.brewery.Brewery"
+    },
+    {
+      "condition": {
+        "typeReached": "com.pandaismyname1.emiletsdocompat.fabric.Emi_letsdo_compatFabric"
+      },
+      "type": "net.satisfy.farm_and_charm.FarmAndCharm"
+    },
+    {
+      "condition": {
+        "typeReached": "com.pandaismyname1.emiletsdocompat.fabric.Emi_letsdo_compatFabric"
+      },
+      "type": "net.satisfy.herbalbrews.HerbalBrews"
+    },
+    {
+      "condition": {
+        "typeReached": "com.pandaismyname1.emiletsdocompat.fabric.Emi_letsdo_compatFabric"
+      },
+      "type": "net.satisfy.meadow.Meadow"
+    },
+    {
+      "condition": {
+        "typeReached": "com.pandaismyname1.emiletsdocompat.fabric.Emi_letsdo_compatFabric"
+      },
+      "type": "net.satisfy.vinery.Vinery"
+    },
+    {
+      "condition": {
+        "typeReached": "com.pandaismyname1.emiletsdocompat.fabric.Emi_letsdo_compatFabric"
+      },
+      "type": "net.satisfy.vinery.core.Vinery"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.emi.emi.platform.fabric.EmiMainFabric"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseBlockCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.BlockEvent$Break"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.InteractionEvent$LeftClickBlock"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.InteractionEvent$RightClickBlock"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "fzzyhmstrs.emi_enchanting.EmiClientPlugin"
+      },
+      "type": "fzzyhmstrs.emi_enchanting.EmiClientPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "fzzyhmstrs.emi_loot.fabric.EMILootFabric"
+      },
+      "type": "fzzyhmstrs.emi_loot.EMILoot$CompactLoot",
+      "fields": [
+        {
+          "name": "archaeology"
+        },
+        {
+          "name": "block"
+        },
+        {
+          "name": "chest"
+        },
+        {
+          "name": "gameplay"
+        },
+        {
+          "name": "mob"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "fzzyhmstrs.emi_loot.fabric.EMILootFabric"
+      },
+      "type": "fzzyhmstrs.emi_loot.EMILoot$DebugMode",
+      "fields": [
+        {
+          "name": "archaeology"
+        },
+        {
+          "name": "block"
+        },
+        {
+          "name": "chest"
+        },
+        {
+          "name": "gameplay"
+        },
+        {
+          "name": "mob"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "fzzyhmstrs.emi_loot.fabric.EMILootFabric"
+      },
+      "type": "fzzyhmstrs.emi_loot.EMILoot$LogUntranslatedTables",
+      "fields": [
+        {
+          "name": "archaeology"
+        },
+        {
+          "name": "chest"
+        },
+        {
+          "name": "gameplay"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "fzzyhmstrs.emi_loot.fabric.EMILootFabric"
+      },
+      "type": "fzzyhmstrs.emi_loot.EMILoot$DirectDrops",
+      "fields": [
+        {
+          "name": "archaeologyLoot"
+        },
+        {
+          "name": "blockLoot"
+        },
+        {
+          "name": "chestLoot"
+        },
+        {
+          "name": "gameplayLoot"
+        },
+        {
+          "name": "mobLoot"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "fzzyhmstrs.emi_loot.fabric.EMILootFabric"
+      },
+      "type": "fzzyhmstrs.emi_loot.EMILoot$EmiLootConfig",
+      "fields": [
+        {
+          "name": "chanceDecimalPlaces"
+        },
+        {
+          "name": "chestLootAlwaysStackSame"
+        },
+        {
+          "name": "compactLoot"
+        },
+        {
+          "name": "conditionStyle"
+        },
+        {
+          "name": "debugMode"
+        },
+        {
+          "name": "debugModes"
+        },
+        {
+          "name": "directDrops"
+        },
+        {
+          "name": "linkFormatting"
+        },
+        {
+          "name": "logUntranslatedTables"
+        },
+        {
+          "name": "parseArchaeologyLoot"
+        },
+        {
+          "name": "parseBlockLoot"
+        },
+        {
+          "name": "parseChestLoot"
+        },
+        {
+          "name": "parseGameplayLoot"
+        },
+        {
+          "name": "parseMobLoot"
+        },
+        {
+          "name": "skippedKeys"
+        },
+        {
+          "name": "splitChestLootByTrial"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "fzzyhmstrs.emi_loot.fabric.EMILootFabric"
+      },
+      "type": "fzzyhmstrs.emi_loot.emi.EmiClientPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "fzzyhmstrs.emi_loot.fabric.EMILootFabric"
+      },
+      "type": "fzzyhmstrs.emi_loot.fabric.EMILootClientFabric",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "fzzyhmstrs.emi_loot.fabric.EMILootFabric"
+      },
+      "type": "fzzyhmstrs.emi_loot.fabric.EMILootFabric",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "fzzyhmstrs.emi_loot.fabric.EMILootFabric"
+      },
+      "type": "java.lang.reflect.Parameter",
+      "methods": [
+        {
+          "name": "getName",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "fzzyhmstrs.emi_loot.fabric.EMILootFabric"
+      },
+      "type": "java.lang.reflect.Executable",
+      "methods": [
+        {
+          "name": "getParameters",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "fzzyhmstrs.emi_loot.fabric.EMILootFabric"
+      },
+      "type": "fzzyhmstrs.emi_loot.EMILoot"
+    },
+    {
+      "condition": {
+        "typeReached": "fzzyhmstrs.emi_loot.fabric.EMILootFabric"
+      },
+      "type": "fzzyhmstrs.emi_loot.EMILoot$Type"
+    },
+    {
+      "condition": {
+        "typeReached": "fzzyhmstrs.emi_loot.fabric.EMILootFabric"
+      },
+      "type": "fzzyhmstrs.emi_loot.fabric.EMILootAgnosFabric"
+    },
+    {
+      "condition": {
+        "typeReached": "fzzyhmstrs.emi_loot.fabric.EMILootFabric"
+      },
+      "type": "fzzyhmstrs.emi_loot.neoforge.EMILootAgnosNeoForge"
+    },
+    {
+      "condition": {
+        "typeReached": "cc.abbie.emi_ores.fabric.EmiOresFabric"
+      },
+      "type": "cc.abbie.emi_ores.compat.emi.EmiOresEmiPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "cc.abbie.emi_ores.fabric.EmiOresFabric"
+      },
+      "type": "cc.abbie.emi_ores.fabric.EmiOresFabric",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "cc.abbie.emi_ores.fabric.EmiOresFabric"
+      },
+      "type": "cc.abbie.emi_ores.fabric.client.EmiOresFabricClient",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "moe.prwk.emiffect.loaders.fabric.FabricClient"
+      },
+      "type": "moe.prwk.emiffect.EMIffectPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "moe.prwk.emiffect.loaders.fabric.FabricClient"
+      },
+      "type": "moe.prwk.emiffect.loaders.fabric.FabricClient",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "com.stalemated.mtxaccfix.mixin.MtxAccFixMixinPlugin"
+      },
+      "type": "com.stalemated.mtxaccfix.mixin.MtxAccFixMixinPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "ru.berdinskiybear.armorhud.ArmorHudMod"
+      },
+      "type": "ru.berdinskiybear.armorhud.config.ArmorHudConfig$OffhandSlotBehavior",
+      "fields": [
+        {
+          "name": "ADHERE"
+        },
+        {
+          "name": "ALWAYS_IGNORE"
+        },
+        {
+          "name": "ALWAYS_LEAVE_SPACE"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "ru.berdinskiybear.armorhud.ArmorHudMod"
+      },
+      "type": "ru.berdinskiybear.armorhud.config.ArmorHudConfig$WidgetShown",
+      "fields": [
+        {
+          "name": "ALWAYS"
+        },
+        {
+          "name": "IF_ANY_PRESENT"
+        },
+        {
+          "name": "NOT_EMPTY"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "ru.berdinskiybear.armorhud.ArmorHudMod"
+      },
+      "type": "ru.berdinskiybear.armorhud.config.ArmorHudConfig$Anchor",
+      "fields": [
+        {
+          "name": "BOTTOM"
+        },
+        {
+          "name": "HOTBAR"
+        },
+        {
+          "name": "TOP"
+        },
+        {
+          "name": "TOP_CENTER"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "ru.berdinskiybear.armorhud.ArmorHudMod"
+      },
+      "type": "ru.berdinskiybear.armorhud.config.ArmorHudConfig$Style",
+      "fields": [
+        {
+          "name": "HOTBAR"
+        },
+        {
+          "name": "ROUNDED"
+        },
+        {
+          "name": "ROUNDED_CORNERS"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "ru.berdinskiybear.armorhud.ArmorHudMod"
+      },
+      "type": "ru.berdinskiybear.armorhud.config.ArmorHudConfig$Side",
+      "fields": [
+        {
+          "name": "LEFT"
+        },
+        {
+          "name": "RIGHT"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "ru.berdinskiybear.armorhud.ArmorHudMod"
+      },
+      "type": "ru.berdinskiybear.armorhud.config.ArmorHudConfig",
+      "fields": [
+        {
+          "name": "anchor"
+        },
+        {
+          "name": "enabled"
+        },
+        {
+          "name": "iconsShown"
+        },
+        {
+          "name": "minDurabilityPercentage"
+        },
+        {
+          "name": "minDurabilityValue"
+        },
+        {
+          "name": "offhandSlotBehavior"
+        },
+        {
+          "name": "offsetX"
+        },
+        {
+          "name": "offsetY"
+        },
+        {
+          "name": "pushBossbars"
+        },
+        {
+          "name": "pushStatusEffectIcons"
+        },
+        {
+          "name": "pushSubtitles"
+        },
+        {
+          "name": "reversed"
+        },
+        {
+          "name": "side"
+        },
+        {
+          "name": "style"
+        },
+        {
+          "name": "warningBobIntensity"
+        },
+        {
+          "name": "warningShown"
+        },
+        {
+          "name": "widgetShown"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "ru.berdinskiybear.armorhud.ArmorHudMod"
+      },
+      "type": "ru.berdinskiybear.armorhud.ArmorHudMod",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "ru.berdinskiybear.armorhud.ArmorHudMod"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseItemCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_332",
+      "fields": [
+        {
+          "name": "tooltipStack"
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "com.mojang.authlib.yggdrasil.response.MinecraftTexturesPayload",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "long",
+            "java.util.UUID",
+            "java.lang.String",
+            "boolean",
+            "java.util.Map"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.cmb.fixcreatekeybindcrash.FixCreateKeybindCrash",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": [
+            "net.neoforged.bus.api.IEventBus",
+            "net.neoforged.fml.ModContainer"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_081c10f7f9a14100849d0a57ad760be9",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_0f5eb0e5fdb646bba1b2f4da20645386",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_1dabafbf6b684eacac40b02cf2ca2939",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_22821623d95d44018a679e51a7b7b328",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_22f37ac38b6c4457b178b53581b88706",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_245fca35c9ca4ebcb64ae1afe5eac07a",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_28cc259a633940b581ac1475d77b4a70",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_2aaeb55d894e4004a32fbf5661c2a4ae",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_432e417035e3467287405f0b29ec9b02",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_4e38fb6025b847a2b5032383d6575612",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_523121ab2b57474ba11251896754710b",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_55ee8873729a45c28c5c643e0fe0994a",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_5d52ca17dcb343caa28adecae9460e28",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_5f0a8e2925fd45f1974ab47fc848a758",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_6bffdb1bd5904c78beacb0cb14478115",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_6c0d302aa2504842b05d76bee5ca45d0",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_71c74015759946b69f138e7c4c1583f1",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_91548e882cf54c4393e1eb39041a6683",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_97ca63e44b2c4553bb0fffa9c5304371",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_981ced518a7e446a85655a8cc7fc2fd4",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_9ec9a955e39940a891e5dc1646e753ad",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_a301dcb8748c40a1a4df9f4204aadddd",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_b051a67ea18c4daf8257e425e47c46c9",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_c04ca287b23d47ef98306eb6683db414",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_c8694a2cf50945089a272968a0941570",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_ce2ef4e4155341d787bdb5364acdf92c",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_dcd393aec9074cecac2b72ff7af01def",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_dcf746e8da4446e8b336a0fcb78be078",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_de9c8cdc2c9047edb34ffe1c2494e2b0",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_e348d64253ba4255bbed0b86e1ab0e8b",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_e5c3d86556474eef938dc5518559782b",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_e6c8ee88f47e4136b9089d9e3be72e6a",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_e730670e83f5498abc3ac1fed2a7c58d",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "Expression_fa980b9ead244952a66c1fbffc17adc5",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "dev.createemi.CreateEmi",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "dev.createemi.emi.CreateEmiPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "com.simibubi.create.content.equipment.BuildersTeaItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "com.simibubi.create.content.equipment.zapper.terrainzapper.WorldshaperItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "dev.arakiel.curiosfabric.client.gui.CuriosScreen"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "dev.arakiel.curiosfabric.client.gui.CuriosTabScreen"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "dev.createemi.compat.AddonCompat"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "dev.createemi.compat.createaddition.CreateAdditionCompat"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "dev.createemi.compat.createaddition.LiquidBurningEmiRecipe"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "dev.createemi.compat.createbigcannons.CannonCastingEmiRecipe"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "dev.createemi.compat.createbigcannons.CreateBigCannonsCompat"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "dev.createemi.emi.CreateEmiRecipe"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "dev.createemi.emi.FluidContainerRecipes"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "dev.createemi.emi.recipe.BasinEmiRecipe"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "dev.createemi.emi.recipe.DrainingEmiRecipe"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "dev.createemi.emi.recipe.SequencedAssemblyEmiRecipe"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "dev.createemi.emi.recipe.SpoutFillingEmiRecipe"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "dev.emi.emi.api.neoforge.NeoForgeEmiIngredient"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "dev.emi.emi.api.neoforge.NeoForgeEmiStack"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "java.net.IDN"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "java.text.NumberFormat$Style"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "java.util.AbstractList$RandomAccessSpliterator"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "java.util.concurrent.locks.Condition"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "java.util.stream.AbstractPipeline"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "java.util.stream.ReferencePipeline"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "java.util.stream.ReferencePipeline$3$1"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "jdk.internal.loader.BuiltinClassLoader"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.createmod.catnip.config.ui.BaseConfigScreen"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.createmod.catnip.config.ui.SubMenuConfigScreen"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.createmod.catnip.gui.ConfirmationScreen"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.mcreator.createatam.item.CrushedMagmaItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.mcreator.createatam.item.EmptyTicketItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.mcreator.createatam.item.ExperiencesheetItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.mcreator.createatam.item.PorridgeItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.mcreator.createatam.item.RoseQuartzSheetItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.mcreator.createatam.item.SlimeItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1430"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1431"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1433"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1438"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1439"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1440"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1453"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1454"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1456"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1473"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1474"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1481"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1495"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1500"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1501"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1506"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1507"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1528"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1545"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1549"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1550"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1551"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1564"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1571"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1576"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1577"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1581"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1584"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1589"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1590"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1593"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1604"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1606"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1621"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1627"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1632"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1639"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_1788"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_2530"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_2531"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_2608"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_2614"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_3723"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_3986"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_4760"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_4836"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_4985"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_5136"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_5375"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_5419"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_5522"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_6348"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_7117"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_7260"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_7716"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_8949"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.minecraft.class_9254"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.satisfy.bakery.recipe.BakingStationRecipe"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "net.satisfy.vinery.core.registry.RecipeTypesRegistry"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "rbasamoyai.createbigcannons.cannons.autocannon.AutocannonBlockItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "rbasamoyai.createbigcannons.crafting.CannonCraftingWandItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "rbasamoyai.createbigcannons.munitions.autocannon.AutocannonCartridgeItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "rbasamoyai.createbigcannons.munitions.big_cannon.propellant.BigCartridgeBlockItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "type": "top.theillusivec4.curios.api.CuriosApi"
+    },
+    {
+      "condition": {
+        "typeReached": "appeng.core.AppEngClientStartup"
+      },
+      "type": "appeng.debug.DebugCardItem"
+    },
+    {
+      "condition": {
+        "typeReached": "appeng.core.AppEngClientStartup"
+      },
+      "type": "appeng.items.materials.NamePressItem"
+    },
+    {
+      "condition": {
+        "typeReached": "appeng.core.AppEngClientStartup"
+      },
+      "type": "appeng.items.storage.CreativeCellItem"
+    },
+    {
+      "condition": {
+        "typeReached": "appeng.core.AppEngClientStartup"
+      },
+      "type": "appeng.items.tools.GuideItem"
+    },
+    {
+      "condition": {
+        "typeReached": "artifacts.fabric.ArtifactsFabric"
+      },
+      "type": "artifacts.item.EverlastingFoodItem"
+    },
+    {
+      "condition": {
+        "typeReached": "artifacts.fabric.ArtifactsFabric"
+      },
+      "type": "artifacts.item.UmbrellaItem"
+    },
+    {
+      "condition": {
+        "typeReached": "com.anthonyhilyard.iceberg.fabric.client.IcebergFabricClient"
+      },
+      "type": "com.anthonyhilyard.iceberg.compat.EMIHandler",
+      "methods": [
+        {
+          "name": "getTooltipStack",
+          "parameterTypes": [
+            "java.util.List"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "com.github.ysbbbbbb.kaleidoscopecookery.KaleidoscopeCookery"
+      },
+      "type": "com.github.ysbbbbbb.kaleidoscopecookery.item.BowlFoodBlockItem"
+    },
+    {
+      "condition": {
+        "typeReached": "com.github.ysbbbbbb.kaleidoscopedoll.KaleidoscopeDoll"
+      },
+      "type": "com.github.ysbbbbbb.kaleidoscopedoll.item.DollEntityItem"
+    },
+    {
+      "condition": {
+        "typeReached": "com.kyanite.deeperdarker.DeeperDarker"
+      },
+      "type": "com.kyanite.deeperdarker.content.entities.BloomingGolem"
+    },
+    {
+      "condition": {
+        "typeReached": "com.kyanite.deeperdarker.DeeperDarker"
+      },
+      "type": "com.kyanite.deeperdarker.content.entities.SculkCentipede"
+    },
+    {
+      "condition": {
+        "typeReached": "com.kyanite.deeperdarker.DeeperDarker"
+      },
+      "type": "com.kyanite.deeperdarker.content.entities.SculkLeech"
+    },
+    {
+      "condition": {
+        "typeReached": "com.kyanite.deeperdarker.DeeperDarker"
+      },
+      "type": "com.kyanite.deeperdarker.content.entities.SculkSnapper"
+    },
+    {
+      "condition": {
+        "typeReached": "com.kyanite.deeperdarker.DeeperDarker"
+      },
+      "type": "com.kyanite.deeperdarker.content.entities.Shattered"
+    },
+    {
+      "condition": {
+        "typeReached": "com.kyanite.deeperdarker.DeeperDarker"
+      },
+      "type": "com.kyanite.deeperdarker.content.entities.Sludge"
+    },
+    {
+      "condition": {
+        "typeReached": "com.kyanite.deeperdarker.DeeperDarker"
+      },
+      "type": "com.kyanite.deeperdarker.content.entities.Stalker"
+    },
+    {
+      "condition": {
+        "typeReached": "com.kyanite.deeperdarker.DeeperDarker"
+      },
+      "type": "com.kyanite.deeperdarker.content.entities.acidsprite.AcidSprite"
+    },
+    {
+      "condition": {
+        "typeReached": "com.kyanite.deeperdarker.DeeperDarker"
+      },
+      "type": "com.kyanite.deeperdarker.content.entities.overcastvessel.OvercastVessel"
+    },
+    {
+      "condition": {
+        "typeReached": "com.kyanite.deeperdarker.DeeperDarker"
+      },
+      "type": "com.kyanite.deeperdarker.content.entities.overseer.Overseer"
+    },
+    {
+      "condition": {
+        "typeReached": "com.kyanite.deeperdarker.DeeperDarker"
+      },
+      "type": "com.kyanite.deeperdarker.content.items.IceLilyItem"
+    },
+    {
+      "condition": {
+        "typeReached": "com.li64.tide.loaders.fabric.FabricEntrypoint"
+      },
+      "type": "com.li64.tide.registries.entities.fish.BlazingSwordfish"
+    },
+    {
+      "condition": {
+        "typeReached": "com.li64.tide.loaders.fabric.FabricEntrypoint"
+      },
+      "type": "com.li64.tide.registries.entities.fish.Jellyfish"
+    },
+    {
+      "condition": {
+        "typeReached": "com.li64.tide.loaders.fabric.FabricEntrypoint"
+      },
+      "type": "com.li64.tide.registries.entities.fish.Pentapus"
+    },
+    {
+      "condition": {
+        "typeReached": "com.li64.tide.loaders.fabric.FabricEntrypoint"
+      },
+      "type": "com.li64.tide.registries.entities.fish.ShootingStarfish"
+    },
+    {
+      "condition": {
+        "typeReached": "com.li64.tide.loaders.fabric.FabricEntrypoint"
+      },
+      "type": "com.li64.tide.registries.entities.fish.SmoothSwimmingFish"
+    },
+    {
+      "condition": {
+        "typeReached": "com.li64.tide.loaders.fabric.FabricEntrypoint"
+      },
+      "type": "com.li64.tide.registries.entities.fish.SmoothSwimmingVoidFish"
+    },
+    {
+      "condition": {
+        "typeReached": "com.li64.tide.loaders.fabric.FabricEntrypoint"
+      },
+      "type": "com.li64.tide.registries.entities.fish.Snail"
+    },
+    {
+      "condition": {
+        "typeReached": "com.li64.tide.loaders.fabric.FabricEntrypoint"
+      },
+      "type": "com.li64.tide.registries.entities.fish.TideVoidFish"
+    },
+    {
+      "condition": {
+        "typeReached": "com.li64.tide.loaders.fabric.FabricEntrypoint"
+      },
+      "type": "com.li64.tide.registries.entities.fish.Windbass"
+    },
+    {
+      "condition": {
+        "typeReached": "com.li64.tide.loaders.fabric.FabricEntrypoint"
+      },
+      "type": "com.li64.tide.registries.entities.fish.Witherfin"
+    },
+    {
+      "condition": {
+        "typeReached": "com.li64.tide.loaders.fabric.FabricEntrypoint"
+      },
+      "type": "com.li64.tide.registries.entities.fish.lava.TideSchoolingLavaFish"
+    },
+    {
+      "condition": {
+        "typeReached": "com.macatmovie.livingwind.LivingWind"
+      },
+      "type": "com.macatmovie.livingwind.kite.KiteItem"
+    },
+    {
+      "condition": {
+        "typeReached": "com.pandaismyname1.emiletsdocompat.fabric.Emi_letsdo_compatFabric"
+      },
+      "type": "com.pandaismyname1.emiletsdocompat.vinery.VineryCompat"
+    },
+    {
+      "condition": {
+        "typeReached": "com.redlimerl.detailab.DetailArmorBar"
+      },
+      "type": "com.redlimerl.detailab.config.ModMenuConfigImpl",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "com.supermartijn642.core.CoreLibPreLaunch"
+      },
+      "type": "com.supermartijn642.core.item.BaseBlockItem"
+    },
+    {
+      "condition": {
+        "typeReached": "com.supermartijn642.rechiseled.Rechiseled"
+      },
+      "type": "com.supermartijn642.rechiseled.registration.RechiseledCommonBlockBuilderImpl$2"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.dediamondpro.resourcify.Resourcify"
+      },
+      "type": "dev.dediamondpro.resourcify.gui.browsepage.BrowseScreen"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.dediamondpro.resourcify.Resourcify"
+      },
+      "type": "dev.dediamondpro.resourcify.gui.projectpage.ProjectScreen"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.dediamondpro.resourcify.Resourcify"
+      },
+      "type": "dev.dediamondpro.resourcify.gui.update.UpdateGui"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.emi.emi.platform.fabric.EmiMainFabric"
+      },
+      "type": "dev.emi.emi.screen.RecipeScreen"
+    },
+    {
+      "condition": {
+        "typeReached": "earth.terrarium.adastra.fabric.AdAstraFabric"
+      },
+      "type": "earth.terrarium.adastra.common.items.SpacePaintingItem"
+    },
+    {
+      "condition": {
+        "typeReached": "fr.hugman.promenade.fabric.PromenadeFabric"
+      },
+      "type": "fr.hugman.promenade.entity.Duck"
+    },
+    {
+      "condition": {
+        "typeReached": "fuzs.mutantmonsters.fabric.MutantMonstersFabric"
+      },
+      "type": "fuzs.mutantmonsters.world.entity.CreeperMinion"
+    },
+    {
+      "condition": {
+        "typeReached": "fuzs.mutantmonsters.fabric.MutantMonstersFabric"
+      },
+      "type": "fuzs.mutantmonsters.world.entity.mutant.MutantSkeleton"
+    },
+    {
+      "condition": {
+        "typeReached": "fuzs.mutantmonsters.fabric.MutantMonstersFabric"
+      },
+      "type": "fuzs.mutantmonsters.world.entity.mutant.MutantSnowGolem"
+    },
+    {
+      "condition": {
+        "typeReached": "fuzs.mutantmonsters.fabric.MutantMonstersFabric"
+      },
+      "type": "fuzs.mutantmonsters.world.entity.mutant.MutantZombie"
+    },
+    {
+      "condition": {
+        "typeReached": "fuzs.mutantmonsters.fabric.MutantMonstersFabric"
+      },
+      "type": "fuzs.mutantmonsters.world.entity.mutant.SpiderPig"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.client.render.PercheronHorseModel"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.AmericanPaintHorse"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.AppaloosaHorse"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.ArabianHorse"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.Bandit"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.BelgianHorse"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.BhBreedDonkey"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.BhBreedMule"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.BhUndeadHorse"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.ClydesdaleHorse"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.FriesianHorse"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.GiganteusHorse"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.HaflingerHorse"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.IcelandicHorse"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.MorganHorse"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.MustangHorse"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.PercheronHorse"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.PrzewalskiHorse"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.QuarterHorse"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.ShireHorse"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.TarpanHorse"
+    },
+    {
+      "condition": {
+        "typeReached": "icy.betterhorses.net.IcysBetterHorses"
+      },
+      "type": "icy.betterhorses.net.entity.ThoroughbredHorse"
+    },
+    {
+      "condition": {
+        "typeReached": "xyz.bluspring.kilt.Kilt"
+      },
+      "type": "io.github.fabricators_of_create.porting_lib.gametest.quickexport.AreaSelectorItem"
+    },
+    {
+      "condition": {
+        "typeReached": "xyz.bluspring.kilt.Kilt"
+      },
+      "type": "xyz.bluspring.kilt.compat.fabric.mixin.sophisticatedcore.IForgeBlockMixin"
+    },
+    {
+      "condition": {
+        "typeReached": "xyz.bluspring.kilt.Kilt"
+      },
+      "type": "xyz.bluspring.kilt.compat.fabric.mixin.sophisticatedcore.IForgeItemMixin"
+    },
+    {
+      "condition": {
+        "typeReached": "io.github.foundationgames.automobility.fabric.AutomobilityFabric"
+      },
+      "type": "io.github.foundationgames.automobility.item.AutomobileEngineItem"
+    },
+    {
+      "condition": {
+        "typeReached": "io.github.foundationgames.automobility.fabric.AutomobilityFabric"
+      },
+      "type": "io.github.foundationgames.automobility.item.AutomobileFrameItem"
+    },
+    {
+      "condition": {
+        "typeReached": "io.github.foundationgames.automobility.fabric.AutomobilityFabric"
+      },
+      "type": "io.github.foundationgames.automobility.item.AutomobileItem"
+    },
+    {
+      "condition": {
+        "typeReached": "io.github.foundationgames.automobility.fabric.AutomobilityFabric"
+      },
+      "type": "io.github.foundationgames.automobility.item.AutomobileWheelItem"
+    },
+    {
+      "condition": {
+        "typeReached": "io.github.foundationgames.automobility.fabric.AutomobilityFabric"
+      },
+      "type": "io.github.foundationgames.automobility.item.FrontAttachmentItem"
+    },
+    {
+      "condition": {
+        "typeReached": "io.github.foundationgames.automobility.fabric.AutomobilityFabric"
+      },
+      "type": "io.github.foundationgames.automobility.item.RearAttachmentItem"
+    },
+    {
+      "condition": {
+        "typeReached": "io.github.mortuusars.exposure.fabric.ExposureFabric"
+      },
+      "type": "io.github.mortuusars.exposure.world.item.StackedPhotographsItem"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.compat.emi.AccessoriesClientEMIPlugin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.api.events.AccessoryChangeCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.mixin.LivingEntityAccessor"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.pond.AccessoriesAPIAccess"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.pond.AccessoriesLivingEntityExtension"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.pond.CosmeticArmorLookupTogglable"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "type": "io.wispforest.accessories.pond.DroppedStacksExtension"
+    },
+    {
+      "condition": {
+        "typeReached": "journeymap.common.JourneymapFabric"
+      },
+      "type": "journeymap.client.ui.waypointmanager.WaypointManager"
+    },
+    {
+      "condition": {
+        "typeReached": "net.armory.fabric.FabricMod"
+      },
+      "type": "net.armory_rpgs.item.SmithingIngredients$UpgradeCrystal"
+    },
+    {
+      "condition": {
+        "typeReached": "net.irisshaders.iris.mixin.IrisMixinPlugin"
+      },
+      "type": "net.irisshaders.iris.gui.screen.ShaderPackScreen"
+    },
+    {
+      "condition": {
+        "typeReached": "net.mehvahdjukaar.moonlight.platform.MoonlightFabric"
+      },
+      "type": "net.mehvahdjukaar.moonlight.core.client.config.ModsTilesScreen"
+    },
+    {
+      "condition": {
+        "typeReached": "net.mehvahdjukaar.supplementaries.platform.SupplementariesFabric"
+      },
+      "type": "net.mehvahdjukaar.supplementaries.common.entities.PlundererEntity"
+    },
+    {
+      "condition": {
+        "typeReached": "net.nikdo53.tinymultiblocklib.TinyMultiblockLibFabric"
+      },
+      "type": "net.nikdo53.tinymultiblocklib.test.GhostBlockItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.nikdo53.tinymultiblocklib.TinyMultiblockLibFabric"
+      },
+      "type": "net.nikdo53.tinymultiblocklib.test.TestBlockItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.p3pp3rf1y.sophisticatedbackpacks.SophisticatedBackpacks"
+      },
+      "type": "net.p3pp3rf1y.sophisticatedbackpacks.compat.emi.EmiCompat",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.p3pp3rf1y.sophisticatedbackpacks.SophisticatedBackpacks"
+      },
+      "type": "net.p3pp3rf1y.sophisticatedbackpacks.client.render.BackpackDynamicModel$BackpackBakedModel"
+    },
+    {
+      "condition": {
+        "typeReached": "net.p3pp3rf1y.sophisticatedbackpacks.SophisticatedBackpacks"
+      },
+      "type": "net.p3pp3rf1y.sophisticatedbackpacks.compat.emi.EmiCompat$WorkstationCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "net.p3pp3rf1y.sophisticatedcore.SophisticatedCore"
+      },
+      "type": "net.p3pp3rf1y.sophisticatedcore.compat.emi.EmiCompat",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.p3pp3rf1y.sophisticatedcore.SophisticatedCore"
+      },
+      "type": "net.p3pp3rf1y.sophisticatedcore.extensions.block.SophisticatedBlock"
+    },
+    {
+      "condition": {
+        "typeReached": "net.p3pp3rf1y.sophisticatedcore.SophisticatedCore"
+      },
+      "type": "net.p3pp3rf1y.sophisticatedcore.extensions.block.entity.SophisticatedBlockEntity"
+    },
+    {
+      "condition": {
+        "typeReached": "net.p3pp3rf1y.sophisticatedcore.SophisticatedCore"
+      },
+      "type": "net.p3pp3rf1y.sophisticatedcore.extensions.entity.SophisticatedEntity"
+    },
+    {
+      "condition": {
+        "typeReached": "net.p3pp3rf1y.sophisticatedcore.SophisticatedCore"
+      },
+      "type": "net.p3pp3rf1y.sophisticatedcore.extensions.entity.SophisticatedPlayer"
+    },
+    {
+      "condition": {
+        "typeReached": "net.p3pp3rf1y.sophisticatedcore.SophisticatedCore"
+      },
+      "type": "net.p3pp3rf1y.sophisticatedcore.extensions.item.SophisticatedItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.p3pp3rf1y.sophisticatedcore.SophisticatedCore"
+      },
+      "type": "net.p3pp3rf1y.sophisticatedcore.upgrades.infinity.InfinityUpgradeItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.p3pp3rf1y.sophisticatedstorage.SophisticatedStorage"
+      },
+      "type": "net.p3pp3rf1y.sophisticatedstorage.compat.emi.EmiCompat",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "net.p3pp3rf1y.sophisticatedstorage.SophisticatedStorage"
+      },
+      "type": "net.p3pp3rf1y.sophisticatedstorage.compat.emi.EmiCompat$WorkstationCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "net.p3pp3rf1y.sophisticatedstorage.SophisticatedStorage"
+      },
+      "type": "net.p3pp3rf1y.sophisticatedstorage.init.ModItems$1"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.bakery.fabric.BakeryFabric"
+      },
+      "type": "net.satisfy.bakery.core.recipe.BakingStationRecipe"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.beachparty.fabric.BeachpartyFabric"
+      },
+      "type": "net.satisfy.beachparty.core.item.CoconutItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.beachparty.fabric.BeachpartyFabric"
+      },
+      "type": "net.satisfy.beachparty.core.item.DyeableBeachpartyArmorItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.beachparty.fabric.BeachpartyFabric"
+      },
+      "type": "net.satisfy.beachparty.core.item.PoolNoodleItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.bloomingnature.fabric.BloomingNatureFabric"
+      },
+      "type": "net.satisfy.bloomingnature.core.block.CattailBlock"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.brewery.fabric.BreweryFabric"
+      },
+      "type": "net.satisfy.brewery.core.entity.BeerElementalEntity"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.brewery.fabric.BreweryFabric"
+      },
+      "type": "net.satisfy.brewery.core.recipe.BrewingRecipe"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.farm_and_charm.fabric.FarmAndCharmFabric"
+      },
+      "type": "net.satisfy.farm_and_charm.core.item.DungareesItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.farm_and_charm.fabric.FarmAndCharmFabric"
+      },
+      "type": "net.satisfy.farm_and_charm.core.item.RottenTomatoItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.foundation.fabric.FoundationFabric"
+      },
+      "type": "net.satisfy.foundation.block.FacingBlock"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.foundation.fabric.FoundationFabric"
+      },
+      "type": "net.satisfy.foundation.food.EffectDrinkItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.foundation.fabric.FoundationFabric"
+      },
+      "type": "net.satisfy.foundation.food.TeaJugItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.foundation.fabric.FoundationFabric"
+      },
+      "type": "net.satisfy.foundation.gift.GiftBlockItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.foundation.fabric.FoundationFabric"
+      },
+      "type": "net.satisfy.foundation.gift.PlushieItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.foundation.fabric.FoundationFabric"
+      },
+      "type": "net.satisfy.foundation.gift.PresentItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.foundation.fabric.FoundationFabric"
+      },
+      "type": "net.satisfy.foundation.gift.ToyBrickItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.herbalbrews.fabric.HerbalBrewsFabric"
+      },
+      "type": "net.satisfy.herbalbrews.core.registry.RecipeTypeRegistry"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.vinery.fabric.VineryFabric"
+      },
+      "type": "net.satisfy.vinery.core.item.RottenCherryItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.block.HollowCacheBlock"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.entity.animal.defensive.CassowaryEntity"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.entity.animal.defensive.ElephantEntity"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.entity.animal.defensive.HippoEntity"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.entity.animal.neutral.DeerEntity"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.entity.animal.neutral.GiraffeEntity"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.entity.animal.neutral.MiniSheepEntity"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.entity.animal.neutral.RaccoonEntity"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.entity.animal.neutral.SwiftFoxEntity"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.entity.animal.neutral.TurkeyEntity"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.entity.animal.passive.BeaverEntity"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.entity.animal.passive.BoarEntity"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.entity.animal.tameable.DogEntity"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.item.BisonHornItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.item.BlunderBussItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.item.ContractItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.item.ExperienceBurstItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.item.FieldGuideItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.item.FurCloakItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.item.LootBagItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.satisfy.wildernature.fabric.WilderNatureFabric"
+      },
+      "type": "net.satisfy.wildernature.core.item.StylinPurpleHatItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.spell_engine.fabric.FabricMod"
+      },
+      "type": "net.spell_engine.fabric.compat.trinkets.SpellScrollTrinketItem"
+    },
+    {
+      "condition": {
+        "typeReached": "net.uku3lig.ukulib.utils.ModMenuRegistrar"
+      },
+      "type": "net.uku3lig.ukulib.utils.ModMenuRegistrar",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "punchy.fabric.PunchyFabricClient"
+      },
+      "type": "punchy.client.menu.mc.MenuScreenBase"
+    },
+    {
+      "condition": {
+        "typeReached": "punchy.fabric.PunchyFabricClient"
+      },
+      "type": "punchy.client.menu.mc.NoticeScreen"
+    },
+    {
+      "condition": {
+        "typeReached": "snownee.jade.util.CommonProxy"
+      },
+      "type": "snownee.jade.gui.HomeConfigScreen"
+    },
+    {
+      "condition": {
+        "typeReached": "snownee.jade.util.CommonProxy"
+      },
+      "type": "snownee.jade.gui.PluginsConfigScreen"
+    },
+    {
+      "condition": {
+        "typeReached": "snownee.jade.util.CommonProxy"
+      },
+      "type": "snownee.jade.gui.WailaConfigScreen"
+    },
+    {
+      "condition": {
+        "typeReached": "tech.thatgravyboat.creeperoverhaul.fabric.CreepersFabric"
+      },
+      "type": "tech.thatgravyboat.creeperoverhaul.common.entity.base.NeutralCreeper"
+    },
+    {
+      "condition": {
+        "typeReached": "tech.thatgravyboat.creeperoverhaul.fabric.CreepersFabric"
+      },
+      "type": "tech.thatgravyboat.creeperoverhaul.common.entity.base.PassiveCreeper"
+    },
+    {
+      "condition": {
+        "typeReached": "tech.thatgravyboat.creeperoverhaul.fabric.CreepersFabric"
+      },
+      "type": "tech.thatgravyboat.creeperoverhaul.common.entity.custom.PufferfishCreeper"
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "tschipp.carryon.common.carry.CarryOnDataManager",
+      "methods": [
+        {
+          "name": "getCarryData",
+          "parameterTypes": [
+            "net.minecraft.class_1657"
+          ]
+        }
+      ]
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "type": "tschipp.carryon.common.carry.CarryOnData",
+      "methods": [
+        {
+          "name": "isCarrying",
+          "parameterTypes": []
+        }
+      ]
     }
   ],
   "resources": [
@@ -115321,6 +118572,174 @@
         "typeReached": "net.mehvahdjukaar.supplementaries.platform.SupplementariesFabric"
       },
       "glob": "supplementaries.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "io.github.thatrobin3001.cosmetic_armor.CosmeticArmor"
+      },
+      "glob": "CosmeticArmor-1.21-refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "io.github.thatrobin3001.cosmetic_armor.CosmeticArmor"
+      },
+      "glob": "cosmetic-armor.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "com.redlimerl.detailab.DetailArmorBar"
+      },
+      "glob": "DetailArmorBar-refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "com.redlimerl.detailab.DetailArmorBar"
+      },
+      "glob": "detailab.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "glob": "accessories-common-common-refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "glob": "accessories-common.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "glob": "accessories-fabric-fabric-refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "io.wispforest.accessories.fabric.AccessoriesFabric"
+      },
+      "glob": "accessories-fabric.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "glob": "META-INF/services/tschipp.carryon.platform.services.IGamestagePlatformHelper"
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "glob": "META-INF/services/tschipp.carryon.platform.services.IPlatformHelper"
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "glob": "carryon.fabric.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "glob": "carryon.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "tschipp.carryon.CarryOnFabricMod"
+      },
+      "glob": "carryon.refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "com.pandaismyname1.emiletsdocompat.fabric.Emi_letsdo_compatFabric"
+      },
+      "glob": "emi-letsdo-compat-common-refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "com.pandaismyname1.emiletsdocompat.fabric.Emi_letsdo_compatFabric"
+      },
+      "glob": "emi_letsdo_compat-common.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "com.pandaismyname1.emiletsdocompat.fabric.Emi_letsdo_compatFabric"
+      },
+      "glob": "emi_letsdo_compat.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "fzzyhmstrs.emi_loot.fabric.EMILootFabric"
+      },
+      "glob": "emi_loot-xplat-refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "fzzyhmstrs.emi_loot.fabric.EMILootFabric"
+      },
+      "glob": "emi_loot.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "cc.abbie.emi_ores.fabric.EmiOresFabric"
+      },
+      "glob": "emi_ores-xplat-refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "cc.abbie.emi_ores.fabric.EmiOresFabric"
+      },
+      "glob": "emi_ores.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "moe.prwk.emiffect.loaders.fabric.FabricClient"
+      },
+      "glob": "emiffect.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "moe.prwk.emiffect.loaders.fabric.FabricClient"
+      },
+      "glob": "emiffect.refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "com.stalemated.mtxaccfix.mixin.MtxAccFixMixinPlugin"
+      },
+      "glob": "mousetweaks-x-accessories-fix.client.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "net.uku3lig.ukulib.utils.ModMenuRegistrar"
+      },
+      "glob": "ukulib-refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "net.uku3lig.ukulib.utils.ModMenuRegistrar"
+      },
+      "glob": "ukulib.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "ru.berdinskiybear.armorhud.ArmorHudMod"
+      },
+      "glob": "ukus-armor-hud-refmap.json"
+    },
+    {
+      "condition": {
+        "typeReached": "ru.berdinskiybear.armorhud.ArmorHudMod"
+      },
+      "glob": "ukus-armor-hud.mixins.json"
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.loader.impl.FabricLoaderImpl"
+      },
+      "glob": "fixcreatekeybindcrash.mixins.json"
     }
   ]
 }

@@ -2865,8 +2865,8 @@
     },
     "icebyte-modded-mc": {
       "name": "Icebyte Modded MC",
-      "version": "1.0.0",
-      "version_id": "e675d8ea34eebf41ca539f12",
+      "version": "1.0.1",
+      "version_id": "b4837087ca8a915ad10cca94",
       "status": "ok",
       "mods": {
         "3dskinlayers": {
@@ -2876,6 +2876,18 @@
           "condition": "dev.tr7zw.skinlayers.SkinLayersMod",
           "runtime_classes": {
             "generated": [],
+            "callers": {}
+          }
+        },
+        "accessories": {
+          "version": "1.1.0-beta.54+1.21.1",
+          "version_id": "YZ9RWTNl",
+          "status": "ok",
+          "condition": "io.wispforest.accessories.fabric.AccessoriesFabric",
+          "runtime_classes": {
+            "generated": [
+              "com.llamalad7.mixinextras.sugar.impl.ref.generated.LocalIntRefImpl"
+            ],
             "callers": {}
           }
         },
@@ -3158,6 +3170,16 @@
             "callers": {}
           }
         },
+        "carry-on": {
+          "version": "2.2.8",
+          "version_id": "ortckY6P",
+          "status": "ok",
+          "condition": "tschipp.carryon.CarryOnFabricMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
         "chat-heads": {
           "version": "0.15.9",
           "version_id": "efOFlch5",
@@ -3346,6 +3368,16 @@
             "callers": {}
           }
         },
+        "cosmetic-armor-revitalized-fabric": {
+          "version": "1.7.0",
+          "version_id": "jbEqMuiy",
+          "status": "ok",
+          "condition": "io.github.thatrobin3001.cosmetic_armor.CosmeticArmor",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
         "craftpresence": {
           "version": "2.7.1+1.21.1-fabric",
           "version_id": "80yDscEu",
@@ -3390,38 +3422,21 @@
             "callers": {}
           }
         },
-        "curiosfabric": {
-          "version": "9.7.3+1.21.1",
-          "version_id": "0019d03159c0a9eeca5be5b8",
-          "status": "ok",
-          "condition": "dev.arakiel.curiosfabric.CuriosFabric",
-          "runtime_classes": {
-            "generated": [],
-            "callers": {}
-          }
-        },
-        "curiosfabric-compat": {
-          "version": "9.7.2+1.21.1",
-          "version_id": "ddf206503f9b524341ebf568",
-          "status": "ok",
-          "condition": "dev.arakiel.curiosfabric.compat.mixin.CompatMixinPlugin",
-          "runtime_classes": {
-            "generated": [],
-            "callers": {
-              "dev.arakiel.curiosfabric.compat.modules.neoforgecurios.asm.NeoforgeCuriosAsm$GeneratedLoader": [
-                "defineClass"
-              ],
-              "dev.arakiel.curiosfabric.compat.modules.trinkets.asm.TrinketsAsm$GeneratedLoader": [
-                "defineClass"
-              ]
-            }
-          }
-        },
         "deeperdarker": {
           "version": "2.0.0s-beta.4+1.21.1",
           "version_id": "QnZxDRYL",
           "status": "failed",
           "runtime_classes": {
+            "callers": {}
+          }
+        },
+        "detail-armor-bar": {
+          "version": "2.6.3+1.21.1-fabric",
+          "version_id": "VskXKXjg",
+          "status": "ok",
+          "condition": "com.redlimerl.detailab.DetailArmorBar",
+          "runtime_classes": {
+            "generated": [],
             "callers": {}
           }
         },
@@ -3504,6 +3519,46 @@
             "generated": [
               "net.minecraft.class_485$Anonymous$*"
             ],
+            "callers": {}
+          }
+        },
+        "emi-enchanting": {
+          "version": "0.1.2+1.21",
+          "version_id": "ld2zsfK3",
+          "status": "ok",
+          "condition": "fzzyhmstrs.emi_enchanting.EmiClientPlugin",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "emi-loot": {
+          "version": "0.7.10+1.21+fabric",
+          "version_id": "chrXGXQA",
+          "status": "ok",
+          "condition": "fzzyhmstrs.emi_loot.fabric.EMILootFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "emi-ores": {
+          "version": "1.3+1.21.1+fabric",
+          "version_id": "HpfyBzQQ",
+          "status": "ok",
+          "condition": "cc.abbie.emi_ores.fabric.EmiOresFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "emiffect": {
+          "version": "2.1.6+mc1.21.1",
+          "version_id": "VpVmmzi2",
+          "status": "ok",
+          "condition": "moe.prwk.emiffect.loaders.fabric.FabricClient",
+          "runtime_classes": {
+            "generated": [],
             "callers": {}
           }
         },
@@ -3680,27 +3735,6 @@
           "runtime_classes": {
             "generated": [],
             "callers": {}
-          }
-        },
-        "gemini": {
-          "version": "2.0.3+1.21.1",
-          "version_id": "d9cd9f08150a62a644842ec6",
-          "status": "ok",
-          "condition": "dev.arakiel.gemini.Gemini",
-          "runtime_classes": {
-            "generated": [
-              "dev.arakiel.gemini.component.internal.base.asm._generated_$ComponentTypeImpl",
-              "dev.arakiel.gemini.component.internal.base.asm._generated_$GeneratedComponentContainer",
-              "dev.arakiel.gemini.component.internal.base.asm._generated_$GeneratedComponentContainerImpl",
-              "dev.arakiel.gemini.component.internal.base.asm._generated_$GeneratedContainerFactory"
-            ],
-            "callers": {
-              "dev.arakiel.gemini.component.internal.base.asm.ComponentAsmHelper": [
-                "defineClass",
-                "defineHiddenClass",
-                "defineHiddenClassWithClassData"
-              ]
-            }
           }
         },
         "glitchcore": {
@@ -4134,6 +4168,16 @@
             "callers": {}
           }
         },
+        "lets-do-emi-compat": {
+          "version": "2.0.3",
+          "version_id": "8MgqMXii",
+          "status": "ok",
+          "condition": "com.pandaismyname1.emiletsdocompat.fabric.Emi_letsdo_compatFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
         "lets-do-farm-charm": {
           "version": "1.1.32",
           "version_id": "lN3C0b4A",
@@ -4442,6 +4486,16 @@
           "version_id": "ylmBQ38A",
           "status": "ok",
           "condition": "yalter.mousetweaks.fabric.MouseTweaksFabric",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "mousetweaks-x-accessories-fix": {
+          "version": "1.4.0",
+          "version_id": "znY5vYq7",
+          "status": "ok",
+          "condition": "com.stalemated.mtxaccfix.mixin.MtxAccFixMixinPlugin",
           "runtime_classes": {
             "generated": [],
             "callers": {}
@@ -4848,6 +4902,38 @@
             }
           }
         },
+        "sophisticated-backpacks-unoffical-fabric-port": {
+          "version": "1.21.1-3.23.4.3.106",
+          "version_id": "nHhuPdda",
+          "status": "ok",
+          "condition": "net.p3pp3rf1y.sophisticatedbackpacks.SophisticatedBackpacks",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "sophisticated-core-unofficial-fabric-port": {
+          "version": "1.21.1-1.2.9.21.168",
+          "version_id": "ZLVrtF0Q",
+          "status": "ok",
+          "condition": "net.p3pp3rf1y.sophisticatedcore.SophisticatedCore",
+          "runtime_classes": {
+            "generated": [
+              "org.spongepowered.asm.synthetic.args.Args$*"
+            ],
+            "callers": {}
+          }
+        },
+        "sophisticated-storage-unofficial-fabric-port": {
+          "version": "1.21.1-1.3.7.9.139",
+          "version_id": "kjNlOByJ",
+          "status": "ok",
+          "condition": "net.p3pp3rf1y.sophisticatedstorage.SophisticatedStorage",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
         "sound-physics-remastered": {
           "version": "fabric-1.21.1-1.5.5",
           "version_id": "6O6AtcYQ",
@@ -5003,6 +5089,26 @@
                 "defineHiddenClassWithClassData"
               ]
             }
+          }
+        },
+        "ukulib": {
+          "version": "1.4.0+1.21",
+          "version_id": "uOV1ub0N",
+          "status": "ok",
+          "condition": "net.uku3lig.ukulib.utils.ModMenuRegistrar",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
+          }
+        },
+        "ukus-armor-hud": {
+          "version": "0.5.1+mc1.21",
+          "version_id": "KvfhcyfG",
+          "status": "ok",
+          "condition": "ru.berdinskiybear.armorhud.ArmorHudMod",
+          "runtime_classes": {
+            "generated": [],
+            "callers": {}
           }
         },
         "unilib": {

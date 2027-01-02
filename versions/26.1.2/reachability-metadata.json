@@ -22648,6 +22648,116 @@
         "typeReached": "net.raphimc.immediatelyfast.injection.ImmediatelyFastMixinPlugin"
       },
       "type": "java.util.function.IntToLongFunction"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents$After[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.ItemEvents$UseCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.ItemEvents$UseOnCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseItemCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.BlockEvent$Break"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.EntityEvent$LivingDamagePost"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.EntityEvent$LivingDeath"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.EntityEvent$LivingHurt"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.InteractionEvent$LeftClickBlock"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.InteractionEvent$RightClickBlock"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.InteractionEvent$UseBlockWithoutItem"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.InteractionEvent$UseItemOnBlock"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "net.fabricmc.fabric.impl.lookup.ApiLookupImpl"
+      },
+      "type": "java.util.function.IntToLongFunction"
     }
   ],
   "resources": [

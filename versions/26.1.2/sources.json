@@ -22,8 +22,8 @@
       }
     },
     "architectury-api": {
-      "version": "20.2.21+fabric",
-      "version_id": "RSbNgLMV",
+      "version": "20.2.22+fabric",
+      "version_id": "GN33M2HQ",
       "status": "ok",
       "condition": "dev.architectury.utils.fabric.GameInstanceImpl",
       "runtime_classes": {

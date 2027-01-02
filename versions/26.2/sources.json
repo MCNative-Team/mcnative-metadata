@@ -22,8 +22,8 @@
       }
     },
     "architectury-api": {
-      "version": "21.2.16+fabric",
-      "version_id": "18DoQW5j",
+      "version": "21.2.17+fabric",
+      "version_id": "yX4AyiUG",
       "status": "ok",
       "condition": "dev.architectury.utils.fabric.GameInstanceImpl",
       "runtime_classes": {

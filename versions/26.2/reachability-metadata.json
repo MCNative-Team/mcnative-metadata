@@ -22377,6 +22377,110 @@
         "typeReached": "me.pepperbell.continuity.client.ContinuityClient"
       },
       "type": "net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents$BeforeRemove[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$AllowBed[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$AllowNearbyMonsters[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$AllowResettingTime[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$AllowSettingSpawn[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$AllowSleeping[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$ModifySleepingDirection[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$ModifyWakeUpPosition[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$SetBedOccupationState[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$StartSleeping[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$StopSleeping[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents$After[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.BlockEvents$UseItemOnCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.BlockEvents$UseWithoutItemCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": "net.fabricmc.fabric.api.event.player.UseBlockCallback[]"
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.InteractionEvent$FarmlandTrample"
+        ]
+      }
+    },
+    {
+      "condition": {
+        "typeReached": "dev.architectury.utils.fabric.GameInstanceImpl"
+      },
+      "type": {
+        "proxy": [
+          "dev.architectury.event.events.common.PlayerEvent$PlayerQuit"
+        ]
+      }
     }
   ],
   "resources": [
